@@ -1,0 +1,28 @@
+# Changelog
+
+- 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
+  - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
+
+## 🟢 v0.2.0
+
+- ➕ Nineteen appendices, from the instruction set to the figure handbook.
+  - 📚 The appendices carry the measurement definitions, the audit, the record, the evolution
+    record, the instruction set, the arithmetic, the dataset, the figures, the toolchain, and the
+    full reference list.
+  - 🧮 The arithmetic appendix works the decomposition example term by term so that a reader can
+    recompute every number in the main text.
+- ➕ A documentation website under `docs/`: overview, report map, numbers, and changelogs.
+  - 🌐 No build step; open `docs/index.html` in a browser.
+- ✏️ Rewrote `README.md` as an emoji-term list with nested bullets.
+- 🧹 Ignored `**/preview/` and `**/figure-data/`, so review renders stay out of the history.
+- ✅ Build: 25 pages, 8 of main content and 17 of appendices; TeX Live 2026, pdfTeX 1.40.29,
+  IEEEtran 1.8b.
+
+## 🟡 v0.1.1
+
+- ➕ Added the documentation site.
+- ✏️ Rewrote the README with emoji terms.
+
+## 🔵 v0.1.0
+
+- 🎉 First release: the eight-page report source, the twelve figures, and the bibliography.
