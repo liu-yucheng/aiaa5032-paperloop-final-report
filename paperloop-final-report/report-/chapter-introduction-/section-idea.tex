@@ -1,0 +1,31 @@
+\subsection{The idea: treat the agent configuration as a model}
+\label{sec:idea}
+
+PaperLoop maps the parts of a PyTorch training loop onto the parts of an agentic system
+(Fig.~\ref{fig:teaser}).
+The parameters are the six configuration files of the five subagents and the plugin.
+One version of that tree is one checkpoint.
+A paper is one data item.
+The eight-stage pass is the forward pass: it reads the paper, writes artifacts, and writes a loss.
+The evaluator is the loss function, and it writes one scalar loss from twenty measured aspects.
+The evolver is the gradient, and it writes one proposal per weak aspect.
+A backward pass applies the proposal and writes the next configuration version.
+
+The mapping is not decorative.
+It buys three properties that a fixed prompt cannot have.
+First, every loss has a record: the plugin writes \texttt{evals.json} and \texttt{loss.json}, and
+the evaluator must name the file path that supports every reading.
+Second, every proposal names a target aspect, an expected direction, and an expected change, so a
+later pass can check whether the proposal worked.
+Third, every configuration is a version with a checkpoint file, so a run states the exact
+instruction set that produced it, and a validation pass can roll the tree back.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/fig-teaser.pdf}
+\caption{PaperLoop in one figure.
+One forward pass over one paper runs eight stages and five subagents; every arrow between two
+stages is a file on disk, and the backward pass writes the next configuration version.
+Section~\ref{sec:results} reports the loss that the loop then moves.}
+\label{fig:teaser}
+\end{figure}

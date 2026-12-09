@@ -1,0 +1,88 @@
+\section{The Scorecard Layer}
+\label{app:scorecard}
+
+The loss is one number, and one number cannot say which promise a pass broke.
+The plugin therefore writes a second layer beside the loss: seven metrics with a target each, and a
+verdict of pass or fail.
+This appendix states the seven, their values in the six passes, and the five things that the layer
+does not measure.
+
+\begin{table*}[t]
+\caption{The seven audit metrics, their targets, and the recorded value in each pass.
+A value in bold misses its target.
+The two test passes read the same configuration tree, so the two learning metrics move with the tree
+and not with the paper.}
+\label{tab:audit}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}L{4.6cm} r r r r r r r@{}}
+\toprule
+Metric & Target & p5 v0 & p6 v0 & p1 & p2 & p5 v2 & p6 v2 \\
+\midrule
+Prompt maturity (share of the prompt term) & 0.90 & \textbf{0.104} & \textbf{0.104} & \textbf{0.104} & \textbf{0.104} & \textbf{0.224} & \textbf{0.224} \\
+Configuration maturity (share of the tree) & 0.90 & \textbf{0.000} & \textbf{0.000} & \textbf{0.000} & \textbf{0.000} & \textbf{0.833} & \textbf{0.833} \\
+Output parity (percent) & 100 & 100 & 100 & 100 & 100 & 100 & 100 \\
+Report render rate & 0.95 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+Asset validity rate & 0.95 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 \\
+Soft-limit overruns (count) & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+Verified comparison rate & 1.00 & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} & \textbf{0.00} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{How each metric is computed}
+\begin{itemize}
+\item \textbf{Prompt maturity.} The share of the prompt term that a pass earns, which is the mean of
+the five subagent prompt aspects on the $[0,1]$ scale. It moves only when a prompt moves.
+\item \textbf{Configuration maturity.} The share of the read-write configuration tree that the
+subagents reach, computed from the tree against the seed. It reads zero until a backward pass writes
+version one.
+\item \textbf{Output parity.} The share of the reported numbers that an artefact still supports after
+the pass, recomputed from the files. A number that the tools wrote by accident fails this metric.
+\item \textbf{Report render rate.} The share of the rendered report pages that load without an error,
+measured on the page and not on the source.
+\item \textbf{Asset validity rate.} The share of the assets that the index names and that resolve to
+bytes, with the same two-of-two rule that the Coder figure aspect uses.
+\item \textbf{Soft-limit overruns.} The count of stages that passed a reference time limit and recorded
+one event. A limit is a budget; the count is the record of how often the budget was exceeded.
+\item \textbf{Verified comparison rate.} The share of the researcher comparisons that name a control
+value and a candidate value that both resolve to a file.
+\end{itemize}
+
+\subsection{Why five of the seven cannot fail here}
+Output parity, render rate, asset validity, and soft-limit overruns are all at their target in all six
+passes, so four of the seven gates behave like a smoke test rather than like a measure.
+That is not a defect of the metrics; it is a property of our data.
+The passes are small, every artefact is checked by a repair pass when it breaks, and no stage reached
+its reference limit, so the gates had nothing to catch.
+A report that claims a strong measurement should say which of its metrics could have failed, and in our
+record three could: prompt maturity, configuration maturity, and the verified comparison rate.
+
+\subsection{One disagreement between the clock and the counter}
+The self-evaluation stage of the SNPSE pass at the seed configuration records 454\,s of wall clock
+against a reference limit of 150\,s, and the overrun counter of the same pass reads zero.
+Two readings of one fact cannot both be right.
+The likely cause is that the counter is written by the stage launcher and the clock is summed by the
+recorder across a repair pass, so a repair hides an overrun; we did not resolve it, and we report the
+row instead of choosing a winner between the two files.
+
+\subsection{What the scorecard layer does not measure}
+\begin{itemize}
+\item \textbf{Whether a paper result was reproduced.} No metric compares a value against the paper, so a
+pass that reproduces nothing can score well, and one that reproduces a number can score badly.
+\item \textbf{Whether a gain is real.} Two seeds and four epochs cannot separate an arm from seed noise,
+and no metric carries an interval.
+\item \textbf{Whether the task set is the same.} The aspect means are computed over the tasks that ran,
+so a pass that skips a task is not penalised by the mean; Section~\ref{sec:analysis} states the size of
+that hole.
+\item \textbf{Whether a human could redo the work.} The metrics read files, and a file can be complete
+and still leave a reader unable to repeat a run without a seed, a commit, or a command.
+\item \textbf{Whether the loop is honest about itself.} The ledger of declared effects is a separate
+record, and no metric reads it.
+\end{itemize}
+
+The last item is the one that this report adds by hand: three declared effects, zero matched, one
+paired replay, and one provisional verdict.
+A metric that counted unmatched effects would have made the same point in one number, and the next
+version of the module should carry it.

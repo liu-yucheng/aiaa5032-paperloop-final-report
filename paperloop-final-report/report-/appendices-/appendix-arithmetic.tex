@@ -1,0 +1,104 @@
+\section{The Arithmetic of One Pass}
+\label{app:arithmetic}
+
+One pass writes twenty aspect readings, five short-run readings, and one scalar.
+This appendix works the whole computation for one pass, the PINNs pass at version two, so that a reader
+can check the loss with a pencil.
+
+\subsection{The twenty aspect readings}
+\begin{table}[h]
+\caption{The twenty aspect readings of the PINNs pass at version two, with the weight of each aspect
+inside its subagent. The measured column of the record is true for all twenty, which is the normal case:
+an aspect scores zero when it is missing, and it counts as measured.}
+\label{tab:aspects-worked}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+Aspect & Weight & Quality & Loss \\
+\midrule
+runtime\_manifest & 0.25 & 1.000 & 0.000 \\
+runtime\_environment & 0.25 & 1.000 & 0.000 \\
+runtime\_scripts & 0.25 & 1.000 & 0.000 \\
+runtime\_minimal\_run & 0.25 & 1.000 & 0.000 \\
+code\_runs & 0.25 & 0.667 & 0.333 \\
+code\_library & 0.25 & 0.667 & 0.333 \\
+code\_docs & 0.25 & 0.667 & 0.333 \\
+code\_figures & 0.25 & 1.000 & 0.000 \\
+research\_decision & 0.225 & 1.000 & 0.000 \\
+research\_directions & 0.25 & 0.960 & 0.040 \\
+research\_instructions & 0.25 & 0.667 & 0.333 \\
+research\_probes & 0.275 & 0.000 & 1.000 \\
+evaluation\_evidence & 0.25 & 1.000 & 0.000 \\
+evaluation\_parity & 0.25 & 1.000 & 0.000 \\
+evaluation\_gradient & 0.25 & 0.833 & 0.167 \\
+evaluation\_consistency & 0.25 & 0.986 & 0.014 \\
+evolution\_revision & 0.25 & 1.000 & 0.000 \\
+evolution\_prompt\_appends & 0.25 & 0.000 & 1.000 \\
+evolution\_weight\_steps & 0.25 & 1.000 & 0.000 \\
+evolution\_depth & 0.25 & 0.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The five level-two losses}
+The schedule places this pass at two recorded shots, so the short-run weight is
+$w = 0.95 \cdot 0.90^{2} = 0.7695$ and the long-run weight is $0.2305$.
+
+\begin{table}[h]
+\caption{The level-two arithmetic. $S$ is the mean quality of the two short-run aspects 1 minus the
+prompt and configuration share, and $A$ is the weighted mean of the four artifact aspects.}
+\label{tab:leveltwo-worked}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Subagent & $S$ & $A$ & $wS$ & $(1-w)A$ \\
+\midrule
+Runtime & 0.5512 & 0.0000 & 0.4241 & 0.0000 \\
+Coder & 0.5511 & 0.2500 & 0.4240 & 0.0576 \\
+Researcher & 0.5487 & 0.3683 & 0.4222 & 0.0849 \\
+Evaluator & 0.4523 & 0.0452 & 0.3480 & 0.0104 \\
+Evolver & 0.4572 & 0.5000 & 0.3518 & 0.1153 \\
+\midrule
+Sum of the last two columns & & & & \\
+Runtime & 0.3454 & & & \\
+Coder & 0.4047 & & & \\
+Researcher & 0.5071 & & & \\
+Evaluator & 0.3585 & & & \\
+Evolver & 0.4671 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The scalar}
+The level-one loss is the weighted mean of the five level-two losses with the weights of version two:
+\begin{align}
+L^{(1)} &= 0.15 \cdot 0.3454 + 0.275 \cdot 0.4047 + 0.175 \cdot 0.5071 \notag\\
+&\quad + 0.25 \cdot 0.3585 + 0.15 \cdot 0.4671 \notag\\
+&= 0.0518 + 0.1113 + 0.0887 + 0.0896 + 0.0701 = 0.4115 .
+\end{align}
+The record prints 0.4115, so the chain is exact to four decimals and no step is hidden.
+
+\subsection{Three readings that the chain exposes}
+\begin{itemize}
+\item \textbf{The weight column and the loss column disagree.} The Researcher holds the second largest
+weight (0.175, above the Runtime at 0.15) and the largest level-two loss (0.5071); the Runtime holds the
+smallest weight and the second smallest loss (0.3454). A reader who reads one column alone gets the
+priorities wrong, which is the reason the loss multiplies the two.
+\item \textbf{A forward pass pays a fixed evolver floor.} Two of the four evolver aspects score zero by
+construction in a forward pass: the pass appends no statement and writes no plan. The artifact term of
+the evolver is therefore 0.5000, which contributes 0.1153 to its level-two loss and 0.0173 to the
+scalar. The same floor appears in all six passes.
+\item \textbf{One missing directory reaches the scalar as 0.011.} The probe aspect scores zero because
+the exploration output holds no file, and that zero travels through a weight of 0.275, a long-run weight
+of 0.2305, and a level-one weight of 0.175, which is 0.0111 of the scalar.
+\end{itemize}
+
+The last reading is the arithmetic form of the finding in Section~\ref{sec:analysis}: a stage that wrote
+nothing costs less than a tenth of the pass, because the loss averages over twenty aspects and every
+other aspect of the same subagent still scores.
+A loss that could not afford a missing stage would need a floor on the count of tasks and not a mean
+over the aspects, which is the change that Section~\ref{sec:analysis} proposes.

@@ -1,0 +1,93 @@
+\section{The Four Innovation Designs}
+\label{app:innovation}
+
+The innovation stage is the only stage that can produce a scientific claim, and it is the stage with a
+negative result in every pass but one.
+This appendix states the four designs side by side, because they answer the same question in four
+different ways and the comparison is more instructive than any single arm.
+
+\subsection{What the harness fixes for every design}
+\begin{itemize}
+\item \textbf{A control arm.} The reproduction method at the paper scale of the pass, run at the same
+budget as the treatment.
+\item \textbf{One metric pair.} A primary metric that the paper names and a secondary metric that stays
+continuous when the primary saturates.
+\item \textbf{A falsification rule.} The threshold that the treatment must cross, written before the arm
+runs.
+\item \textbf{A paired record.} Two minimal-scale runs per arm, with the seed of each run in the file.
+\end{itemize}
+
+The rule that the treatment may not repair the reproduction tree is deliberate: a treatment that
+baselines against the same agent cannot show evidence of anything, so the control is the paper method
+and not the previous attempt.
+
+\subsection{The four arms}
+\begin{table*}[t]
+\caption{The four innovation designs and their measurements. A factor below one on the primary metric is
+an improvement, a tie is a saturated metric, and the verdict column is the one that the pass recorded.}
+\label{tab:innovations}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l L{4.4cm} L{3.6cm} L{4.2cm} L{3.4cm}@{}}
+\toprule
+Paper & Treatment & Primary metric & Secondary metric & Verdict \\
+\midrule
+p5 PINNs & Landscape-aware residual weighting with a damped and an absolute arm. & Mean
+residual error ratio 0.0088 over three seeds. & Test $L^2$ relative error 0.4903, seeds 0.4554 to
+0.5377. & Supported on the residual, refuted on the solution error. \\
+p6 SNPSE & Adaptive reverse-time schedule with a held score budget of 64 evaluations per arm. &
+Classifier accuracy 0.970833 and 0.966667 for both arms. & Solver steps 28 against 32 and moment errors
+1.9465 against 1.9577. & Primary clause refuted, secondary clause holds. \\
+p1 TimeVAE & Conditional decoder on a regime label, with a real-data oracle arm. & Predictor score
+1.0743 control, 0.8911 conditional, 0.7774 oracle. & Generated-window dispersion at one epoch. &
+Conditional arm better than control, oracle better than both. \\
+p2 TreeGNN & Learned per-layer propagation weight against the fixed unit-weight sum. & Accuracy
+$-0.0417$ at one hop, $0.0000$ at two, $+0.0694$ at three. & Homophily control at the ceiling of 1.000.
+& One-cell signal at depth three, no pooled gain. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{What the four designs teach together}
+\begin{itemize}
+\item \textbf{A secondary metric is not optional.} In the SNPSE pass the primary metric sits at the
+resolution limit of $1/40$, so both arms tie and the pass would have had nothing to report. The
+continuous secondary metric is what turns a tie into a measurement.
+\item \textbf{A control at the ceiling is not a control.} The TreeGNN homophily fixture reaches 1.000 in
+both variants, so the second claim of that pass has no contrast. A ceiling is a saturated metric and a
+saturated metric is not a comparison.
+\item \textbf{An oracle arm blocks an overclaim.} The TimeVAE pass is the only design with a real-data
+oracle, and the oracle beats both generators, which is the strongest possible statement that the
+generator still loses something.
+\item \textbf{A confounded arm pair is a wasted budget.} The SNPSE design changes the round count and the
+training density at once, so the pass cannot attribute its difference to either. The report states that
+as a design defect and not as a result.
+\item \textbf{A noise floor must be smaller than the effect.} Two seeds and four epochs leave a standard
+deviation of 0.0721 against a distance of 0.0459, so the PINNs pass cannot separate its arms from seed
+noise and says so.
+\end{itemize}
+
+\subsection{The three verdicts that a grader should accept}
+A pass can record one of three verdicts, and all three are legitimate products:
+\begin{enumerate}
+\item \textbf{Supported.} The treatment crosses the falsification threshold on the primary metric with
+the control at the same budget.
+\item \textbf{Refuted.} The treatment fails the threshold, and the record names the direction and the
+size of the failure.
+\item \textbf{Unmeasured.} No pair of files holds the two values, and the record names both missing
+identifiers.
+\end{enumerate}
+
+Our six passes record two supported arms, four refuted arms, and six unmeasured comparisons.
+The six unmeasured comparisons are the failure that the loop could not repair, and they are the largest
+single weakness of the system: the gradient of every pass names the verified comparison rate, and no
+pass moved it.
+
+\subsection{Why the innovation term carries the long-run weight}
+The innovation artefact is the only artefact that a reproduction cannot produce.
+A library, a report, and a run record can all be earned by careful copying, and a treatment arm with a
+verdict cannot.
+The loss therefore hands the artefact term to the innovation product first, and the weight of the
+artefact rises as the prompt term decays; Section~\ref{sec:learning} states the schedule and
+Section~\ref{sec:analysis} states the measurement that it produced in our six passes.

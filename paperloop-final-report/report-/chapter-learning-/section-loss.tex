@@ -1,0 +1,83 @@
+\subsection{Three levels and twenty aspects}
+\label{sec:loss}
+
+The loss follows the structure of the system, not the structure of the paper.
+Level three holds one measured quality $q\in[0,1]$ per aspect, and the loss of the aspect is $1-q$.
+Level two holds one weight per aspect and one loss per subagent:
+
+\begin{equation}
+L^{(2)}_{s} \;=\; w\,S_{s} + (1-w)\,A_{s},
+\qquad
+A_{s} = \sum_{a\in\mathcal{A}_s} p_{a}\,(1-q_{a}),
+\label{eq:level2}
+\end{equation}
+
+\noindent where $A_s$ is the artifact term, $S_s$ the short-run term, and $w$ the short-run weight.
+Level one holds one weight per subagent:
+
+\begin{equation}
+L^{(1)} \;=\; \sum_{s} p_{s}\,L^{(2)}_{s},
+\qquad
+p_{v0} = (0.15,\,0.30,\,0.15,\,0.25,\,0.15),
+\label{eq:level1}
+\end{equation}
+
+\noindent in the order runtime, coder, researcher, evaluator, evolver.
+The weight of the Coder is the largest because the Coder owns the largest deliverable, and the weight
+of the Researcher is the smallest because a report is a claim about an artifact that another
+subagent already owns.
+At version two the tree moves to $p_{v2}=(0.15,\,0.275,\,0.175,\,0.25,\,0.15)$: the evolver may move
+a subagent weight by 0.025 per pass, the moves sum to zero, and the recorded step of the two
+implemented moves is exactly 0.025, which the evaluator checks with
+\texttt{evolution\_weight\_steps}.
+
+Three design choices in \eqref{eq:level2} decide what the number means.
+
+\textbf{A measured quality, not a count.}
+Each aspect reduces a count to a fraction with a saturating function
+$\mathrm{reach}(n,t)=\min(1,n/t)$, which is continuous, monotone, and equals one when the target is
+zero (Appendix~\ref{app:measurement}).
+An aspect that mixes two independent measures, such as a library that must hold both files and
+bytes, takes the mean of two fractions, so a library of one large file does not pass for a library of
+twelve modules.
+
+\textbf{A defect reading of zero.}
+A missing artifact scores zero, and the record names the path that was absent.
+In our passes every evaluation record holds 22 to 22 evidence files that resolve to a file on disk,
+and 5 of 5 task scores appear in the rendered report, which the evaluator checks as
+\texttt{evaluation\_evidence} and \texttt{evaluation\_parity}.
+The consistency aspect compares the stated score against the aspect mean and reached 0.986, so the
+report and the record agree in five of five tasks.
+
+\textbf{A split between what the system carries and what it produces.}
+$S_s$ measures the prompt and the configuration: the number of appended statements, the bytes of
+prompt, and the distance of the version tree from the seed.
+$A_s$ measures the artifacts of the pass.
+The intent is that a young system should first grow the instruction that it carries, and that the
+artifact term should take over once $w$ decays.
+Section~\ref{sec:analysis} shows that the intent holds for the first term and fails for the second.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/chapter-learning-/fig-blend.pdf}
+\caption{The short-run weight decays by a factor 0.90 per recorded evolution shot from 0.95 and
+floors at 0.50, so a system that keeps evolving is judged more and more on its artifacts.
+The shaded band marks the shots between the two passes.
+Section~\ref{sec:evolution} explains why the Researcher term does not follow the schedule.}
+\label{fig:blend}
+\end{figure}
+
+The short-run weight is a schedule, not a constant:
+
+\begin{equation}
+w(k) \;=\; \max\!\left(0.50,\; 0.95\cdot 0.90^{\,k}\right),
+\label{eq:weight}
+\end{equation}
+
+\noindent with $k$ the number of recorded evolution shots that the run has seen
+(Fig.~\ref{fig:blend}).
+A run at $k=0$ is judged almost entirely on what it carries, which is honest, because a first pass has
+no artifact history to compare against.
+A run at $k\ge 7$ is judged equally on both terms.
+The floor matters: without it, a system could lower its loss by never improving an artifact, because
+$S$ grows automatically with every appended statement.

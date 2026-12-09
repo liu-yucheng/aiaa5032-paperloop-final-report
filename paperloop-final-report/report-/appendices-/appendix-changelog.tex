@@ -1,0 +1,76 @@
+\section{Release Timeline and the Measurement Repairs}
+\label{app:changelog}
+
+The plugin is a live repository, and the six passes are a snapshot of it.
+This appendix states which release the passes ran, what changed one day later, and what that means for
+every number in this report.
+
+\subsection{The release that the passes ran}
+The plugin repository holds 53 tags from \texttt{v0.1.0} on 4 November 2026 to \texttt{v0.24.10} on
+9 December 2026, and the package version is 0.24.10.
+The six passes ran on 5 December 2026 under 0.24.2, which is the last release before the first
+measurement repair.
+Three facts support that reading: the last commit before the pass day is 0.24.2 on 4 December, the
+pass records carry the reference time limits that 0.24.2 introduced, and the stage launcher of the
+records is the soft-limit launcher of the same release.
+
+\begin{table}[h]
+\caption{The releases that change how this report should be read. A release that changes a reader of
+the loss changes the numbers of every pass that ran before it.}
+\label{tab:releases}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l L{5.5cm}@{}}
+\toprule
+Release & Date & What it changes \\
+\midrule
+0.1.0 & 2026-11-04 & first tagged release \\
+0.17.2 & --- & rubric schema that the dataset uses \\
+0.24.2 & 2026-12-04 & removes the hard stage limit; a stage always completes \\
+0.24.3 & 2026-12-06 & repairs four readers of the loss \\
+0.24.5 & 2026-12-06 & aligns every level-three measurement with the definition \\
+0.24.7 & 2026-12-09 & style guides 0.1.1 \\
+0.24.10 & 2026-12-09 & current release; adds the audit and configuration tools \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The four readers that 0.24.3 repaired}
+The release note of 0.24.3 names four repairs, and four of them are readers that our record depends on:
+\begin{enumerate}
+\item \textbf{Coder library and documentation.} Both aspects now scan the source and the documentation
+directories at every level. Before the repair, a package inside a package contributed nothing.
+\item \textbf{Runtime minimal run.} One flat run record now counts as one run. Before the repair, a
+record that held its fields at the top level instead of inside a list scored zero.
+\item \textbf{Researcher probes.} The probe aspect now reads the output files at every level, not only
+at the top level of the exploration tree.
+\item \textbf{Evolver revision.} The revision aspect now measures the distance of the read-write tree
+rather than the number of edited files.
+\end{enumerate}
+
+The release note of 0.24.5 adds two rules that matter as much: a correct artefact now earns the whole
+quality of an aspect, and the figure aspect counts an index entry only when it holds bytes.
+
+\subsection{What the repairs imply for our numbers}
+Five of the six repairs can only raise a recorded value, because each one widens what a reader counts.
+The evolver repair can move either way.
+The net effect on the level-two loss is therefore not predictable from the notes alone, and we do not
+claim a direction.
+We claim three consequences instead:
+\begin{itemize}
+\item \textbf{The recorded aspect values are a floor for five aspects.} A library aspect of 0.667 and a
+probe aspect of 0.000 describe the readers of 0.24.2, and a re-score under 0.24.10 can only lift them.
+\item \textbf{The artifact-term gap has a mechanism.} The screen parity of the PINNs pass reads 0.901
+at the seed configuration and 1.000 at version two, while the record prints 0.000 and 0.250 for the
+same pass pair. A reader that under-counted a nested package and a flat run record explains the gap
+without any dishonesty in the record.
+\item \textbf{A re-score is a next step and not a correction.} We keep the numbers that the passes
+wrote, because a report that re-scored its own evidence under a later release would describe neither
+the run nor the release.
+\end{itemize}
+
+The honest summary is short: the loop moved, the loss fell, and part of the fall is a property of a
+reader that two releases then changed.
+A reader who wants the current picture reruns the passes under 0.24.10, and the module now records
+enough to make that rerun a comparison instead of a fresh start.
