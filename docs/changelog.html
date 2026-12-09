@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Changelogs | PaperLoop group final report</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="docs.css" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("paperloop-lang");
+          if (saved === "zh") document.documentElement.dataset.lang = "zh";
+        } catch (error) {
+          void error;
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-title" href="index.html">📄 <span lang="en">PaperLoop group final report</span><span lang="zh">PaperLoop 小组结题报告</span></a>
+        <nav class="toolbar" aria-label="Page navigation">
+          <a href="index.html">🏠 <span lang="en">Overview</span><span lang="zh">概览</span></a>
+          <a href="report.html">📜 <span lang="en">Report Map</span><span lang="zh">报告地图</span></a>
+          <a href="records.html">🔢 <span lang="en">Numbers</span><span lang="zh">数字</span></a>
+          <a href="changelog.html" aria-current="page">🗓️ <span lang="en">Changelogs</span><span lang="zh">更新日志</span></a>
+          <button class="lang-toggle" type="button" data-lang-toggle title="Language · 语言">
+            <span lang="en">中文</span><span lang="zh">English</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="page">
+      <p class="eyebrow"><span lang="en">Repository history</span><span lang="zh">仓库历史</span></p>
+      <h1>🗓️ <span lang="en">Changelogs</span><span lang="zh">更新日志</span></h1>
+
+      <section lang="en">
+        <p class="lede">📌 One row per released version of this repository.</p>
+        <ul>
+          <li>🟢 <span class="term">v0.2.0</span> — the documentation website and the report map.
+            <ul>
+              <li>➕ Added a four-page site: overview, report map, numbers, changelogs.</li>
+              <li>✏️ Rewrote the README with emoji terms and nested lists.</li>
+            </ul>
+          </li>
+          <li>🟡 <span class="term">v0.1.1</span> — the appendix expansion.
+            <ul>
+              <li>➕ Nineteen appendices, from the instruction set to the figure handbook.</li>
+              <li>✏️ Corrected the evolver floor and the probe arithmetic in the worked example.</li>
+            </ul>
+          </li>
+          <li>⚪ <span class="term">v0.1.0</span> — the first complete report.
+            <ul>
+              <li>➕ Eight pages of main content, twenty-three references, twelve figures.</li>
+              <li>🧾 Recorded toolchain: TeX Live 2026, pdfTeX 1.40.29, IEEEtran 1.8b.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="rules">📐 Release rules of this repository</h2>
+        <ul>
+          <li>🔢 A change to the numbers of the report is a patch only when the record also changes.</li>
+          <li>🧾 The LaTeX source and the built report stay together, and no auxiliary file is committed.</li>
+          <li>🚫 Never report a result that the source files do not support.</li>
+        </ul>
+      </section>
+
+      <section lang="zh">
+        <p class="lede">📌 每个发布版本一行。</p>
+        <ul>
+          <li>🟢 <span class="term">v0.2.0</span> —— 文档网站与报告地图。</li>
+          <li>🟡 <span class="term">v0.1.1</span> —— 附录扩充与算术订正。</li>
+          <li>⚪ <span class="term">v0.1.0</span> —— 首版完整报告。</li>
+        </ul>
+      </section>
+    </main>
+    <script src="lang.js"></script>
+  </body>
+</html>

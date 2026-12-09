@@ -1,0 +1,79 @@
+\section{The Steering Record}
+\label{app:steering}
+
+The project steered itself through a weekly workspace in a course repository, one release per working
+change, and one evaluation day.
+This appendix puts the dates in order, because a reader who sees only the six passes cannot tell which
+decisions came from the design and which came from the calendar.
+
+\begin{table}[h]
+\caption{The dated record of the course project. A workspace name is the name that the course
+repository uses, and it is the only artefact that the project kept for a week of work.}
+\label{tab:steering}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l L{4.6cm}@{}}
+\toprule
+Date & What the week produced \\
+\midrule
+2026-11-03 & Baseline workspace; the paper-reproduction agent is read and measured by hand. \\
+2026-11-04 & Plugin tag \texttt{v0.1.0}: the eight stages, five subagents, and twenty aspects exist. \\
+2026-11-10 & PaperLoop workspace: the loss, the gradient, and the checkpoint become the design. \\
+2026-11-17 & PaperLoop workspace: the append-only statement rule and the plan schema. \\
+2026-11-26 & Course project session: the dataset takes its present shape. \\
+2026-12-03 & Course project session: the audit layer and its seven gates. \\
+2026-12-04 & Release 0.24.2: the hard stage limit is removed. \\
+2026-12-05 & The six evaluation passes, 12:37 to 17:51. \\
+2026-12-06 & Releases 0.24.3 and 0.24.5: six readers of the loss are repaired. \\
+2026-12-09 & Releases 0.24.7 and 0.24.10; the auxiliary tools appear. \\
+2026-12-10 & This report. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The evaluation day, hour by hour}
+The six passes are one day of work, and their order is part of the evidence.
+\begin{itemize}
+\item \textbf{12:37--13:27, PINNs at the seed configuration.} The first pass; it records the only
+exploration artefact of the six.
+\item \textbf{12:57--14:36, SNPSE at the seed configuration.} It overlaps the first pass by half an
+hour, and its Runtime stage needs two human resumes.
+\item \textbf{14:36--16:33, TimeVAE.} The slowest pass; three of its stages need a repair.
+\item \textbf{15:39--16:31, TreeGNN.} It overlaps the TimeVAE pass for 52 minutes and publishes
+version one at 16:31.
+\item \textbf{16:33--17:14, PINNs at version two.} The first pass that reads a changed tree.
+\item \textbf{17:14--17:51, SNPSE at version two.} The last pass, and the cheapest at 2222\,s.
+\end{itemize}
+
+Two facts about that order deserve a sentence each.
+The two train passes ran at the same time, so their evidence is contemporaneous and their backward
+passes then ran in sequence, which is why version two holds both gradients.
+The two test passes ran after both backward passes, so they read the same tree, and that is what makes
+the pair comparable.
+
+\subsection{What each steering step cost}
+\begin{itemize}
+\item \textbf{A release per change.} 53 tags in five weeks, and every tag is a state that a pass could
+have run. The cost is that no release was ever exercised twice before the evaluation day.
+\item \textbf{One evaluation day.} Six passes, 529 minutes of agent wall clock, and no repeat. The cost
+is that a single flaky stage is indistinguishable from a real effect, which is why the report never
+claims a variance.
+\item \textbf{Repairs after the day.} Two measurement releases shipped the day after the passes. The
+cost is stated in Appendix~\ref{app:changelog}: the recorded aspect values describe 0.24.2.
+\item \textbf{A report written from files.} Every number in the body comes from a record, and the
+hand-writing cost of that rule is about two days. The benefit is that the report can be checked
+without rerunning anything.
+\end{itemize}
+
+\subsection{What we would steer differently}
+Three changes would have paid for themselves in one day:
+\begin{itemize}
+\item \textbf{Run one paper twice at the seed configuration.} Without a repeat we cannot separate a
+stage effect from run noise, and one repeat of the cheapest pass costs eleven minutes.
+\item \textbf{Freeze the release for the evaluation day.} A measurement release one day later is a
+release that nobody measured, and it forced this report to carry a version caveat through every table.
+\item \textbf{Make the exploration stage its own task before the day.} The single largest hole in the
+record is one stage that ran once in six passes, and the hole is a contract decision that was fixed
+after the passes and not before them.
+\end{itemize}

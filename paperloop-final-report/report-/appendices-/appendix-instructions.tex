@@ -1,0 +1,48 @@
+\section{The Instruction Set}
+\label{app:instructions}
+
+Fig.~\ref{fig:tree} shows the workspace that the contract fixes for one paper.
+Table~\ref{tab:prompt} lists the prompt of each subagent, its tool list, and its growth between the
+seed configuration and version two.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\columnwidth]{report-/appendices-/appendix-instructions-/fig-tree.pdf}
+\caption{One paper workspace.
+The four stages of the reproduction and the innovation side write under their own folder; the
+evaluation and the evolution records live outside the workspace, in the application data, so a paper
+pass cannot read the score of its predecessor.}
+\label{fig:tree}
+\end{figure}
+
+\begin{table}[h]
+\caption{Prompt file size and tool list per subagent. The last column is the number of statements
+that the two backward passes appended, on top of the three seed statements of every subagent. The
+Researcher file is byte-identical at both versions, and its statement block still fell, which
+Fig.~\ref{fig:maturity} measures.}
+\label{tab:prompt}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrL{2.75cm}r@{}}
+\toprule
+Subagent & v0 bytes & v2 bytes & Tools & Added \\
+\midrule
+Runtime & 17{,}166 & 18{,}308 & bash, read, write, edit, glob, grep & 2 \\
+Coder & 26{,}935 & 28{,}122 & bash, read, write, edit, glob, grep & 2 \\
+Researcher & 24{,}664 & 24{,}664 & bash, read, write, edit, glob, grep & 0 \\
+Evaluator & 20{,}859 & 21{,}968 & read, write, edit, glob, grep & 2 \\
+Evolver & 17{,}040 & 18{,}040 & bash, read, write, edit, glob, grep & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The order of the sections in a prompt is fixed: role, task, additional instructions, sampling
+parameters, tool list, memory hints, style rules.
+The order is part of the contract because the evolver appends to the additional-instructions section
+only; a prompt that moved that section would break the append rule and the gate would reject the
+version.
+All five subagents run at temperature 0.2 with high reasoning effort, and they inherit the provider
+and the model from the harness.
+The style rule of every prompt is ASD-STE100 non-strict mode with academic US English fallback, one
+term for one concept, and no abbreviation in a name.

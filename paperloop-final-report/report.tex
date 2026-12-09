@@ -1,0 +1,56 @@
+% Build: pdflatex report && bibtex report && pdflatex report && pdflatex report
+% Toolchain: TeX Live 2026, pdfTeX 3.141592653-2.6-1.40.29, IEEEtran 1.8b (conference option)
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{balance}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\figfont}{\footnotesize}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+\begin{document}
+
+\title{PaperLoop: A Training Loop for an Agentic Paper-Reproduction System\\
+{\footnotesize Closing the loop between measurement and configuration change}}
+
+\author{
+\IEEEauthorblockN{Yucheng Liu, Junkai Huang, Yan Rong, Fangda Chen, Chang Liu}
+\IEEEauthorblockA{\textit{Thrust of Artificial Intelligence} \\
+\textit{Hong Kong University of Science and Technology (Guangzhou)}\\
+Guangzhou, China \\
+\{yliu428, jhuang390, yrong854, fchen817, cliu303\}@connect.hkust-gz.edu.cn}
+\thanks{All five authors contributed equally to the course project. The PaperLoop plugin is
+available at \url{https://github.com/liu-yucheng/aiaa5032-paperloop}; the evaluation dataset is
+available at \url{https://github.com/liu-yucheng/aiaa5032-paperloop-dataset}. This report
+describes release 0.24.10 of the plugin, and the six passes ran on release 0.24.2. Each reported number comes from a recorded file of the six
+evaluation passes; Section~\ref{sec:setup} states where each file lives.}
+}
+
+\maketitle
+
+\input{report-/abstract}
+
+\input{report-/chapter-introduction}
+\input{report-/chapter-related-work}
+\input{report-/chapter-system}
+\input{report-/chapter-learning}
+\input{report-/chapter-experiments}
+\input{report-/chapter-analysis}
+\input{report-/chapter-conclusion}
+
+\input{report-/refs}
+\clearpage
+\input{report-/appendices}
+
+\end{document}
