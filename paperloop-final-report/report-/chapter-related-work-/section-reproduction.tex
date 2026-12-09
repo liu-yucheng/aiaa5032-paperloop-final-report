@@ -1,0 +1,22 @@
+\subsection{Agents that reproduce research}
+\label{sec:related-repro}
+
+PaperBench scores an agent on the replication of twenty ICML papers, with a rubric tree that a
+human writes for each paper \cite{starace2025paperbench}.
+The rubric is the unit of credit, and the agent writes a report that a judge grades against the
+rubric.
+REPRO-Bench, AutoReproduce, and two further studies ask the same question on a different corpus or a
+different axis, and each publishes its own rubric, mask, or checklist
+\cite{hu2026reproagent,zhao2026autoreproduce,kim2025reproduction}.
+HarnessPro moves the question to the harness: it holds the agent and the harness and reports which
+of the two limits the result \cite{pan2026harnesspro}.
+ClaroAI-Bench and the governance gauntlet study the review side, that is, whether a human or a
+model can tell a good reproduction from a bad one
+\cite{oconnell2026claroai,accornero2025governance}.
+
+Two things separate PaperLoop from this line.
+The rubric of these systems is external and fixed per paper, and the score of a run is a score
+\emph{of that run}.
+Our loss is a score of the \emph{configuration} that produced the run, it is computed by the same
+plugin from the artifacts on disk, and it becomes the input of the next configuration version.
+A benchmark asks how good the agent is; our loop asks what to change in the agent.

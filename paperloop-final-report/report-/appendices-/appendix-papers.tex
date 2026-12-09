@@ -1,0 +1,83 @@
+\section{The Twenty-Eight Papers}
+\label{app:papers}
+
+The dataset holds twenty-eight papers, and six of them are the six passes of this report.
+This appendix lists the whole set, because a reader who wants to repeat the loop on a different paper
+needs to know what else the rubrics cover and which of them have a run.
+
+\begin{table*}[t]
+\caption{The twenty-eight papers of the dataset with their identifier and their subset membership.
+A check mark in the last column marks the six papers that the six passes use.}
+\label{tab:papers}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}p{7.4cm} l c c@{}}
+\toprule
+Paper & Year & Subsets & Run \\
+\midrule
+Desai et al., TimeVAE & 2021 & 4, 5 & \checkmark \\
+Wang and Derr, Tree-Decomposed GNN & 2021 & 4, 5 & \checkmark \\
+Wu et al., Latent Spectral Models & 2023 & 4, 5 & \\
+Cai et al., Batch and Match & 2024 & 4, 5 & \\
+Rathore et al., Challenges Training PINNs & 2024 & 4, 5 & \checkmark \\
+Sharrock et al., Sequential Neural Score Estimation & 2024 & 4, 5 & \checkmark \\
+Zhao et al., Decoupled Knowledge Distillation & 2022 & 5 & \\
+Cai et al., Sample-Specific Masks & 2024 & 5 & \\
+Gloeckler et al., All-in-one Simulation-Based Inference & 2024 & 5 & \\
+Liu et al., iTransformer & 2024 & 5 & \\
+Niu et al., Test-Time Model Adaptation & 2024 & 5 & \\
+Wang et al., Bridging Data Gaps with Diffusion & 2024 & 5 & \\
+Cao et al., Swin-Unet & 2022 & --- & \\
+Gao et al., SimVP & 2022 & --- & \\
+Chen et al., Dual-Aggregation Transformer & 2023 & --- & \\
+Chen et al., HumanMAC & 2023 & --- & \\
+Jiang et al., Wavelet-Based Diffusion Low-Light & 2023 & --- & \\
+Shao et al., IEBins & 2023 & --- & \\
+Cheng et al., RICE & 2024 & --- & \\
+Frans et al., Functional Reward Encodings & 2024 & --- & \\
+Lee et al., Mechanistic Understanding of DPO & 2024 & --- & \\
+Malagon et al., Self-Composing Policies & 2024 & --- & \\
+Schlarmann et al., Robust CLIP & 2024 & --- & \\
+Shi et al., LCA on the Line & 2024 & --- & \\
+Sun et al., BBox-Adapter & 2024 & --- & \\
+Wolczyk et al., Finetuning RL Forgetting & 2024 & --- & \\
+Xia et al., Refined Coreset Selection & 2024 & --- & \\
+Zhao et al., Adaptive Pruning and Tuning & 2024 & --- & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{The shape of the set}
+\begin{itemize}
+\item \textbf{Two benchmarks.} Seventeen papers come from PaperBench and eleven from ReproduceBench, and
+the split was chosen so that a paper with a public repository dominates the set.
+\item \textbf{Four areas.} Time series, graph learning, generative modelling for simulation-based
+inference, and scientific machine learning. The four passes cover three of the four, and the fourth
+appears in the subset that never ran.
+\item \textbf{Six years of practice.} The set spans 2021 to 2024, and the pass day shows why the range
+matters: the 2021 papers need older pin sets, and the 2024 papers need a newer interpreter than the CPU
+index offered on that day.
+\end{itemize}
+
+\subsection{Why twelve papers and not twenty-eight}
+A pass costs between 1600 and 3900 seconds of agent wall clock, and the whole set would cost about
+eighteen hours of continuous agent time.
+\texttt{subset-5} holds twelve papers, which is the largest set that one evaluation day can cover with a
+repeat, and \texttt{subset-4} holds six, which is the set that fits in an afternoon with the two
+backward passes.
+The choice is a budget decision and not a claim about the other sixteen papers, and
+Section~\ref{sec:limits} states it as one.
+
+\subsection{What a reader can do with the set}
+\begin{enumerate}
+\item Take a paper that no pass has run and run \texttt{/paperloop\_forward} with its rubric.
+\item Compare the outcome with the six passes of this report, using the twenty aspects and the seven
+audit gates.
+\item Add the result to the dataset as a seventh run row, without changing the rubric, because the
+rubric is a reference and the record is the evidence.
+\end{enumerate}
+
+Step three is the reason the dataset is a separate repository: a run row can be added by a reader who
+never touches the plugin, and the comparison across papers stays valid only while the rubrics stay
+fixed.

@@ -1,0 +1,135 @@
+\section{Dossier B: The Two Train Passes}
+\label{app:train}
+
+The train split is p1 and p2.
+Both passes started at the seed configuration and both ended with a backward pass, so the two of them
+produced the whole configuration tree that the test split then read.
+
+\subsection{The TimeVAE pass}
+The pass ran from 14:36 to 16:33 and it is the slowest pass of the six at 3790\,s of forward time.
+The Runtime stage alone took 1156\,s, because the pin set that the paper needs is a three-way
+constraint: \texttt{keras} 3.3.3 for NumPy 1.26.4, \texttt{tensorflow-intel} 2.16.1 for a
+metadata-only Windows wheel, and \texttt{tensorflow-io-gcs-filesystem} 0.31.0 for a wheel that the
+index drops.
+Three stages needed a repair pass, so the record of this pass is the busiest of the six.
+
+\begin{table}[h]
+\caption{Stage clock of the two train passes. Self-evolution runs in both, and no calibration or
+validation pass exists to check the result of either one.}
+\label{tab:trainclock}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.4cm} r l r l@{}}
+\toprule
+Stage & p1 (s) & Note & p2 (s) & Note \\
+\midrule
+runtime setup & 1156.4 & & 268.7 & no seed field \\
+reproduction code & 616.9 & & 448.4 & 0.31\,s run \\
+reproduction report & 435.3 & repair & 718.9 & repair \\
+exploration code & 0.0 & pending & 0.0 & pending \\
+innovation code & 716.3 & & 805.7 & \\
+innovation report & 370.4 & repair & 182.8 & \\
+self-evaluation & 494.8 & repair & 558.0 & repair \\
+self-evolution & 81.7 & publishes v2 & 150.8 & publishes v1 \\
+\midrule
+forward total & 3790.1 & & 2982.5 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two backward passes ran in sequence at the end of the day: p2 published version one at 16:31 and
+p1 published version two at 16:33 on top of it.
+Version two therefore holds both gradients, although the forward pass that produced the second
+gradient ran at the seed configuration.
+That order is an accident of two concurrent sessions, and it is the reason the tree has one version
+that no forward pass ever measured directly; Section~\ref{sec:limits} counts it.
+
+\subsection{The TreeGNN pass}
+The pass ran from 15:39 to 16:31 and overlapped the TimeVAE pass for 52 minutes.
+Its fast rates are the most informative part of the record: the reproduction runs exit in 0.31\,s and
+0.28\,s at accuracy 0.1875 with seed 100, and that value equals the value of the runtime stage, so the
+refactor keeps the behaviour of the original script.
+The Cora target of the paper is higher, and the report places 0.1875 against it in its third figure
+without claiming a reproduction.
+
+Two record gaps of this pass are worth stating:
+\begin{itemize}
+\item \textbf{No seed in the run record.} \texttt{minimal\_run.json} holds no seed field, so the seed
+of 100 lives only in \texttt{RUNTIME\_NOTES.md}, and a machine reader of the record cannot repeat the
+run.
+\item \textbf{No test log.} The 30-test claim rests on the stage summary alone, because
+\texttt{run\_manifest.json} records no test field and no coverage measure.
+\end{itemize}
+
+\subsection{Scores of the two train passes}
+\begin{table}[h]
+\caption{The five product scores of the train passes and the aspect means that the loss uses. The
+TimeVAE pass has the highest level-one loss of the six (0.910) and the TreeGNN pass the lowest of the
+seed configurations (0.837).}
+\label{tab:trainscores}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Pass & Product & Score & C & K & D & P & R \\
+\midrule
+p1 & runtime & 4.3 & 5.0 & 5.0 & 4.0 & 4.0 & 4.5 \\
+p1 & reproduction code & 4.2 & 5.0 & 4.0 & 3.8 & 4.5 & 5.0 \\
+p1 & reproduction report & 3.2 & 2.5 & 4.0 & 3.5 & 4.5 & 3.5 \\
+p1 & innovation code & 4.2 & 4.5 & 4.5 & 4.5 & 4.0 & 4.5 \\
+p1 & innovation report & 4.3 & 5.0 & 4.5 & 4.5 & 4.5 & 4.0 \\
+\cmidrule{2-8}
+p1 & means & 0.910 & 4.40 & 4.40 & 4.06 & 4.30 & 4.30 \\
+\midrule
+p2 & runtime & 3.9 & 4.5 & 4.5 & 3.5 & 4.0 & 4.5 \\
+p2 & reproduction code & 4.2 & 4.5 & 4.0 & 4.5 & 4.0 & 4.5 \\
+p2 & reproduction report & 2.8 & 2.0 & 3.5 & 4.0 & 4.5 & 3.0 \\
+p2 & innovation code & 4.2 & 4.5 & 4.0 & 4.5 & 4.0 & 4.5 \\
+p2 & innovation report & 4.2 & 4.5 & 4.5 & 4.5 & 4.5 & 4.0 \\
+\cmidrule{2-8}
+p2 & means & 0.837 & 4.00 & 4.10 & 4.20 & 4.20 & 4.10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reproduction report is the weakest product in both train passes (3.2 and 2.8), and in both cases
+the reason is the same: the exploration stage never ran, and the report stage owns it.
+The innovation products are stronger than the reproduction products in both passes, which is the
+effect that the long-run term measures.
+
+\subsection{What the two innovations report}
+The TimeVAE innovation states one testable hypothesis with a threshold of five percent and records
+three arms in one file: control 1.0743, conditional 0.8911, and oracle 0.7774.
+The oracle arm is the strongest design decision of the pass, because a real-data reference that beats
+both generators blocks an overclaim.
+The page then lists four statements that its own evidence does not support: cross-seed stability,
+paper-scale behaviour, a fair oracle comparison, and a degree of freedom for the label embedding.
+
+The TreeGNN innovation tests a learned per-layer propagation weight against the fixed unit-weight sum
+of the paper on six fixture and hop-set cells with three seeds each.
+The measured differences are $-0.041667$ at one hop, $0.000000$ at two hops, and $+0.069444$ at three
+hops on the heterophily fixture, and both variants reach 1.000 on the homophily fixture.
+The pooled gain of 0.004629 is two thirds of one test node over 144 nodes, and the report calls the
+depth-three cell a one-cell signal rather than a result.
+That sentence is the behaviour the design asks for: a small gain is reported as a small gain.
+
+\subsection{The two gradients}
+Both passes chose \texttt{apply}, and both named the same weakest aspect.
+\begin{itemize}
+\item \textbf{Rate.} The verified comparison rate is 0.0 against a target of 1.0 in both passes, and it
+is the largest gap in both records.
+\item \textbf{TimeVAE changes.} One Researcher statement on naming the candidate arm, the metric key,
+and the dataset, and one Coder statement on measuring the metric that the benchmark table names.
+\item \textbf{TreeGNN changes.} One Researcher statement on writing the control record and the
+candidate record to named paths with the same key and the same seed list, and one Coder statement on
+the record shape.
+\item \textbf{Expected sizes.} The TimeVAE plan expects $+0.25$ on the rate and the TreeGNN plan
+expects $+0.50$; both are expectations and neither is a measurement.
+\end{itemize}
+
+The audit of the two train passes reads 0.104 prompt maturity and 0.000 configuration maturity for
+both, with output parity, render rate, and asset validity at their targets.
+The prompt term of the seed configuration is therefore the same for four of the six passes, and the
+only two passes that move it are the two that ran after a backward pass.

@@ -1,0 +1,114 @@
+\section{The Dataset, the Splits, and the Rubrics}
+\label{app:dataset}
+
+The dataset is a separate repository~\cite{paperloop2026dataset}, and this appendix states what it
+holds so
+that a reader can reproduce the choice of papers and the shape of the score.
+The six passes of this report use six of its papers.
+
+\subsection{What the repository holds}
+\begin{itemize}
+\item \textbf{Twenty-eight papers.} Seventeen come from PaperBench and eleven from ReproduceBench.
+Each paper has a PDF, a licence note, the benchmark identifier, and the retrieval date.
+\item \textbf{Twenty-eight rubrics.} Each rubric is a JSON file with the same stem as its paper, so a
+pass reads \texttt{p5\_\ldots.pdf} and \texttt{r5\_\ldots.json} as one pair.
+\item \textbf{Two fixed subsets.} \texttt{subset-4} holds six papers with the prefix \texttt{p1} to
+\texttt{p6}; \texttt{subset-5} holds twelve papers with the prefix \texttt{p01} to \texttt{p12}, and
+its first six papers are the six of \texttt{subset-4}.
+\item \textbf{A builder and two design notes.} \texttt{tools/build\_evals.py} rebuilds the evaluation
+index and refuses a tree that breaks the naming rule, and \texttt{evals\_design.md} and
+\texttt{paper-filter.md} state why a paper is in the set.
+\end{itemize}
+
+The naming rule is \texttt{YEAR\_FIRST-AUTHOR\_SHORT-TITLE}, and it is the only identifier that the
+plugin uses.
+A rubric that a pass reads holds its own paper metadata, so a renamed file cannot silently change the
+paper that a pass scores.
+
+\begin{table}[h]
+\caption{The six papers of \texttt{subset-4}. The six passes use these papers, and the prefix is the
+identifier that the workspace directory and every record carry.}
+\label{tab:subset4}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l L{5.0cm}@{}}
+\toprule
+Id & Year & Short title \\
+\midrule
+p1 & 2021 & Desai et al., TimeVAE \\
+p2 & 2021 & Wang and Derr, Tree-Decomposed GNN \\
+p3 & 2023 & Wu et al., Latent Spectral Models \\
+p4 & 2024 & Cai et al., Batch and Match \\
+p5 & 2024 & Rathore et al., Challenges Training PINNs \\
+p6 & 2024 & Sharrock et al., Sequential Neural Score Estimation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:subset4} lists the six.
+The split uses four of them: p1 and p2 are the train papers, and p5 and p6 are the test papers, so
+each paper of the test split appears twice, once at the seed configuration and once at version two.
+Papers p3 and p4 stay unrun, and Section~\ref{sec:limits} counts that as a limit of the evidence and
+not as a saving.
+
+\subsection{Why the rubric cannot demand a paper number}
+The rubric is a reference and not an authority.
+It scores five aspects on a five-point scale, with equal weight on each of completion, correctness,
+depth, presentation, and reproducibility, and it carries one extra weight of 0.4 on the weakest
+aspect.
+The plugin reads the weights and ignores any criterion that asserts a paper result, because a
+criterion of that kind scores the paper and not the agent.
+A pass that reproduces a paper number and a pass that fails to reproduce it can then reach the same
+score, and the difference shows up in the artefact readings instead.
+
+This choice costs something.
+A rubric with a hard target would punish a smoke run, and our runs are smoke runs, so the choice also
+protects the design from its own scale limit.
+Section~\ref{sec:limits} states the cost plainly: the reported numbers describe a pipeline at the
+minimal scale, and no rubric weight can turn a smoke value into a paper value.
+
+\subsection{What is fixed for every pass}
+A pass fixes six things before it starts, and every one of them appears in a record.
+\begin{itemize}
+\item \textbf{Seed.} p5 and p1 use seed 1234, p2 uses seed 100, and p6 uses seed 1.
+\item \textbf{Scale.} Every run uses \texttt{-{}-minimal-scale}; the reduced and full scales exist in
+every entry script and no pass ran them.
+\item \textbf{Device.} Every pass runs on the CPU, and the Runtime subagent records
+\texttt{deviceSupport} as \texttt{cpu} and \texttt{cpu+gpu}.
+\item \textbf{Sampling.} Every subagent runs at temperature 0.2 with high reasoning effort.
+\item \textbf{Python.} The shared runtime is \texttt{uv} managed, and the interpreter version is in
+\texttt{minimal\_run.json}.
+\item \textbf{Paper pair.} One PDF and its rubric, read from the dataset and copied into
+\texttt{original/paper/}.
+\end{itemize}
+
+A seed appears in a run record or it does not exist for the purpose of this report.
+Two passes record a run without a seed field, and Section~\ref{sec:analysis} counts that as one of the
+three defects that the record exposes, because a number without a seed cannot be repeated.
+
+\subsection{The rubric of one paper}
+The rubric of the PINNs paper is the one that four of the six passes read, so it is the best example of
+the instrument.
+Its five aspect definitions are one sentence each:
+\begin{itemize}
+\item \emph{completion}: every named artefact and behaviour exists and works end to end.
+\item \emph{correctness}: the recorded evidence supports each claim and each number.
+\item \emph{depth}: the deliverable names the gap, the limit, and the reason, not only the outcome.
+\item \emph{presentation}: the report, the documentation website, and the assets are complete and
+readable.
+\item \emph{reproducibility}: the commands, the seed, the versions, and the inputs repeat every recorded
+run.
+\end{itemize}
+
+The five weights are 0.2 each and the weakest aspect carries an extra 0.4, so a pass that is strong
+everywhere and weak in one place still pays for the weak place.
+The same file also carries the benchmark block of the paper: 1963 leaf criteria with a weight sum of
+2514, split into Code Development (126), Code Execution (1815), and Result Analysis (22).
+
+That block is recorded and not scored, and the rubric states why in its own note: PaperBench publishes
+no per-paper agent grade, so a target that claimed to be the paper's grade would be a fabrication.
+The target of every task is therefore the task contract at full score, and the benchmark numbers stay in
+the file as provenance.
+This is the mechanism behind decision D16 of Appendix~\ref{app:decisions}, and it is the reason a rubric
+of this dataset cannot demand a paper number even when it holds one.

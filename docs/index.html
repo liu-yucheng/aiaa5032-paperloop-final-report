@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overview | PaperLoop group final report</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="docs.css" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("paperloop-lang");
+          if (saved === "zh") document.documentElement.dataset.lang = "zh";
+        } catch (error) {
+          void error;
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-title" href="index.html">📄 <span lang="en">PaperLoop group final report</span><span lang="zh">PaperLoop 小组结题报告</span></a>
+        <nav class="toolbar" aria-label="Page navigation">
+          <a href="index.html" aria-current="page">🏠 <span lang="en">Overview</span><span lang="zh">概览</span></a>
+          <a href="report.html">📜 <span lang="en">Report Map</span><span lang="zh">报告地图</span></a>
+          <a href="records.html">🔢 <span lang="en">Numbers</span><span lang="zh">数字</span></a>
+          <a href="changelog.html">🗓️ <span lang="en">Changelogs</span><span lang="zh">更新日志</span></a>
+          <button class="lang-toggle" type="button" data-lang-toggle title="Language · 语言">
+            <span lang="en">中文</span><span lang="zh">English</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="page">
+      <p class="eyebrow"><span lang="en">AIAA5032 · Foundations of AI · Group project</span><span lang="zh">AIAA5032 · 人工智能基础 · 小组项目</span></p>
+      <h1>🏠 <span lang="en">Overview</span><span lang="zh">概览</span></h1>
+
+      <section lang="en">
+        <p class="lede">
+          📌 One paper PDF in. Five artefacts out, one configuration back, and one scalar that says whether the loop
+          improved.
+        </p>
+
+        <h2 id="what">🎯 What this report is</h2>
+        <ul>
+          <li>🧩 <span class="term">PaperLoop</span> — a DeepSeek Harness plugin that trains a paper-reproduction agent team.
+            <ul>
+              <li>🧱 <span class="term">Eight stages</span> — one forward pass over one paper, plus one backward pass.</li>
+              <li>🧑‍🤝‍🧑 <span class="term">Five subagents</span> — Runtime, Coder, Researcher, Evaluator, Evolver.</li>
+              <li>📉 <span class="term">One scalar</span> — a level-one loss over twenty measured aspects.</li>
+            </ul>
+          </li>
+          <li>📄 <span class="term">This report</span> — 8 pages of main content plus 17 pages of appendices.
+            <ul>
+              <li>🧾 <span class="term">Claim</span> — the configuration is a parameter set, the loss is a measurement, and the
+                gradient is what turns one into the other.</li>
+              <li>🔍 <span class="term">Honest result</span> — the loss falls 54.6 % and 53.7 %, and the artefact term gets
+                worse over the same pair of runs.</li>
+            </ul>
+          </li>
+          <li>🗃️ <span class="term">Evidence</span> — six recorded passes over four papers, three domains, two test papers.
+            <ul>
+              <li>🔁 <span class="term">Reproducible</span> — every number comes from a file in the dataset repository.</li>
+              <li>🚫 <span class="term">No transcript</span> — no number in the report comes from a chat log.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="where">🧭 Where to read</h2>
+        <ul>
+          <li>📜 <a href="report.html">Report map</a> — the section list and the claim that each section carries.</li>
+          <li>🔢 <a href="records.html">Numbers</a> — the six passes, the two test papers, and the four audit gates.</li>
+          <li>🗓️ <a href="changelog.html">Changelogs</a> — the repository history.</li>
+        </ul>
+
+        <h2 id="sources">🔌 Sources</h2>
+        <ul>
+          <li>🔌 <a href="https://github.com/liu-yucheng/aiaa5032-paperloop">Plugin</a> — the harness the report measures.</li>
+          <li>🗃️ <a href="https://github.com/liu-yucheng/aiaa5032-paperloop-dataset">Dataset</a> — the papers, the rubrics, and the six passes.</li>
+          <li>🧑‍🤝‍🧑 <span class="term">Team</span> — LIU Yucheng, HUANG Junkai, RONG Yan, CHEN Fangda, LIU Chang.</li>
+        </ul>
+      </section>
+
+      <section lang="zh">
+        <p class="lede">📌 输入一篇论文 PDF。输出五件产物，回写一份配置，并给出一个标量来判断闭环是否进步。</p>
+
+        <h2>🎯 本报告是什么</h2>
+        <ul>
+          <li>🧩 <span class="term">PaperLoop</span> —— 一个训练论文复现智能体团队的 DeepSeek Harness 插件。
+            <ul>
+              <li>🧱 <span class="term">八个阶段</span> —— 一篇论文一次前向，加一次反向。</li>
+              <li>🧑‍🤝‍🧑 <span class="term">五个子智能体</span> —— Runtime、Coder、Researcher、Evaluator、Evolver。</li>
+              <li>📉 <span class="term">一个标量</span> —— 覆盖二十个测量方面的一级损失。</li>
+            </ul>
+          </li>
+          <li>📄 <span class="term">本报告</span> —— 正文 8 页，附录 17 页。
+            <ul>
+              <li>🧾 <span class="term">主张</span> —— 配置是参数集，损失是测量，梯度把前者变成后者。</li>
+              <li>🔍 <span class="term">诚实结果</span> —— 损失分别下降 54.6 % 与 53.7 %，而同一对运行里产物项变差。</li>
+            </ul>
+          </li>
+          <li>🗃️ <span class="term">证据</span> —— 四篇论文、三个领域、两篇测试论文，共六次记录在案的运行。</li>
+        </ul>
+
+        <h2>🧭 阅读路径</h2>
+        <ul>
+          <li>📜 <a href="report.html">报告地图</a> —— 章节清单与每章承担的主张。</li>
+          <li>🔢 <a href="records.html">数字</a> —— 六次运行、两篇测试论文、四道审计闸门。</li>
+          <li>🗓️ <a href="changelog.html">更新日志</a> —— 仓库历史。</li>
+        </ul>
+      </section>
+    </main>
+    <script src="lang.js"></script>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+\section{Dossier A: The Two Seed Passes}
+\label{app:seed}
+
+This appendix and the two that follow are the pass-level record that the body of the report
+summarises.
+Each dossier states the clock of every stage, the score that the Evaluator gave to every product, and
+the finding that the Evaluator recorded in its own words.
+A number that appears here and nowhere in the body is a number that the body does not need.
+
+\subsection{The PINNs pass at the seed configuration}
+The pass ran on 5 December 2026 from 12:37 to 13:27, and it is the only pass in which all four Coder
+aspects reach one.
+The Runtime subagent needed 108\,s of uncharged setup time for the \texttt{torch} download, and the
+shared environment path is 149 characters, above the 120-character guidance that the Runtime prompt
+carries.
+
+\begin{table}[h]
+\caption{Stage clock of the PINNs pass at the seed configuration. A stage that records a resume or a
+repair keeps the summed wall clock of every attempt.}
+\label{tab:seedclock}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.5cm} L{1.5cm} r l@{}}
+\toprule
+Stage & Status & Seconds & Note \\
+\midrule
+runtime setup & ok & 493.0 & 108\,s setup uncharged \\
+reproduction code & ok & 341.4 & two runs, 32 tests \\
+reproduction report & ok & 207.9 & one resume, one repair \\
+exploration code & ok & 329.1 & four output files, 105\,KB \\
+innovation code & ok & 113.0 & one resume \\
+innovation report & ok & 211.5 & three figures \\
+self-evaluation & ok & 103.9 & five products \\
+self-evolution & pending & 0.0 & test split, never run \\
+\midrule
+total & & 1799.8 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:seedclock} is the clock.
+The exploration stage is the row that matters for the rest of this report: it ran, it wrote four output
+files, and it is the only exploration row in the six passes that did.
+The evaluation stage scores that artefact inside the reproduction report, so the table of scores has
+five rows and the table of clocks has seven.
+
+\begin{table*}[t]
+\caption{The five products of the two seed passes, the score of each product, and the five sub-scores
+that a judge writes. The mean column repeats the aspect means that the loss uses.}
+\label{tab:seedscores}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l L{1.7cm} r r r r r r r r@{}}
+\toprule
+Pass & Product & Score & Compl. & Correct. & Depth & Present. & Reprod. & Hours & \\
+\midrule
+p5 & runtime setup & 4.3 & 4.6 & 4.6 & 3.6 & 3.8 & 4.8 & 6 & \\
+p5 & reproduction code & 4.3 & 4.6 & 4.2 & 4.2 & 4.2 & 4.6 & 40 & \\
+p5 & reproduction report & 4.1 & 4.4 & 4.0 & 4.6 & 3.6 & 4.4 & 44 & \\
+p5 & innovation code & 4.2 & 4.4 & 4.0 & 4.2 & 4.2 & 4.4 & 36 & \\
+p5 & innovation report & 4.3 & 4.6 & 4.4 & 4.6 & 4.4 & 3.8 & 18 & \\
+\cmidrule{2-9}
+p5 & mean of the pass & 0.906 & 4.52 & 4.24 & 4.24 & 4.04 & 4.40 & 144 & \\
+\midrule
+p6 & runtime setup & 4.4 & 4.6 & 4.5 & 4.4 & 4.2 & 4.5 & 6 & \\
+p6 & reproduction code & 4.2 & 4.7 & 4.3 & 4.3 & 4.3 & 4.0 & 26 & \\
+p6 & reproduction report & 3.3 & 2.2 & 4.5 & 4.6 & 4.6 & 3.6 & 14 & \\
+p6 & innovation code & 4.0 & 4.6 & 3.6 & 4.4 & 4.1 & 4.5 & 18 & \\
+p6 & innovation report & 4.4 & 4.7 & 4.6 & 4.6 & 4.5 & 4.2 & 9 & \\
+\cmidrule{2-9}
+p6 & mean of the pass & 0.846 & 4.16 & 4.30 & 4.46 & 4.34 & 4.16 & 73 & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The row to read first is the reproduction report of the SNPSE pass at 3.3.
+Completion is 2.2 because the exploration stage that the report stage owns ended with zero attempts,
+and every accuracy claim of the paper is marked not tested.
+Correctness is 4.5 on the same row, which is the point of a five-way split: the artefact is honest and
+incomplete, and a single score would have hidden one of the two facts.
+
+\subsection{What the PINNs pass produced}
+The Evaluator's reading of the five products, with the numbers that its own record holds:
+\begin{itemize}
+\item \textbf{Reproduction code.} Nine modules and five optimizer arms, 32 tests with no failure, and a
+documentation site of ten pages.
+The primary value 1.0427 comes from two Adam steps on an 8-16-8 network, so it is a smoke value.
+The NNCG arm and the L-BFGS schedules exist and never run, so the arms that the paper compares stay
+untested.
+\item \textbf{Reproduction report.} Nine paper claims mapped to artefacts, seven of them open,
+unsupported, or partial.
+The exploration reports $R = 0.083$, $2.935$, and $0.231$ against a threshold of 10, and 0 of 3 seeds
+meet it.
+The page places its reference list between section seven and section eight, so the numbered order
+breaks at the end.
+\item \textbf{Innovation code.} A landscape-aware arm cuts the mean residual error ratio to 0.0088
+over three seeds, and the test $L^2$ ratio of the same runs reaches 0.4903.
+The gain is therefore a factor near two on the solution error and not the factor near one hundred on
+the residual, and the balance weights sit on their lower bound from step 15, so no ablation separates
+the balance rule from the preconditioner.
+\item \textbf{Innovation report.} Fourteen sections and three figures state the two factors side by
+side: 49 to 3710 on the residual and 1.86 to 2.20 on the solution error.
+The page needs two network commands for its KaTeX style and its code font, so a rebuild without
+network access does not reproduce the page.
+\end{itemize}
+
+\subsection{The gradient of the seed passes}
+The PINNs pass proposed one change, and the decision is \texttt{apply}.
+Its stated weakness is that the comparison record of the Researcher is unreadable in both exploration
+rounds, because the exploration run writes a candidate metric with no control value of the same name.
+The measured size is 0.0 of a target of 1.0 on the verified comparison rate, and 3 of 3 research-tree
+nodes cite no evidence file.
+The change appends one statement to the Researcher prompt and names the repair: match the metric
+identifier of the candidate against the control, and give every tree node one evidence path.
+
+The SNPSE pass proposed two changes and also chose \texttt{apply}.
+Its stated weakness is a pair of numbers that no file pair supports, and it names a latent parity gap
+of about five percentage points between the run record and the input file that the run read.
+The first change appends one statement to the Researcher prompt, and the second appends one statement
+to the Coder prompt on the metric key and the run record.
+
+\subsection{The audit of the two seed passes}
+The seven audit metrics of the PINNs pass read 0.104 prompt maturity, 0.000 configuration maturity,
+100\,\% output parity, 1.00 report render rate, 1.00 asset validity, 0 soft-limit overruns, and 0.00
+verified comparison rate, so the audit verdict of that pass is a pass.
+The SNPSE pass reads the same on six of the seven, and its verdict is a failure on the verified
+comparison rate.
+This is the first place where the composite loss and the audit disagree in direction: the SNPSE pass
+has the lower loss of the two (0.846 against 0.906) and the failing audit, because the loss is an
+average over twenty aspects and the audit is a set of gates.

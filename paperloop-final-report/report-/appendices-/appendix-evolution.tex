@@ -1,0 +1,50 @@
+\section{Evolution Record}
+\label{app:evolution}
+
+Fig.~\ref{fig:maturity} plots the prompt maturity aspect, and Table~\ref{tab:growth} lists the growth of
+the configuration tree.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/appendix-evolution-/fig-maturity.pdf}
+\caption{Measured prompt maturity at configuration v0 and v2.
+The prompt term rises for four subagents and falls for the Researcher, which gained no statement.
+The configuration term of the same version moves from zero to 0.83, because two versions now sit
+above the seed and 54 configuration items moved.
+Both terms are inside the short-run term of \eqref{eq:level2}, and both are measured from files.}
+\label{fig:maturity}
+\end{figure}
+
+\begin{table}[h]
+\caption{Growth of the configuration tree. A statement is one sentence appended to the
+additional-instructions section of one subagent prompt; an adjusted item is one configuration field
+that differs from the seed.}
+\label{tab:growth}
+\centering
+\figfont
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Version & Subagents & Statements added & Adjusted items & Prompt term \\
+\midrule
+v0 (seed) & 5 & 0 & 0 & 0.105 \\
+v1 & 5 & 4 & 27 & not recorded \\
+v2 & 5 & 8 & 54 & 0.224 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The prompt term is the mean of the five subagent values, and the version-one record does not hold
+it, because the maturity aspect was first read at version two.
+The two backward passes were cheap: each one ran the evaluator again on the stored artifacts and wrote
+a tree, with no forward pass repeated.
+The evolver therefore works on evidence that already exists, which is why the loop can afford to run a
+backward pass after every forward pass and why the ledger matters more than the speed.
+
+The ledger states of the six passes are three declared effects, no matched effect, and one paired
+replay.
+The replay belongs to the TimeVAE pass: the same paper ran at v0 and at v2 with the same rubric, and
+the two records exist.
+Its verdict stays provisional because four statements landed between the two versions, so the
+difference of the score cannot be assigned to one of them.
+We keep the record because a future pass with one statement and two scores can close it.

@@ -1,0 +1,53 @@
+\subsection{Five subagents, one owner per artifact}
+\label{sec:subagents}
+
+A subagent is one configuration file, one stage prompt, one tool list, and one set of loss aspects.
+The five subagents differ in role, in tool list, and in the aspects that judge them
+(Table~\ref{tab:subagents}).
+All five run at temperature 0.2 and high reasoning effort, and they inherit the provider and the
+model, so a change of model changes every subagent at once and none of them silently.
+
+\begin{table}[t]
+\caption{The five subagents. Each aspect carries equal weight, except on the Researcher, where the
+verified comparison carries 0.275 and the decision record 0.225. The aspect identifiers are the
+strings that the evaluator writes into the level-three record.}
+\label{tab:subagents}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l L{4.05cm}@{}}
+\toprule
+Subagent & Aspects \\
+\midrule
+Runtime & \texttt{runtime\_manifest}, \texttt{runtime\_environment},
+\texttt{runtime\_scripts}, \texttt{runtime\_minimal\_run} \\
+Coder & \texttt{code\_runs}, \texttt{code\_library}, \texttt{code\_docs},
+\texttt{code\_figures} \\
+Researcher & \texttt{research\_decision}, \texttt{research\_directions},
+\texttt{research\_instructions}, \texttt{research\_probes} \\
+Evaluator & \texttt{evaluation\_evidence}, \texttt{evaluation\_parity},
+\texttt{evaluation\_gradient}, \texttt{evaluation\_consistency} \\
+Evolver & \texttt{evolution\_revision}, \texttt{evolution\_prompt\_appends},
+\texttt{evolution\_weight\_steps}, \texttt{evolution\_depth} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The tool list is a design decision, and one decision carries the weight of the record.
+The Evaluator is the only subagent without the shell.
+A stage that can run code can regenerate a failed artifact, and a regenerated artifact would make the
+loss of another subagent look better than the run that produced it.
+The other four hold the shell because their work needs it: an environment cannot be built without
+one, and a library cannot be tested without one.
+The Evolver therefore needs a different restraint, and it gets one from the integrity gate of
+Section~\ref{sec:contract} rather than from a missing tool.
+
+The prompts are the parameters of the system, so they follow three rules.
+One rule per file: a subagent prompt holds the role, the task, the additional instructions, the
+sampling parameters, the tool list, the memory hints, and the style rules, in that order.
+One style for every prompt: ASD-STE100 non-strict mode, one term for one concept, no abbreviation in
+a name.
+One language for every artifact: the language of the pass, which defaults to US English and which
+the CLI flag \texttt{--language} replaces.
+The style rules are not cosmetic; a report page that a human cannot parse is an artifact that no
+later stage can compare.

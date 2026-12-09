@@ -1,0 +1,32 @@
+\section{Stage Audit}
+\label{app:audit}
+
+Fig.~\ref{fig:gates} holds the recorded status matrix of the six passes.
+A cell is the wall clock of one stage; a hatched cell is a stage that the pass never ran.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.94\columnwidth]{report-/appendices-/appendix-audit-/fig-gates.pdf}
+\caption{Seconds per stage and the recorded status of every cell.
+The exploration stage ran once, in the P5 pass at the seed configuration, and it is absent from the
+five later passes.
+Stage eight is absent from every column because no test or validation pass runs it.}
+\label{fig:gates}
+\end{figure}
+
+The audit tool recomputes the loss from the files on disk, and it checks three things that a single
+loss hides.
+It checks that every evidence path resolves to a file.
+It checks that every task score of the record appears in the rendered report page.
+It checks that the stated level-one loss agrees with the aspect means, and it reports the largest
+disagreement.
+In the P5 pass at v2 the audit finds 22 of 22 evidence paths, 5 of 5 task scores, and a consistency of
+0.986, so the report and the record agree.
+
+Three protection paths exist and none of them fired in our six passes.
+A stage that passes its time limit completes and records one event.
+A stage that returns \textsc{retry} runs again, at most twice, with the failure text appended to its
+prompt.
+A \textsc{blocked} stage stops the pass, records one human intervention, and leaves a resumable state;
+a resumed pass keeps every stage that holds \textsc{ok} and reruns the stopped one.
+We report the paths as designed, and we report that our own data does not exercise them.

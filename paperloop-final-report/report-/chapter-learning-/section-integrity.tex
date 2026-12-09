@@ -1,0 +1,25 @@
+\subsection{What counts as learning, and what does not}
+\label{sec:integrity}
+
+A loop that can move its own number is worthless unless the number resists the move.
+We therefore keep a ledger of the declared effect of every statement, and we re-measure the effect on
+a later pass.
+The ledger has three states: declared, matched, and replayed.
+In our six passes it holds three declared effects, no matched effect, and one paired replay whose
+verdict is still provisional.
+
+The reason is structural, not accidental.
+A declared effect names a target aspect, a direction, and a size.
+To match it, a later pass must score the same aspect on the same paper with the same rubric, and the
+difference must reach the declared size.
+A pass over a different paper cannot match it.
+A pass at a different configuration cannot separate it from the other statements that landed at the
+same time.
+Our two test passes at v2 belong to the second class: four statements landed at v1 and four more at
+v2, so the difference of the loss is the effect of the set, and no single sentence is identified.
+
+We keep the ledger anyway, because an unmatched ledger is evidence about the design of the experiment
+rather than a defect of the plugin.
+It is the reason Section~\ref{sec:limits} reserves the next study for paired replays, and it is the
+reason we report the set-level effect of Section~\ref{sec:results} and refuse to attribute it to a
+sentence.

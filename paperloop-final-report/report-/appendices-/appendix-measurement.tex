@@ -1,0 +1,62 @@
+\section{Measurement Definitions}
+\label{app:measurement}
+
+Every aspect reduces a measurement to a quality in $[0,1]$.
+A count becomes a fraction with $\mathrm{reach}(n,t)=\min(1,n/t)$, so a target of zero scores one and
+a missing artifact scores zero.
+Fig.~\ref{fig:reach} shows the four Coder aspects of one pass as a reached part and a
+remaining part.
+An aspect with two measures takes the mean of the two fractions.
+Table~\ref{tab:aspects} lists the measure of every aspect and one recorded reading from the PINNs pass
+at version two.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/appendix-measurement-/fig-reach.pdf}
+\caption{The four Coder aspects of the PINNs pass at version two, split into the reached part and
+the remaining loss.
+Three aspects stop at 0.67 because one of three tasks produced nothing, and the figure names the
+text that each bar rests on.}
+\label{fig:reach}
+\end{figure}
+
+\begin{table*}[t]
+\caption{The twenty aspects. The reading column quotes the record of the PINNs pass at version
+two, shortened.}
+\label{tab:aspects}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{4.9cm} L{4.5cm} L{7.0cm}@{}}
+\toprule
+Aspect & Measures & Recorded reading \\
+\midrule
+\texttt{runtime\_manifest} & dependency declarations and file bytes & 6 dependencies in 522 bytes \\
+\texttt{runtime\_environment} & installed distributions and configuration & 55 distributions \\
+\texttt{runtime\_scripts} & activation scripts that exist & 12 of 12 \\
+\texttt{runtime\_minimal\_run} & records in the run manifest & 1 record in 1372 bytes \\
+\texttt{code\_runs} & recorded runs per task & 2 reproduction, 0 exploration, 2 innovation \\
+\texttt{code\_library} & library files and bytes & 61 files in 326 kB \\
+\texttt{code\_docs} & documentation pages and bytes & 30 pages in 4.9 MB \\
+\texttt{code\_figures} & named assets and an asset index & two reports hold both \\
+\texttt{research\_decision} & direction text and reason text & 118 and 467 characters \\
+\texttt{research\_directions} & listed directions & 4 in 736 bytes \\
+\texttt{research\_instructions} & instruction files and bytes & 1 file in 262 kB \\
+\texttt{research\_probes} & exploration output files and bytes & 0 files, 0 bytes \\
+\texttt{evaluation\_evidence} & evidence paths that resolve & 22 of 22 \\
+\texttt{evaluation\_parity} & task scores that reach the report & 5 of 5 in 5993 bytes \\
+\texttt{evaluation\_gradient} & proposals and complete proposals & 2 and 2.00 \\
+\texttt{evaluation\_consistency} & stated score against the aspect mean & 0.986 \\
+\texttt{evolution\_revision} & configurations present; seed distance & 5 of 5; seed v0, pass at v2 \\
+\texttt{evolution\_prompt\_appends} & statements gained; plan bytes & 0 of 5; plan 0 bytes \\
+\texttt{evolution\_weight\_steps} & largest weight move against 0.025 & 0.00 times the step \\
+\texttt{evolution\_depth} & points that the plan and the report state & 0 of 5 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The last four rows of Table~\ref{tab:aspects} explain the anomaly of Section~\ref{sec:failures}: a test
+pass stops before stage eight, so two Evolver aspects have no artifact to read and two more have a
+plan file that the pass never wrote.
+The Evolver is judged by a stage that the split does not run.
