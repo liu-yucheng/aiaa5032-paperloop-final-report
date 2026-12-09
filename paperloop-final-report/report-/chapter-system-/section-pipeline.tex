@@ -1,0 +1,46 @@
+\subsection{Eight stages, one paper, one workspace}
+\label{sec:pipeline}
+
+A forward pass executes seven stages in a fixed order and stops.
+Table~\ref{tab:stages} names each stage, its owner, and its deliverable.
+A backward pass executes the eighth stage, self-evolution.
+A validation pass and a test pass run stages one to seven and stop before stage eight, so they write
+a loss and no configuration version.
+
+\begin{table}[t]
+\caption{The stages of one pass, the subagent that owns each stage, and the artifact that the stage
+must leave on disk. Stage eight runs in a backward pass only.}
+\label{tab:stages}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l L{1.35cm} L{3.30cm}@{}}
+\toprule
+Stage & Owner & Deliverable and proof \\
+\midrule
+1 runtime setup & Runtime & original code, environment lock, one recorded minimal run \\
+2 reproduction code & Coder & library, three-flag entry script, two recorded runs, docs site \\
+3 reproduction report & Researcher & report page, benchmark comparison, open directions \\
+4 exploration code & Coder & one candidate arm for each proposed direction \\
+5 innovation code & Coder & control arm and treatment arms on one metric \\
+6 innovation report & Researcher & report page, decision record, claim status \\
+7 self-evaluation & Evaluator & twenty aspects, one scalar loss, gradient proposal \\
+8 self-evolution & Evolver & next configuration version, checkpoint, receipt \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each stage has a reference time limit of 60\,s, 380\,s, 350\,s, or 150\,s, and self-evolution has
+120\,s.
+The limits are a budget, not a wall.
+A stage that passes its limit still completes, the plugin keeps the result, and the self-evaluation
+records one time-limit event.
+In the six passes of Section~\ref{sec:results} no stage passed its limit and no pass recorded an
+event, so our own data does not test the limit design, and Section~\ref{sec:limits} says so.
+
+One pass works inside one workspace directory, named by the timestamp, the paper stem, and the rerun
+count (Appendix~\ref{app:instructions}).
+The workspace is the only channel between stages: stage $n+1$ reads the files of stage $n$ and
+nothing else.
+A stage that reads a conversation instead of a file cannot be scored, so the contract removes that
+class of failure by construction.

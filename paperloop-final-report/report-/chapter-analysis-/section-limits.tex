@@ -1,0 +1,37 @@
+\subsection{Limits and what we would do next}
+\label{sec:limits}
+
+The measurement has five limits, and each of them bounds a claim we would like to make.
+
+\textbf{One seed, one run.}
+Each paper ran once per configuration, and the agent is not deterministic, so no difference in this
+report carries a variance estimate.
+We report six passes, and a six-pass study cannot separate a configuration effect from a run effect.
+
+\textbf{Two train papers and two test papers.}
+The split is small, and one train paper produced the version that the other train paper ran on.
+The test split is the honest part, because its two papers were seen only at the seed configuration and
+at the final one.
+
+\textbf{Untested protection paths.}
+No stage passed a time limit, no stage returned \textsc{retry}, and no pass was interrupted, so the
+limit, the retry, and the resume paths are designed and unmeasured.
+
+\textbf{Counts rewards bulk.}
+The artifact term counts files, bytes, and pages, with a saturating target.
+A large careless library can outscore a small careful one, and the aspect record does not ask whether
+a line of code is correct.
+
+\textbf{No measured human baseline.}
+The 52 expert hours of Fig.~\ref{fig:cost} are our own estimate, not a timed study.
+
+The next study follows from Section~\ref{sec:decomp}, and it has four parts.
+First, freeze the prompt term at the seed configuration and run the artifact term alone, so a fall
+can only come from an artifact.
+Second, make the exploration stage mandatory and score the skip as a loss, so that breadth cannot be
+traded for polish.
+Third, declare one effect per pass and replay the same paper at the next version, so that the ledger
+can match a statement to a change.
+Fourth, mask the aspects of a stage that a split does not run, so that the level-two loss of the
+Evolver is comparable across splits.
+None of the four needs a new model; all four need a stricter experiment.

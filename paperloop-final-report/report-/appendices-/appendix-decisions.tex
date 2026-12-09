@@ -1,0 +1,95 @@
+\section{The Decision Log}
+\label{app:decisions}
+
+A design report that states only the result hides the forks.
+This appendix lists the decisions that shaped the system, the alternative that each one rejected, and
+the reason, so that a reader who disagrees can see exactly what to change.
+
+\begin{table*}[t]
+\caption{The design decisions of the plugin. The identifier is the one that the repository uses in its
+design notes, and the reason column is the constraint that made the alternative unattractive.}
+\label{tab:decisions}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l L{6.4cm} L{4.6cm} L{7.4cm}@{}}
+\toprule
+Id & Decision & Rejected alternative & Reason \\
+\midrule
+D1 & One parameters version is one directory and one checkpoint. & Keep the prompt in one file and
+edit it in place. & A checkpoint makes a rollback and an A/B comparison possible; an edited file keeps
+no evidence of what was compared. \\
+D2 & Twenty aspects in five groups, each on $[0,1]$. & One holistic score per pass. & A holistic score
+cannot say which promise broke, and the gradient needs a target. \\
+D3 & Level one is a weighted mean of the level-two losses. & Sum of the raw aspect losses. & A pass that
+skips a subagent would shrink the sum instead of paying for the gap. \\
+D4 & Two loss terms, short-run $w$ and long-run $1-w$. & One term with a fixed weight of 0.5. & A loop
+that edits prompts must be judged on what reaches disk, and early rounds have no artefact to judge. \\
+D5 & $w$ decays by 0.90 per recorded shot with a floor of 0.50. & Switch to the artefact term at a fixed
+round. & A fixed switch makes round one decisive and unrecoverable; a decay keeps the prompt term
+non-zero. \\
+D6 & Level-one weights follow deliverable ownership: Coder 0.30, Evaluator 0.25, others 0.15. & Equal
+weights over five subagents. & The Coder owns the largest deliverable, and the Runtime owns the
+cheapest one. \\
+D7 & The Researcher weight rises to 0.175 while the Coder falls to 0.275, in steps of 0.025. & Fit the
+weights from the six passes. & Six passes cannot support a fit, and a fitted weight would overfit the
+papers that happened to fail. \\
+D8 & The Researcher group weights the verified comparison 0.275 and the decision record 0.225. & Equal
+weights inside the group. & The comparison is the group's only measurable product, and the record is
+its reason. \\
+D9 & Statements are append-only, one sentence each, at most two per subagent per pass. & Rewrite the
+prompt of the weakest subagent. & A rewrite erases which sentence caused an effect. \\
+D10 & A proposed statement must cite an evidence path. & Accept a proposal with a rationale only. &
+Prose is not a measurement, and the gate is the only place where that can be enforced cheaply. \\
+D11 & The Evolver may not change a limit, a threshold, a target, or an integrity rule. & Let the
+Evolver tune everything. & A system that edits its own acceptance test cannot be measured. \\
+D12 & Stage time limits are reference budgets, not walls. & Kill a stage at its limit. & A killed stage
+writes no artefact and leaves nothing to score. \\
+D13 & A human interrupts, and \texttt{/paperloop\_resume} continues from the stopped stage. & Automatic
+restart from stage one. & A restart re-pays every stage that already succeeded. \\
+D14 & A validation pass and a test pass write no gradient. & Update the tree from every split. & A
+gradient from the test split describes the test papers and nothing else. \\
+D15 & The only channel between stages is the workspace. & Share the conversation between stages. & A
+transcript is not scoreable, and a stage that reads one cannot be audited. \\
+D16 & The rubric is a reference and a paper-result criterion is excluded. & Enforce the paper number.
+& A rubric with a hard target scores the paper, not the agent, and our runs are smoke runs. \\
+D17 & \texttt{-{}-minimal-scale} is the default and the full scale is a reference. & Run the paper
+scale by default. & The stage budget is ten minutes, and a scale that cannot finish teaches nothing. \\
+D18 & The plugin writes \texttt{loss.json} and \texttt{CHECKPOINT.json}; the Evaluator writes
+\texttt{evals.json} and \texttt{gradient.json}. & Let one writer produce every file. & A record that a
+single agent can rewrite is a self-fulfilling record. \\
+D19 & The audit layer carries seven gates with a target each. & Report the loss alone. & One number
+hides which gate broke, and Section~\ref{sec:analysis} needed the gates to make its point. \\
+D20 & Dataset, plugin, and reports live in three repositories. & One monorepo. & The dataset outlives
+the plugin, and a rubric that moves with the code cannot be compared across versions. \\
+D21 & Each test paper runs twice, at the seed configuration and at version two, on one rubric. & Run six
+papers once. & The only clean comparison available is one paper against itself. \\
+D22 & An unmatched declared effect stays in the ledger and in the report. & Drop the ledger when it is
+empty of matches. & An unmatched claim is evidence about the harness, and dropping it hides the
+evidence. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Why some of these are deliberately small}
+D7 moves the weights by 0.025 and D5 floors the prompt term at 0.50.
+Both choices look timid, and both are chosen so that a single pass cannot dominate the tree.
+A weight step of 0.1 would let one failed paper rewrite the priorities, and a prompt term without a
+floor would let one repair pass erase the prompt from the loss.
+The cost of the timidity is visible in the record: two of the three learning gates stayed closed,
+because a step of 0.025 per pass cannot cross a threshold of 0.90 in two passes even when every step is
+correct.
+We accept that cost, and Section~\ref{sec:limits} states it as a limit rather than as an accident.
+
+\subsection{The two decisions that our own data contradicts}
+\begin{itemize}
+\item \textbf{D16 protects the smoke runs and hides the gap.} Excluding the paper-result criterion keeps
+the score honest at the minimal scale, and it also means that no number in this report says whether a
+paper was reproduced.
+\item \textbf{D3 avoids a shrinking sum and hides a skipped task.} A weighted mean over the subagents
+cannot be gamed by skipping, and it also cannot see that the skipped exploration task is one third of
+the Coder's artefact term.
+\end{itemize}
+
+Both are stated in the body as the two places where the next version should change the accounting and
+not only the wording.

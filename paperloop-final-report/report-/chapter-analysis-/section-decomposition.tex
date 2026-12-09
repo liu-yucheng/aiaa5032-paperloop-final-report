@@ -1,0 +1,75 @@
+\subsection{Where the fall comes from}
+\label{sec:decomp}
+
+Equation~\eqref{eq:level2} lets us take the fall apart, because the two versions differ in $w$, in
+$S$, and in $A$ at the same time.
+We take one subagent apart, the Coder, because it carries the largest weight and because its four
+aspects are the ones that this study checks most closely.
+Write the change of the level-two loss as the sum of a short-run contribution and a long-run
+contribution:
+
+\begin{equation}
+\Delta L^{(2)} = \underbrace{\left(w' S' - w S\right)}_{\text{short-run}}
+\;+\; \underbrace{\left((1-w')A' - (1-w)A\right)}_{\text{long-run}}.
+\label{eq:delta}
+\end{equation}
+
+\noindent Fig.~\ref{fig:decomp} decomposes the fall of the Coder of the PINNs pass into the two terms.
+The level-one loss follows from the same equation with the five subagent weights, and the Coder weight
+changes from 0.30 to 0.275 between the two versions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/chapter-analysis-/fig-decomposition.pdf}
+\caption{Waterfall of the level-two loss of the Coder on the PINNs pass, between configuration v0 and
+v2.
+The grey bar is the starting loss, the orange bar is the short-run contribution, the red bar is the
+long-run contribution, and the black bar is the ending loss.
+The short-run term supplies the whole fall, and the artifact term moves the loss up by 0.058.
+The SNPSE pass decomposes the same way: $0.847-0.498+0.041=0.389$.}
+\label{fig:decomp}
+\end{figure}
+
+The result is uncomfortable, and it is the main finding of this report.
+On the PINNs pass the short-run term contributes $-0.553$ and the artifact term $+0.058$, so the sum
+is $-0.496$: $112\,\%$ of the fall comes from the term that measures the prompt and the configuration,
+while the artifact term makes the subagent slightly worse.
+On the SNPSE pass the two numbers are $-0.498$ and $+0.041$, which is $108\,\%$.
+The headline of Section~\ref{sec:results} is therefore a statement about the configuration tree, and
+it is not a statement about the reproduced artifact.
+
+The artifact term did not merely fail to improve; a part of it fell, and the record says which part.
+At v0 the PINNs pass shipped an exploration task: the Coder recorded one exploration run, four
+exploration output files of 105\,KB, 79 library files, and 36 documentation pages, so all four Coder
+aspects scored one and the artifact term of the Coder was zero.
+At v2 the same pass shipped no exploration artifact at all, so three of its four aspects fell from one
+to two thirds, and the Researcher lost its probe aspect for the same reason.
+The composite loss still fell, because the short-run term fell further than the artifact term rose.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/chapter-analysis-/fig-coverage.pdf}
+\caption{Source files per coder task in the six passes.
+The exploration task exists in one of six passes, and the reproduction and innovation tasks exist in
+all six.
+The one green bar is the only exploration artifact that the whole study produced.}
+\label{fig:coverage}
+\end{figure}
+
+The mechanism is a skipped stage, and it is visible in one aspect.
+The Coder owns three tasks with a fixed expectation: two recorded runs for the reproduction task, one
+for the exploration task, and two for the innovation task.
+The aspect \texttt{code\_runs} averages the reach of each task over the same three tasks, so an
+exploration task that writes nothing contributes zero instead of leaving the mean.
+At v2 that zero pulled three of the four Coder aspects from one to two thirds, and the artifact term of
+the Coder rose from zero to 0.25.
+The composite loss fell anyway, because one skipped stage of eight costs less than the prompt term
+pays.
+
+The short-run term, by contrast, grows for a mechanical reason that we designed and that we now
+distrust.
+A statement is appended by the evolver, and the next evaluator measures more statements and more
+bytes of prompt.
+The aspect rises if the text exists, and it does not ask whether the text helped.
+The decay of $w$ is the only defence, and at $k=3$ it leaves $w=0.69$, so a system that appends four
+statements can still buy most of its loss reduction without touching an artifact.

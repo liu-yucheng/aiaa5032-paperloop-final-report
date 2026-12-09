@@ -1,0 +1,15 @@
+./: root folder
+  report.tex: report main source file
+  report.pdf: compiled final report file
+  report-/: report assets folder
+    chapter-<short-title>.tex: chapter LaTeX file
+    chapter-<short-title>-/: chapter assets folder
+      section-<short-title>.tex: section LaTeX file
+      section-<short-title>-/: section assets folder
+      (no more nested subsection and subsubsection structures)
+    refs.tex: references LaTeX file
+    refs.bib: references BibLaTeX file
+    appendices.tex: appendices LaTeX file
+    appendices-/: appendices assets folder
+      appendix-<short-title>.tex: appendix LaTeX file
+      appendix-<short-title>-/: appendix assets folder

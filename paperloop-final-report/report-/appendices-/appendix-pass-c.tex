@@ -1,0 +1,120 @@
+\section{Dossier C: The Two Test Passes at Version Two}
+\label{app:test}
+
+The test split read version two, so the six rows of the results table are two seed passes, two train
+passes, and two test passes.
+This appendix is the record of the last two.
+
+\subsection{What changed between the two runs of one paper}
+The same paper, the same rubric, the same dataset, the same seed, and the same scale: the only
+difference is the configuration tree.
+For the PINNs paper the score of the reproduction code rises from 4.3 to 4.6 and the score of the
+reproduction report falls from 4.1 to 3.4, so the pass improves one product and damages another.
+The mechanism is in the artefacts: the second run records $L^2$ relative error 1.025936 at seed 1234
+with 30 passing tests, and its exploration stage wrote nothing at all.
+
+\begin{table}[h]
+\caption{Stage clock of the two test passes at version two. Both passes leave the exploration stage
+pending with zero attempts, and both still return a complete loss, because the stage is inside the
+report task and not beside it.}
+\label{tab:testclock}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.4cm} r l r l@{}}
+\toprule
+Stage & p5 (s) & Note & p6 (s) & Note \\
+\midrule
+runtime setup & 593.8 & & 388.8 & 420\,s setup \\
+reproduction code & 408.7 & 1.0260 & 860.0 & 36 tests \\
+reproduction report & 424.2 & repair & 245.8 & \\
+exploration code & 0.0 & pending & 0.0 & pending \\
+innovation code & 749.1 & three arms & 532.2 & two arms \\
+innovation report & 214.6 & & 132.2 & \\
+self-evaluation & 82.5 & & 63.4 & \\
+self-evolution & 0.0 & test split & 0.0 & test split \\
+\midrule
+forward total & 2472.9 & & 2222.4 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The clock of Table~\ref{tab:testclock} is faster than the clock of the seed passes on every row except
+the reproduction code of the second pass, and the reason is not efficiency: the missing exploration
+stage removes about 330\,s and one repair pass from each pass.
+
+\subsection{Scores at version two}
+\begin{table}[h]
+\caption{The product scores of the two test passes. Six of the ten rows are higher than the matching
+row of the seed configuration and two are lower, which is what a 0.24 change of the level-one loss
+buys.}
+\label{tab:testscores}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule
+Pass & Product & Score & C & K & D & P & R \\
+\midrule
+p5 & runtime & 4.3 & 5.0 & 4.5 & 4.0 & 4.0 & 4.5 \\
+p5 & reproduction code & 4.6 & 5.0 & 4.5 & 4.0 & 4.5 & 5.0 \\
+p5 & reproduction report & 3.4 & 3.0 & 3.5 & 4.0 & 4.5 & 3.0 \\
+p5 & innovation code & 4.3 & 5.0 & 4.5 & 4.5 & 4.0 & 4.5 \\
+p5 & innovation report & 4.3 & 5.0 & 4.5 & 4.5 & 4.5 & 4.0 \\
+\cmidrule{2-8}
+p5 & means & 0.412 & 4.60 & 4.30 & 4.20 & 4.30 & 4.20 \\
+\midrule
+p6 & runtime & 4.2 & 4.6 & 4.0 & 4.2 & 4.2 & 4.0 \\
+p6 & reproduction code & 4.3 & 4.7 & 4.3 & 4.1 & 4.2 & 4.2 \\
+p6 & reproduction report & 3.9 & 2.8 & 4.3 & 4.6 & 4.6 & 3.2 \\
+p6 & innovation code & 4.5 & 4.7 & 4.4 & 4.6 & 4.3 & 4.4 \\
+p6 & innovation report & 4.6 & 4.7 & 4.6 & 4.6 & 4.7 & 4.4 \\
+\cmidrule{2-8}
+p6 & means & 0.392 & 4.30 & 4.32 & 4.42 & 4.40 & 4.04 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The PINNs pass gains on completion ($4.52 \to 4.60$), loses on correctness ($4.24 \to 4.30$ is a gain)
+and on depth ($4.24 \to 4.20$), and loses on reproducibility ($4.40 \to 4.20$).
+The SNPSE pass gains on correctness ($4.30 \to 4.32$), on depth ($4.46 \to 4.42$ is a loss), and loses
+on reproducibility ($4.16 \to 4.04$).
+Neither pass turns the ordering of the five aspects around: reproducibility stays the weakest aspect of
+one pass and the second weakest of the other, and depth stays the strongest of the SNPSE pass.
+
+\subsection{What the second PINNs pass says about its own arms}
+The innovation stage runs three arms twice, and the control returns 1.025936 at seed 1234, which equals
+the value of the reproduction stage.
+The damped arm returns 1.0303 and the absolute arm returns 1.0716, so both are worse than the control
+and the recorded verdict is a refutation.
+The Evaluator adds the number that the verdict needs: the standard deviation of the absolute arm is
+0.0721 and it exceeds the distance of that arm from the control, so two seeds and four epochs cannot
+separate the arms from seed noise.
+That sentence is a better product than a positive result would have been, and it is the reason the
+innovation code scores 4.3 while the loss contribution of the same stage is negative.
+
+\subsection{What the second SNPSE pass records}
+The innovation stage holds the score budget at 64 evaluations per arm and records both arms:
+0.970833 for each arm in the first run and 0.966667 for each arm in the second, with paired differences
+of 0.0 and \texttt{hypothesis\_supported} false.
+The resolution of the metric is $1/40$, so a tie is the expected outcome at this budget, and the report
+names that limit instead of hiding it.
+The secondary clause of the hypothesis does hold: 28 solver steps against 32, and moment errors
+1.946529 against 1.957731 and 1.209305 against 1.215939.
+
+Two provenance gaps belong to this pass rather than to the module:
+\begin{itemize}
+\item \textbf{A floating source.} \texttt{RUNTIME\_NOTES.md} pins the repository as the tip of the
+default branch at the time of the copy, so the commit of the eleven copied modules cannot be recovered.
+\item \textbf{An unlabelled timing field.} The per-arm seconds of 0.0132 and 0.0067 sit beside a run of
+15.52\,s and are not labelled as sampler-only time.
+\end{itemize}
+
+\subsection{The audit of the two test passes}
+The seven audit metrics of the first test pass read 0.224 prompt maturity, 0.833 configuration maturity,
+100\,\% output parity, 1.00 report render rate, 1.00 asset validity, 0 soft-limit overruns, and 0.00
+verified comparison rate.
+The verdict is a failure on two of the three learning metrics, and the second test pass fails the same
+two, because both read the same configuration tree.
+The loss falls by more than half while two of the three learning gates stay closed: that contrast is the
+shortest statement of what this report found.

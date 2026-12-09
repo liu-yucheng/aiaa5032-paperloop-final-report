@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Numbers | PaperLoop group final report</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="docs.css" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("paperloop-lang");
+          if (saved === "zh") document.documentElement.dataset.lang = "zh";
+        } catch (error) {
+          void error;
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-title" href="index.html">📄 <span lang="en">PaperLoop group final report</span><span lang="zh">PaperLoop 小组结题报告</span></a>
+        <nav class="toolbar" aria-label="Page navigation">
+          <a href="index.html">🏠 <span lang="en">Overview</span><span lang="zh">概览</span></a>
+          <a href="report.html">📜 <span lang="en">Report Map</span><span lang="zh">报告地图</span></a>
+          <a href="records.html" aria-current="page">🔢 <span lang="en">Numbers</span><span lang="zh">数字</span></a>
+          <a href="changelog.html">🗓️ <span lang="en">Changelogs</span><span lang="zh">更新日志</span></a>
+          <button class="lang-toggle" type="button" data-lang-toggle title="Language · 语言">
+            <span lang="en">中文</span><span lang="zh">English</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="page">
+      <p class="eyebrow"><span lang="en">Recorded numbers</span><span lang="zh">记录在案的数字</span></p>
+      <h1>🔢 <span lang="en">Numbers</span><span lang="zh">数字</span></h1>
+
+      <section lang="en">
+        <p class="lede">📌 Six passes, two test papers, one scalar per pass, and four audit gates.</p>
+
+        <h2 id="passes">🧪 The six passes</h2>
+        <ul>
+          <li>🧷 <span class="term">Split</span> — four papers for the train split and two for the test split.
+            <ul>
+              <li>🅿️ P5 PINNs and P6 SNPSE — the two test papers, run at the seed and again at version two.</li>
+              <li>🅿️ P1 TimeVAE and P2 TreeGNN — the two train papers that produced version one and version two.</li>
+            </ul>
+          </li>
+          <li>📉 <span class="term">Result</span> — the level-one loss of the two held-out papers.
+            <ul>
+              <li>0.906 → 0.412, a fall of 54.6 %.</li>
+              <li>0.846 → 0.392, a fall of 53.7 %.</li>
+            </ul>
+          </li>
+          <li>⏱️ <span class="term">Clock</span> — 1800 s, 2914 s, 3790 s, 2983 s, 2473 s, and 2222 s per pass.
+            <ul>
+              <li>🕒 No stage passed its reference limit, so the time-limit path is designed and unmeasured.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="gates">🚪 The four audit gates</h2>
+        <ul>
+          <li>🧾 <span class="term">Provenance</span> — 22 of 22 evidence paths resolve to a file on disk.</li>
+          <li>🖼️ <span class="term">Render</span> — 5 of 5 task scores appear in the rendered report page.</li>
+          <li>⚖️ <span class="term">Parity</span> — the stated loss agrees with the aspect mean, and the consistency
+            reading is 0.986.</li>
+          <li>🧮 <span class="term">Ledger</span> — three declared effects, no match, one paired replay, verdict
+            provisional.</li>
+        </ul>
+
+        <h2 id="artifacts">📦 What the loop produced</h2>
+        <ul>
+          <li>🧱 <span class="term">Code</span> — a library of twelve modules with 1,641 lines in the PINNs pass.
+            <ul>
+              <li>📄 1,198 lines under the paper source directory, plus 1,417 lines of tests and scripts.</li>
+              <li>📚 A documentation site of thirteen pages and 1.5 MB.</li>
+            </ul>
+          </li>
+          <li>🧾 <span class="term">Record</span> — a run manifest with two exit codes, a metric record, and a summary.
+            <ul>
+              <li>🌱 The seed of every run is 1234, and the device is the CPU.</li>
+            </ul>
+          </li>
+          <li>🤖 <span class="term">Configuration</span> — two versions above the seed, 54 adjusted fields, and eight
+            appended statements.
+            <ul>
+              <li>⚖️ The weight of the Coder falls from 0.30 to 0.275, and the Researcher rises from 0.15 to 0.175.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h2 id="source">🗃️ Where each number lives</h2>
+        <ul>
+          <li><code>loss.json</code> — the level-one loss of a pass.</li>
+          <li><code>levels.json</code> — the twenty aspects and the level-two losses.</li>
+          <li><code>state.json</code> — the stage clock and the status of every stage.</li>
+          <li><code>figure-data/figure-data.json</code> — every plotted number of this report.</li>
+        </ul>
+      </section>
+
+      <section lang="zh">
+        <p class="lede">📌 六次运行、两篇测试论文、每次一个标量、四道审计闸门。</p>
+        <h2>🧪 六次运行</h2>
+        <ul>
+          <li>📉 <span class="term">结果</span> —— 两篇留出论文的一级损失从 0.906 降到 0.412（−54.6 %），从 0.846 降到 0.392（−53.7 %）。</li>
+          <li>⏱️ <span class="term">时钟</span> —— 每次 1800 秒到 3790 秒，没有任何阶段超过参考时限。</li>
+        </ul>
+        <h2>🚪 四道闸门</h2>
+        <ul>
+          <li>🧾 证据路径 22/22 可解析；🖼️ 任务分数 5/5 出现在报告页；⚖️ 一致性读数 0.986；🧮 台账三次声明、零次匹配、一次重放。</li>
+        </ul>
+        <h2>🗃️ 数字出处</h2>
+        <ul>
+          <li><code>loss.json</code>、<code>levels.json</code>、<code>state.json</code>、<code>figure-data.json</code>。</li>
+        </ul>
+      </section>
+    </main>
+    <script src="lang.js"></script>
+  </body>
+</html>

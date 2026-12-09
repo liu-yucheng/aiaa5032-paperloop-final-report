@@ -1,0 +1,26 @@
+\begin{abstract}
+An agent that reproduces papers needs a signal that tells it how to improve.
+Most agentic systems answer this need with a fixed prompt, and a human edits the prompt by hand.
+PaperLoop treats the agent as a model with parameters: five subagent configurations, a
+configuration version, and a scalar loss.
+One forward pass turns one paper into five artifacts and writes the loss, and one backward pass turns
+the loss into a new configuration version.
+The loss has three levels and twenty aspects, and it mixes a short-run term, which measures the
+prompt and configuration the system carries, with a long-run term, which measures the artifacts on
+disk.
+We evaluate PaperLoop on six passes over four machine-learning papers.
+The test loss falls from 0.906 to 0.412 on the P5 paper and from 0.846 to 0.392 on the P6 paper
+after two recorded evolution shots, which is 54.6\,\% and 53.7\,\%.
+That fall is real and it is also hollow, and we say so.
+A waterfall over the level-two loss of the Coder shows that the short-run term supplies all of it,
+$-0.553$ on the P5 paper, while the artifact term moves the loss up by $+0.058$.
+The reason is a defect in the measurement and not a gain in the work: the second version skips the
+exploration task, so three of the four Coder aspects fall from 1.000 to 0.667 even though the tasks
+that remain ship more work per task.
+We report the mechanism, the measurement, the five failure modes, and the lessons that follow.
+\end{abstract}
+
+\begin{IEEEkeywords}
+self-evolving agents, paper reproduction, agent evaluation, continuous loss, training loop,
+reproducible research
+\end{IEEEkeywords}

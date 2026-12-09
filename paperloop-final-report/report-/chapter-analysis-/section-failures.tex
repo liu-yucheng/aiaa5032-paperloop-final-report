@@ -1,0 +1,39 @@
+\subsection{Five failure modes that the record exposes}
+\label{sec:failures}
+
+We name five failures, because each of them cost credit that the composite loss did not show.
+
+\textbf{F1: an optional stage.}
+The contract lets the Coder decide whether an exploration round is worth its budget.
+At v0 the Coder ran one exploration arm and wrote four output files; at v2 it ran none, and the pass
+still returned \textsc{ok} for every stage.
+A stage that can be skipped is a stage that a cost-aware agent will skip, and nothing in the loss
+distinguishes a deliberate skip from a missing capability.
+
+\textbf{F2: a skip that costs one third.}
+The fixed task list keeps the mean honest, and it also makes the skip cheap: three of the four Coder
+aspects lose exactly one third, so the Coder artifact term rises from zero to 0.25, which is worth
+$+0.058$ in the loss, while the short-run term pays $0.553$ (Section~\ref{sec:decomp}).
+A stage that the loss does not weight is a stage that a cost-aware agent can drop.
+The fix we propose is a stage weight that a skipped stage cannot earn back, and we did not test it.
+
+\textbf{F3: a stage that a split never runs.}
+A test pass stops before self-evolution, so \texttt{evolution\_prompt\_appends} and
+\texttt{evolution\_depth} have no artifact to read and score zero.
+The artifact term of the Evolver is therefore 0.5 at best in every test pass, which is why the
+Evolver holds a level-two loss of 0.467 at v2 while every other subagent is below 0.41.
+The reported test loss is honest for the composite, and it is unfair to one subagent by
+construction; a per-split aspect mask would repair it.
+
+\textbf{F4: an unmatched ledger.}
+Three effects were declared and none was matched.
+A declared effect needs the same paper, the same rubric, and one changed statement, and our passes
+changed four statements at a time on different papers.
+The learning that the loop performed is therefore real as a change of the tree and unattributed as a
+cause.
+
+\textbf{F5: a reported gap that nobody measured.}
+The TimeVAE pass records \texttt{reconstruction\_mse}=0.2446 after one epoch on a two-percent
+subsample, and it names the benchmark target 0.2083, which is a predictor score on a synthetic series.
+The report states that the gap is undefined, which is the honest reading, and no aspect penalizes the
+pass, because the aspects score the existence of a comparison and not its validity.
