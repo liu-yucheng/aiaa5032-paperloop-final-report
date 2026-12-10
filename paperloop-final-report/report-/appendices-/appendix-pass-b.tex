@@ -8,8 +8,8 @@ produced the whole configuration tree that the test split then read.
 \subsection{The TimeVAE pass}
 The pass ran from 14:36 to 16:33 and it is the slowest pass of the six at 3790\,s of forward time.
 The Runtime stage alone took 1156\,s, because the pin set that the paper needs is a three-way
-constraint: \texttt{keras} 3.3.3 for NumPy 1.26.4, \texttt{tensorflow-intel} 2.16.1 for a
-metadata-only Windows wheel, and \texttt{tensorflow-io-gcs-filesystem} 0.31.0 for a wheel that the
+constraint: \lstinline|keras| 3.3.3 for NumPy 1.26.4, \lstinline|tensorflow-intel| 2.16.1 for a
+metadata-only Windows wheel, and \lstinline|tensorflow-io-gcs-filesystem| 0.31.0 for a wheel that the
 index drops.
 Three stages needed a repair pass, so the record of this pass is the busiest of the six.
 
@@ -55,11 +55,11 @@ without claiming a reproduction.
 
 Two record gaps of this pass are worth stating:
 \begin{itemize}
-\item \textbf{No seed in the run record.} \texttt{minimal\_run.json} holds no seed field, so the seed
-of 100 lives only in \texttt{RUNTIME\_NOTES.md}, and a machine reader of the record cannot repeat the
+\item \textbf{No seed in the run record.} \lstinline|minimal_run.json| holds no seed field, so the seed
+of 100 lives only in \lstinline|RUNTIME_NOTES.md|, and a machine reader of the record cannot repeat the
 run.
 \item \textbf{No test log.} The 30-test claim rests on the stage summary alone, because
-\texttt{run\_manifest.json} records no test field and no coverage measure.
+\lstinline|run_manifest.json| records no test field and no coverage measure.
 \end{itemize}
 
 \subsection{Scores of the two train passes}
@@ -116,7 +116,7 @@ depth-three cell a one-cell signal rather than a result.
 That sentence is the behaviour the design asks for: a small gain is reported as a small gain.
 
 \subsection{The two gradients}
-Both passes chose \texttt{apply}, and both named the same weakest aspect.
+Both passes chose \lstinline|apply|, and both named the same weakest aspect.
 \begin{itemize}
 \item \textbf{Rate.} The verified comparison rate is 0.0 against a target of 1.0 in both passes, and it
 is the largest gap in both records.
@@ -133,3 +133,10 @@ The audit of the two train passes reads 0.104 prompt maturity and 0.000 configur
 both, with output parity, render rate, and asset validity at their targets.
 The prompt term of the seed configuration is therefore the same for four of the six passes, and the
 only two passes that move it are the two that ran after a backward pass.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-pass-b.pdf}
+\caption{The two train passes. Each one writes the next configuration version, and each one adds four statements to the tree. The two papers stay in the train split so that no test paper can decide a configuration.}
+\label{fig:pass-b}
+\end{figure}

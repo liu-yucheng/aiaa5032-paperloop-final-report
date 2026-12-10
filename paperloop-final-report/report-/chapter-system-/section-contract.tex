@@ -2,11 +2,11 @@
 \label{sec:contract}
 
 The plugin adds eleven tools to the harness \cite{deepseek2026harness}, and each name carries the
-\texttt{paperloop\_} prefix: forward, backward, validate, test, feedback, resume, help,
-\texttt{clear\_appdata}, status, audit, and config.
+\lstinline|paperloop_| prefix: forward, backward, validate, test, feedback, resume, help,
+\lstinline|clear_appdata|, status, audit, and config.
 Eight of them are also slash commands, so a human can start a pass from the chat line; the three
 read-only tools answer a question about the state without changing it.
-The plugin source is public \cite{paperloop2026repository}, and each pass writes its own evaluation
+The plugin source is public \cite{paperloop2026dshplugin}, and each pass writes its own evaluation
 record under the application data, outside the paper workspace.
 
 A stage returns one of three statuses: \textsc{ok}, \textsc{retry}, or \textsc{blocked}.

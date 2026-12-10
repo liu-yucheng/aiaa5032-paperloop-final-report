@@ -29,7 +29,7 @@ subagent already owns.
 At version two the tree moves to $p_{v2}=(0.15,\,0.275,\,0.175,\,0.25,\,0.15)$: the evolver may move
 a subagent weight by 0.025 per pass, the moves sum to zero, and the recorded step of the two
 implemented moves is exactly 0.025, which the evaluator checks with
-\texttt{evolution\_weight\_steps}.
+\lstinline|evolution_weight_steps|.
 
 Three design choices in \eqref{eq:level2} decide what the number means.
 
@@ -45,7 +45,7 @@ twelve modules.
 A missing artifact scores zero, and the record names the path that was absent.
 In our passes every evaluation record holds 22 to 22 evidence files that resolve to a file on disk,
 and 5 of 5 task scores appear in the rendered report, which the evaluator checks as
-\texttt{evaluation\_evidence} and \texttt{evaluation\_parity}.
+\lstinline|evaluation_evidence| and \lstinline|evaluation_parity|.
 The consistency aspect compares the stated score against the aspect mean and reached 0.986, so the
 report and the record agree in five of five tasks.
 

@@ -6,14 +6,14 @@ subagent, the exact text to append to the prompt, the reason, the expected effec
 the expected direction, and the expected change.
 The reason must cite an evidence path.
 In the first backward pass the reason for the Coder statement named the reproduction output that
-recorded \texttt{reconstruction\_mse} on a subsampled input, and the reason for the Researcher
+recorded \lstinline|reconstruction_mse| on a subsampled input, and the reason for the Researcher
 statement named the round-0 trial whose verdict was unmeasured.
 A proposal without a path does not pass the gate.
 
-A backward pass applies the gradient and writes a new version $v(N{+}1)$ under \texttt{configs\_rw},
+A backward pass applies the gradient and writes a new version $v(N{+}1)$ under \lstinline|configs_rw|,
 with four artifacts: the new tree, an evolution note, a checkpoint that holds the parent version and
 the applied statements, and a receipt that moves the evaluation and the gradient from
-\texttt{pending} to \texttt{applied}.
+\lstinline|pending| to \lstinline|applied|.
 The statements are append-only, so a version states exactly which sentences it added, and no version
 can rewrite a sentence that an earlier version added.
 
@@ -23,7 +23,7 @@ The Researcher gained none, and its prompt shrank from 843 to 555 bytes, which
 Fig.~\ref{fig:maturity} shows as a fall of its short-run term.
 The recorded effect of one statement is visible in the text.
 The first pass appended to the Coder: measure the metric that the benchmark table names before an
-available metric, and record it in \texttt{metrics.json} under the paper term.
+available metric, and record it in \lstinline|metrics.json| under the paper term.
 That sentence addresses the failure of Section~\ref{sec:problem} directly, and it names the file and
 the key.
 This is the behaviour we wanted from the loop: the repair is specific, it is traceable to a record,

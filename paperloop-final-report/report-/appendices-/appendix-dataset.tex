@@ -12,15 +12,15 @@ The six passes of this report use six of its papers.
 Each paper has a PDF, a licence note, the benchmark identifier, and the retrieval date.
 \item \textbf{Twenty-eight rubrics.} Each rubric is a JSON file with the same stem as its paper, so a
 pass reads \texttt{p5\_\ldots.pdf} and \texttt{r5\_\ldots.json} as one pair.
-\item \textbf{Two fixed subsets.} \texttt{subset-4} holds six papers with the prefix \texttt{p1} to
-\texttt{p6}; \texttt{subset-5} holds twelve papers with the prefix \texttt{p01} to \texttt{p12}, and
-its first six papers are the six of \texttt{subset-4}.
-\item \textbf{A builder and two design notes.} \texttt{tools/build\_evals.py} rebuilds the evaluation
-index and refuses a tree that breaks the naming rule, and \texttt{evals\_design.md} and
-\texttt{paper-filter.md} state why a paper is in the set.
+\item \textbf{Two fixed subsets.} \lstinline|subset-4| holds six papers with the prefix \lstinline|p1| to
+\lstinline|p6|; \lstinline|subset-5| holds twelve papers with the prefix \lstinline|p01| to \lstinline|p12|, and
+its first six papers are the six of \lstinline|subset-4|.
+\item \textbf{A builder and two design notes.} \lstinline|tools/build_evals.py| rebuilds the evaluation
+index and refuses a tree that breaks the naming rule, and \lstinline|evals_design.md| and
+\lstinline|paper-filter.md| state why a paper is in the set.
 \end{itemize}
 
-The naming rule is \texttt{YEAR\_FIRST-AUTHOR\_SHORT-TITLE}, and it is the only identifier that the
+The naming rule is \lstinline|YEAR_FIRST-AUTHOR_SHORT-TITLE|, and it is the only identifier that the
 plugin uses.
 A rubric that a pass reads holds its own paper metadata, so a renamed file cannot silently change the
 paper that a pass scores.
@@ -72,15 +72,15 @@ minimal scale, and no rubric weight can turn a smoke value into a paper value.
 A pass fixes six things before it starts, and every one of them appears in a record.
 \begin{itemize}
 \item \textbf{Seed.} p5 and p1 use seed 1234, p2 uses seed 100, and p6 uses seed 1.
-\item \textbf{Scale.} Every run uses \texttt{-{}-minimal-scale}; the reduced and full scales exist in
+\item \textbf{Scale.} Every run uses \lstinline|--minimal-scale|; the reduced and full scales exist in
 every entry script and no pass ran them.
 \item \textbf{Device.} Every pass runs on the CPU, and the Runtime subagent records
-\texttt{deviceSupport} as \texttt{cpu} and \texttt{cpu+gpu}.
+\lstinline|deviceSupport| as \lstinline|cpu| and \lstinline|cpu+gpu|.
 \item \textbf{Sampling.} Every subagent runs at temperature 0.2 with high reasoning effort.
-\item \textbf{Python.} The shared runtime is \texttt{uv} managed, and the interpreter version is in
-\texttt{minimal\_run.json}.
+\item \textbf{Python.} The shared runtime is \lstinline|uv| managed, and the interpreter version is in
+\lstinline|minimal_run.json|.
 \item \textbf{Paper pair.} One PDF and its rubric, read from the dataset and copied into
-\texttt{original/paper/}.
+\lstinline|original/paper/|.
 \end{itemize}
 
 A seed appears in a run record or it does not exist for the purpose of this report.
@@ -112,3 +112,10 @@ The target of every task is therefore the task contract at full score, and the b
 the file as provenance.
 This is the mechanism behind decision D16 of Appendix~\ref{app:decisions}, and it is the reason a rubric
 of this dataset cannot demand a paper number even when it holds one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-dataset.pdf}
+\caption{The corpus and the two subsets. The project runs four of the twenty-eight papers, and each run reads one PDF and one rubric. The rubric file carries five axes at 0.2 and the weakest axis at 0.4, which is the weighting that Appendix~\ref{app:measurement} turns into a loss.}
+\label{fig:dataset}
+\end{figure}
