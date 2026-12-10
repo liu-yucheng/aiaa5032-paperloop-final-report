@@ -3,6 +3,14 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.2.2
+
+- 🧾 `.gitignore` no longer excludes PDF files.
+  - 📄 The built report (`report.pdf`) is versioned, so a reader gets the delivered document without a build.
+  - 🖼️ Every figure PDF is versioned beside the section that uses it: twelve data figures and fifteen
+    appendix schematics.
+  - 🙈 `preview/` and `figure-data/` stay ignored, because the figure script regenerates both.
+
 ## 🟢 v0.2.1
 
 - ➕ One figure in every appendix, fifteen in total.
