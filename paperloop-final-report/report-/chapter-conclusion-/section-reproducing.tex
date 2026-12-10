@@ -1,0 +1,22 @@
+\subsection{Reproducing this result}
+\label{sec:reproducing}
+
+Every number in this report comes from a file in the dataset repository, and a reader can rebuild the
+six passes without writing a tool.
+
+\textbf{The passes.}
+Clone the dataset, open a DeepSeek Harness session in the repository root with the plugin enabled,
+and run \lstinline|/paperloop_forward| once per paper with the PDF and the rubric of the pass.
+Each pass writes one workspace with its artifact inventory, evaluation record, and plan.
+The two test papers run twice: at the seed configuration and again after
+\lstinline|/paperloop_backward 1|.
+
+\textbf{The numbers.}
+Read \lstinline|loss.json| for the level-one loss, \lstinline|levels.json| for the twenty-one
+aspects, and \lstinline|state.json| for the stage clocks.
+Table~\ref{tab:main} lists the six values that the analysis rests on, and
+Appendix~\ref{app:arithmetic} recomputes each of them by hand from the two level-two losses.
+
+\textbf{The figures.}
+Run \lstinline|python make-figures.py| in the report directory; it reads both ledgers and writes
+twelve PDFs plus one data file that holds every plotted number.

@@ -9,7 +9,7 @@ regenerate the figure and compare the two.
 \begin{table*}[t]
 \caption{The twelve figures, the record that each one reads, and an anchor value that a reader can check
 against the same record. The drawing script writes a vector PDF for the report, a PNG for review, and
-\texttt{figure-data/figure-data.json} with every plotted number.}
+\lstinline|figure-data/figure-data.json| with every plotted number.}
 \label{tab:figures}
 \centering
 \small
@@ -19,26 +19,26 @@ against the same record. The drawing script writes a vector PDF for the report, 
 Figure & What it draws & Record that it reads & Anchor value \\
 \midrule
 Fig.~\ref{fig:teaser} & The eight stages as one chain and the loss of the two test papers before and after
-two shots. & \texttt{loss.json} of the four test rows. & 0.906 and 0.846 fall to 0.411 and 0.392. \\
+two shots. & \lstinline|loss.json| of the four test rows. & 0.906 and 0.846 fall to 0.411 and 0.392. \\
 Fig.~\ref{fig:cost} & The authoring cost of one pass against the recorded agent time. & The pass
 durations of the six sessions. & 52\,h against 0.68\,h. \\
 Fig.~\ref{fig:timeline} & The stage clock of the six passes, split by the owning subagent. &
-\texttt{state.json} of each pass. & 1800\,s to 3790\,s per pass. \\
+\lstinline|state.json| of each pass. & 1800\,s to 3790\,s per pass. \\
 Fig.~\ref{fig:blend} & The short-run weight ladder and the level-two loss of the five subagents. &
-\texttt{levels.json} of the two test rows. & $w = 0.950$, $0.855$, $0.693$. \\
-Fig.~\ref{fig:main} & The level-one loss of the six passes with the relative change. & \texttt{loss.json}
+\lstinline|levels.json| of the two test rows. & $w = 0.950$, $0.855$, $0.693$. \\
+Fig.~\ref{fig:main} & The level-one loss of the six passes with the relative change. & \lstinline|loss.json|
 of the six rows. & $-54.6\,\%$ and $-53.7\,\%$. \\
 Fig.~\ref{fig:decomp} & The waterfall of one level-two loss into its two terms. &
-\texttt{levels.json} of the PINNs pass. & $-0.553$ then $+0.058$. \\
+\lstinline|levels.json| of the PINNs pass. & $-0.553$ then $+0.058$. \\
 Fig.~\ref{fig:coverage} & Source files per task and the state of the four ledger slots. &
-\texttt{state.json} and the two ledgers. & One exploration bar of six. \\
+\lstinline|state.json| and the two ledgers. & One exploration bar of six. \\
 Fig.~\ref{fig:landscape} & The position of PaperLoop and of fourteen related systems. & The published
 claims of the cited systems. & No axis value is measured. \\
-Fig.~\ref{fig:maturity} & Prompt maturity per subagent at two versions. & \texttt{levels.json}
-\texttt{promptGrowth}. & 2, 2, 0, 2, 2 statements. \\
+Fig.~\ref{fig:maturity} & Prompt maturity per subagent at two versions. & \lstinline|levels.json|
+\lstinline|promptGrowth|. & 2, 2, 0, 2, 2 statements. \\
 Fig.~\ref{fig:reach} & The saturating fraction and the four Coder aspects of one pass. &
-\texttt{levels.json} aspect details. & 0.667 on three aspects. \\
-Fig.~\ref{fig:gates} & Seconds and status of every stage of every pass. & \texttt{state.json} of the six
+\lstinline|levels.json| aspect details. & 0.667 on three aspects. \\
+Fig.~\ref{fig:gates} & Seconds and status of every stage of every pass. & \lstinline|state.json| of the six
 passes. & One cell of exploration at 329\,s. \\
 Fig.~\ref{fig:tree} & The workspace layout that the contract fixes. & The contract of the plugin. & No
 value; a layout only. \\
@@ -71,3 +71,10 @@ a causal decomposition, because the two terms move together when a prompt change
 
 Every other figure is a direct plot of a recorded number, and the anchor column of
 Table~\ref{tab:figures} is the fastest way to check one.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-figures.pdf}
+\caption{The provenance chain from the evaluation record to the twelve printed figures. The script reads the same data file that the tables read, so a plotted number and a tabulated number cannot disagree without a failed comparison.}
+\label{fig:figures}
+\end{figure}

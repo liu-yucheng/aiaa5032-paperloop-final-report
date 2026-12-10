@@ -63,15 +63,15 @@ index offered on that day.
 \subsection{Why twelve papers and not twenty-eight}
 A pass costs between 1600 and 3900 seconds of agent wall clock, and the whole set would cost about
 eighteen hours of continuous agent time.
-\texttt{subset-5} holds twelve papers, which is the largest set that one evaluation day can cover with a
-repeat, and \texttt{subset-4} holds six, which is the set that fits in an afternoon with the two
+\lstinline|subset-5| holds twelve papers, which is the largest set that one evaluation day can cover with a
+repeat, and \lstinline|subset-4| holds six, which is the set that fits in an afternoon with the two
 backward passes.
 The choice is a budget decision and not a claim about the other sixteen papers, and
 Section~\ref{sec:limits} states it as one.
 
 \subsection{What a reader can do with the set}
 \begin{enumerate}
-\item Take a paper that no pass has run and run \texttt{/paperloop\_forward} with its rubric.
+\item Take a paper that no pass has run and run \lstinline|/paperloop_forward| with its rubric.
 \item Compare the outcome with the six passes of this report, using the twenty aspects and the seven
 audit gates.
 \item Add the result to the dataset as a seventh run row, without changing the rubric, because the
@@ -81,3 +81,10 @@ rubric is a reference and the record is the evidence.
 Step three is the reason the dataset is a separate repository: a run row can be added by a reader who
 never touches the plugin, and the comparison across papers stays valid only while the rubrics stay
 fixed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-papers.pdf}
+\caption{Twenty-eight papers and the four that the project runs. The grid is the corpus and not a sample: the seed and test rows are the two papers that were run twice, and no other paper was read by any pass.}
+\label{fig:papers}
+\end{figure}

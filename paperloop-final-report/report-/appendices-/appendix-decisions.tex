@@ -45,7 +45,7 @@ D11 & The Evolver may not change a limit, a threshold, a target, or an integrity
 Evolver tune everything. & A system that edits its own acceptance test cannot be measured. \\
 D12 & Stage time limits are reference budgets, not walls. & Kill a stage at its limit. & A killed stage
 writes no artefact and leaves nothing to score. \\
-D13 & A human interrupts, and \texttt{/paperloop\_resume} continues from the stopped stage. & Automatic
+D13 & A human interrupts, and \lstinline|/paperloop_resume| continues from the stopped stage. & Automatic
 restart from stage one. & A restart re-pays every stage that already succeeded. \\
 D14 & A validation pass and a test pass write no gradient. & Update the tree from every split. & A
 gradient from the test split describes the test papers and nothing else. \\
@@ -53,10 +53,10 @@ D15 & The only channel between stages is the workspace. & Share the conversation
 transcript is not scoreable, and a stage that reads one cannot be audited. \\
 D16 & The rubric is a reference and a paper-result criterion is excluded. & Enforce the paper number.
 & A rubric with a hard target scores the paper, not the agent, and our runs are smoke runs. \\
-D17 & \texttt{-{}-minimal-scale} is the default and the full scale is a reference. & Run the paper
+D17 & \lstinline|--minimal-scale| is the default and the full scale is a reference. & Run the paper
 scale by default. & The stage budget is ten minutes, and a scale that cannot finish teaches nothing. \\
-D18 & The plugin writes \texttt{loss.json} and \texttt{CHECKPOINT.json}; the Evaluator writes
-\texttt{evals.json} and \texttt{gradient.json}. & Let one writer produce every file. & A record that a
+D18 & The plugin writes \lstinline|loss.json| and \lstinline|CHECKPOINT.json|; the Evaluator writes
+\lstinline|evals.json| and \lstinline|gradient.json|. & Let one writer produce every file. & A record that a
 single agent can rewrite is a self-fulfilling record. \\
 D19 & The audit layer carries seven gates with a target each. & Report the loss alone. & One number
 hides which gate broke, and Section~\ref{sec:analysis} needed the gates to make its point. \\
@@ -93,3 +93,10 @@ the Coder's artefact term.
 
 Both are stated in the body as the two places where the next version should change the accounting and
 not only the wording.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-decisions.pdf}
+\caption{The decision log as a choice table. Each row names the decision and the alternative that the group rejected, and the report cites the row where a later chapter depends on the choice.}
+\label{fig:decisions}
+\end{figure}

@@ -13,7 +13,7 @@ A backward pass applies the proposal and writes the next configuration version.
 
 The mapping is not decorative.
 It buys three properties that a fixed prompt cannot have.
-First, every loss has a record: the plugin writes \texttt{evals.json} and \texttt{loss.json}, and
+First, every loss has a record: the plugin writes \lstinline|evals.json| and \lstinline|loss.json|, and
 the evaluator must name the file path that supports every reading.
 Second, every proposal names a target aspect, an expected direction, and an expected change, so a
 later pass can check whether the proposal worked.
