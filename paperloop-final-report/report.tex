@@ -6,12 +6,28 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{textcomp}
+\usepackage[T1]{fontenc}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \usepackage{balance}
+\usepackage{listings}
+\lstset{%
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true,
+  frame=none,
+  aboveskip=4pt,
+  belowskip=4pt,
+  extendedchars=true,
+  inputencoding=utf8
+}
 
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\figfont}{\footnotesize}
@@ -26,11 +42,11 @@
 
 \author{
 \IEEEauthorblockN{Yucheng Liu, Junkai Huang, Yan Rong, Fangda Chen, Chang Liu}
-\IEEEauthorblockA{\textit{Thrust of Artificial Intelligence} \\
+\IEEEauthorblockA{\textit{Course AIAA5032, Artificial Intelligence Thrust} \\
 \textit{Hong Kong University of Science and Technology (Guangzhou)}\\
 Guangzhou, China \\
 \{yliu428, jhuang390, yrong854, fchen817, cliu303\}@connect.hkust-gz.edu.cn}
-\thanks{All five authors contributed equally to the course project. The PaperLoop plugin is
+\thanks{All five authors are supposed to contribute equally. The PaperLoop plugin is
 available at \url{https://github.com/liu-yucheng/aiaa5032-paperloop}; the evaluation dataset is
 available at \url{https://github.com/liu-yucheng/aiaa5032-paperloop-dataset}. This report
 describes release 0.24.10 of the plugin, and the six passes ran on release 0.24.2. Each reported number comes from a recorded file of the six
@@ -49,6 +65,7 @@ evaluation passes; Section~\ref{sec:setup} states where each file lives.}
 \input{report-/chapter-analysis}
 \input{report-/chapter-conclusion}
 
+\clearpage
 \input{report-/refs}
 \clearpage
 \input{report-/appendices}

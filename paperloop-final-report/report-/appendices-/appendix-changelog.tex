@@ -6,7 +6,7 @@ This appendix states which release the passes ran, what changed one day later, a
 every number in this report.
 
 \subsection{The release that the passes ran}
-The plugin repository holds 53 tags from \texttt{v0.1.0} on 4 November 2026 to \texttt{v0.24.10} on
+The plugin repository holds 53 tags from \lstinline|v0.1.0| on 4 November 2026 to \lstinline|v0.24.10| on
 9 December 2026, and the package version is 0.24.10.
 The six passes ran on 5 December 2026 under 0.24.2, which is the last release before the first
 measurement repair.
@@ -74,3 +74,10 @@ The honest summary is short: the loop moved, the loss fell, and part of the fall
 reader that two releases then changed.
 A reader who wants the current picture reruns the passes under 0.24.10, and the module now records
 enough to make that rerun a comparison instead of a fresh start.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-changelog.pdf}
+\caption{The release line from the seed version to version 0.24.10. The line is the measurement history and not the product history: each marker is a change that a pass in this report used.}
+\label{fig:changelog}
+\end{figure}

@@ -96,7 +96,7 @@ innovation code scores 4.3 while the loss contribution of the same stage is nega
 \subsection{What the second SNPSE pass records}
 The innovation stage holds the score budget at 64 evaluations per arm and records both arms:
 0.970833 for each arm in the first run and 0.966667 for each arm in the second, with paired differences
-of 0.0 and \texttt{hypothesis\_supported} false.
+of 0.0 and \lstinline|hypothesis_supported| false.
 The resolution of the metric is $1/40$, so a tie is the expected outcome at this budget, and the report
 names that limit instead of hiding it.
 The secondary clause of the hypothesis does hold: 28 solver steps against 32, and moment errors
@@ -104,7 +104,7 @@ The secondary clause of the hypothesis does hold: 28 solver steps against 32, an
 
 Two provenance gaps belong to this pass rather than to the module:
 \begin{itemize}
-\item \textbf{A floating source.} \texttt{RUNTIME\_NOTES.md} pins the repository as the tip of the
+\item \textbf{A floating source.} \lstinline|RUNTIME_NOTES.md| pins the repository as the tip of the
 default branch at the time of the copy, so the commit of the eleven copied modules cannot be recovered.
 \item \textbf{An unlabelled timing field.} The per-arm seconds of 0.0132 and 0.0067 sit beside a run of
 15.52\,s and are not labelled as sampler-only time.
@@ -118,3 +118,10 @@ The verdict is a failure on two of the three learning metrics, and the second te
 two, because both read the same configuration tree.
 The loss falls by more than half while two of the three learning gates stay closed: that contrast is the
 shortest statement of what this report found.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-pass-c.pdf}
+\caption{The two test passes at the seed configuration and at version two. The arrow marks the same pass run twice under the same rubric, so the difference between the two rows is the effect of the two backward passes and not of a new paper.}
+\label{fig:pass-c}
+\end{figure}

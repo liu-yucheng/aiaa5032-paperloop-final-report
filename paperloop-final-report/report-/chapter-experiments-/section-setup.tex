@@ -11,7 +11,7 @@ P5 and P6 are the test split; each of them ran once at the seed configuration an
 so the two test rows at v2 are the honest endpoint of the loop.
 
 A paper pass runs on a CPU-only device with a shared Python environment that the Runtime stage builds
-with \texttt{uv}.
+with \lstinline|uv|.
 Every reported number comes from a file that the pass wrote, and the pass fixes one seed per paper;
 the PINNs pass records seed 1234 and a run of four steps at the minimal scale, because the plugin
 never runs the reduced scale or the full scale.
@@ -20,7 +20,7 @@ temperature 0.2 and high reasoning effort.
 
 The protocol of a measurement is fixed in advance.
 We read the level-one loss, the level-two loss, and the level-three quality from
-\texttt{loss.json}; the stage status and the wall clock from \texttt{state.json}; the artifact
+\lstinline|loss.json|; the stage status and the wall clock from \lstinline|state.json|; the artifact
 inventory from the paper workspace; and the declared effects from the two ledgers.
 No number in this report comes from a transcript, and no number is recomputed by hand.
 The record also holds a rubric layer that a judge fills: five tasks, five axes per task, and a score
