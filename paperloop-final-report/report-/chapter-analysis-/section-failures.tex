@@ -18,8 +18,8 @@ A stage that the loss does not weight is a stage that a cost-aware agent can dro
 The fix we propose is a stage weight that a skipped stage cannot earn back, and we did not test it.
 
 \textbf{F3: a stage that a split never runs.}
-A test pass stops before self-evolution, so \texttt{evolution\_prompt\_appends} and
-\texttt{evolution\_depth} have no artifact to read and score zero.
+A test pass stops before self-evolution, so \lstinline|evolution_prompt_appends| and
+\lstinline|evolution_depth| have no artifact to read and score zero.
 The artifact term of the Evolver is therefore 0.5 at best in every test pass, which is why the
 Evolver holds a level-two loss of 0.467 at v2 while every other subagent is below 0.41.
 The reported test loss is honest for the composite, and it is unfair to one subagent by
@@ -33,7 +33,7 @@ The learning that the loop performed is therefore real as a change of the tree a
 cause.
 
 \textbf{F5: a reported gap that nobody measured.}
-The TimeVAE pass records \texttt{reconstruction\_mse}=0.2446 after one epoch on a two-percent
+The TimeVAE pass records \lstinline|reconstruction_mse|=0.2446 after one epoch on a two-percent
 subsample, and it names the benchmark target 0.2083, which is a predictor score on a synthetic series.
 The report states that the gap is undefined, which is the honest reading, and no aspect penalizes the
 pass, because the aspects score the existence of a comparison and not its validity.

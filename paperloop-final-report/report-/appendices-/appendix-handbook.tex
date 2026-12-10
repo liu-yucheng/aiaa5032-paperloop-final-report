@@ -9,51 +9,55 @@ cost this project the most time.
 \begin{itemize}
 \item \textbf{Report.} TeX Live 2026 with pdfTeX 3.141592653-2.6-1.40.29 and IEEEtran 1.8b, conference
 option. No other LaTeX package is required beyond the standard distribution.
-\item \textbf{Figures.} Python 3 with \texttt{matplotlib} only, and no other plotting library.
+\item \textbf{Figures.} Python 3 with \lstinline|matplotlib| only, and no other plotting library.
 The script writes a vector PDF for the report and a raster PNG for review, so a figure can be checked
 without a LaTeX build.
-\item \textbf{Plugin.} Node.js with \texttt{pnpm}, and a compiled bundle that the plugin host loads.
-\item \textbf{Pass runtime.} \texttt{uv} manages the shared environment, and the environment lives at
-\texttt{runtime/.venv} inside the pass workspace.
+\item \textbf{Plugin.} Node.js with \lstinline|pnpm|, and a compiled bundle that the plugin host loads.
+\item \textbf{Pass runtime.} \lstinline|uv| manages the shared environment, and the environment lives at
+\lstinline|runtime/.venv| inside the pass workspace.
 \end{itemize}
 
 \subsection{Build the report}
-\begin{verbatim}
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true]
 pdflatex report && bibtex report \
   && pdflatex report && pdflatex report
-\end{verbatim}
-The build writes \texttt{report.pdf} with 10 pages: 8 pages of body, 2 pages of references and the
+\end{lstlisting}
+
+The build writes \lstinline|report.pdf| with 10 pages: 8 pages of body, 2 pages of references and the
 short appendices, and the appendices of this revision extend the tail.
 A build without an error prints no line that starts with an exclamation mark, and a build with an
-undefined reference prints \texttt{LaTeX Warning: Reference}.
-The report uses \texttt{balance} so that the last page of the body has two equal columns.
+undefined reference prints \lstinline|LaTeX Warning: Reference|.
+The report uses \lstinline|balance| so that the last page of the body has two equal columns.
 
 \subsection{Rebuild the figures}
-\begin{verbatim}
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true]
 python make-figures.py
-\end{verbatim}
+\end{lstlisting}
+
 The script reads the recorded files under the plugin app data directory and writes twelve PDFs, a PNG
-of each figure under \texttt{preview/}, and \texttt{figure-data/figure-data.json} with every number that
+of each figure under \lstinline|preview/|, and \lstinline|figure-data/figure-data.json| with every number that
 a figure draws.
-A reader who points \texttt{PAPERLOOP\_APP\_DATA} at a copy of the app data reproduces the figures from
+A reader who points \lstinline|PAPERLOOP_APP_DATA| at a copy of the app data reproduces the figures from
 the record and not from the report.
 
 \subsection{Run one pass}
-\begin{verbatim}
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true]
 /paperloop_forward papers/p5_2024_Rathore-Etal_*.pdf \
   --rubrics rubrics/r5_2024_Rathore-Etal_*.json
-\end{verbatim}
-The pass writes one workspace directory named \texttt{<timestamp>\_<paper-stem>\_<rerun>}, an
-evaluation record under \texttt{evals/pending/}, and a plan under \texttt{evolutions/pending/}.
+\end{lstlisting}
+
+The pass writes one workspace directory named \lstinline|<timestamp>_<paper-stem>_<rerun>|, an
+evaluation record under \lstinline|evals/pending/|, and a plan under \lstinline|evolutions/pending/|.
 A forward pass fits ten minutes; the stage reference limits are 60, 380, 350, and 150 seconds and the
 self-evolution limit is 120 seconds.
-A stage that returns \textsc{blocked} stops the pass, and \texttt{/paperloop\_resume} continues it from
+A stage that returns \textsc{blocked} stops the pass, and \lstinline|/paperloop_resume| continues it from
 the stopped stage.
 
 \subsection{Rebuild the index of the dataset}
-\begin{verbatim}
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true]
 python tools/build_evals.py --check
-\end{verbatim}
+\end{lstlisting}
+
 The command verifies the naming rule, the paper and rubric pairing, and the schema of every rubric, and
 it exits non-zero on the first break.
 A rubric that a check rejects cannot be read by a pass, so this command is the gate between the dataset
@@ -62,10 +66,10 @@ and the evaluation.
 \subsection{Check one number}
 Every number in the body has a four-step chain, and a reader who doubts one number walks the chain:
 \begin{enumerate}
-\item \texttt{loss.json} in the evaluation record holds the level-one loss and the aspect means.
-\item \texttt{levels.json} in the pass workspace holds the twenty aspect readings and the prompt growth.
-\item \texttt{evals.json} holds the six-sentence judgement of each product with its five sub-scores.
-\item The artefact under the workspace, for example \texttt{reproduction/code/run\_manifest.json},
+\item \lstinline|loss.json| in the evaluation record holds the level-one loss and the aspect means.
+\item \lstinline|levels.json| in the pass workspace holds the twenty aspect readings and the prompt growth.
+\item \lstinline|evals.json| holds the six-sentence judgement of each product with its five sub-scores.
+\item The artefact under the workspace, for example \lstinline|reproduction/code/run_manifest.json|,
 holds the value that the judgement cites.
 \end{enumerate}
 A number that fails step four is a number this report does not use.
@@ -77,9 +81,9 @@ the record.
 \item \textbf{Windows path length.} A shared environment path of 149 characters broke a POSIX activation
 script in one pass, and another pass records 183 and 208 characters against a comfort limit of 120.
 A pass that fails on activation usually fails here.
-\item \textbf{The CPU wheel index.} \texttt{torch} from the default index pulls a CUDA build that no pass
+\item \textbf{The CPU wheel index.} \lstinline|torch| from the default index pulls a CUDA build that no pass
 can use, so the manifest pins the CPU index and records the pin reason.
-\item \textbf{An undeclared import.} \texttt{sbibm} imports the standard module \texttt{future}, which
+\item \textbf{An undeclared import.} \lstinline|sbibm| imports the standard module \lstinline|future|, which
 its own metadata does not declare, so a clean environment fails until the module is pinned.
 \item \textbf{The interpreter version.} The CPU index held no wheel for Python 3.14 on the pass day, so
 the interpreter version is part of the runtime record and not a detail.
@@ -87,3 +91,10 @@ the interpreter version is part of the runtime record and not a detail.
 
 Each trap has the same shape: it is a property of the environment and not of the paper, and a pass that
 records the property can be repeated while a pass that records only the error cannot.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-handbook.pdf}
+\caption{The four commands that rebuild one pass. The handbook assumes the dataset repository and one workspace, and it names the command that produces each artifact rather than describing the result in prose.}
+\label{fig:handbook}
+\end{figure}

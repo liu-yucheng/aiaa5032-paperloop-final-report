@@ -18,7 +18,7 @@ repository uses, and it is the only artefact that the project kept for a week of
 Date & What the week produced \\
 \midrule
 2026-11-03 & Baseline workspace; the paper-reproduction agent is read and measured by hand. \\
-2026-11-04 & Plugin tag \texttt{v0.1.0}: the eight stages, five subagents, and twenty aspects exist. \\
+2026-11-04 & Plugin tag \lstinline|v0.1.0|: the eight stages, five subagents, and twenty aspects exist. \\
 2026-11-10 & PaperLoop workspace: the loss, the gradient, and the checkpoint become the design. \\
 2026-11-17 & PaperLoop workspace: the append-only statement rule and the plan schema. \\
 2026-11-26 & Course project session: the dataset takes its present shape. \\
@@ -77,3 +77,10 @@ release that nobody measured, and it forced this report to carry a version cavea
 record is one stage that ran once in six passes, and the hole is a contract decision that was fixed
 after the passes and not before them.
 \end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-steering.pdf}
+\caption{The steering record. Four human decisions were written before the pass that used them, and the evolver cannot reopen any of them, which is what keeps the loop from renegotiating its own scope.}
+\label{fig:steering}
+\end{figure}

@@ -29,16 +29,16 @@ constraint that a later stage can check.}
 \toprule
 Id & Statement \\
 \midrule
-runtime-1 & Declare every dependency in \texttt{runtime/pyproject.toml} and install it with
-\texttt{uv sync -{}-project runtime}. \\
-runtime-2 & Keep the shared environment at \texttt{runtime/.venv} and start every run from an
+runtime-1 & Declare every dependency in \lstinline|runtime/pyproject.toml| and install it with
+\lstinline|uv sync --project runtime|. \\
+runtime-2 & Keep the shared environment at \lstinline|runtime/.venv| and start every run from an
 activation script. \\
 runtime-3 & Prove one minimal-scale run of the original code before the stage ends. \\
-coder-1 & Put the reusable library under \texttt{source/} and the entry script \texttt{main.py} beside
+coder-1 & Put the reusable library under \lstinline|source/| and the entry script \lstinline|main.py| beside
 it. \\
-coder-2 & Record every run in \texttt{run\_manifest.json} with its scale flag, seconds, and
+coder-2 & Record every run in \lstinline|run_manifest.json| with its scale flag, seconds, and
 artifacts. \\
-coder-3 & Generate \texttt{docs/index.html} from the library, and never hand-write a figure table. \\
+coder-3 & Generate \lstinline|docs/index.html| from the library, and never hand-write a figure table. \\
 researcher-1 & Name at least two candidate directions before you choose one. \\
 researcher-2 & State one measured weakness of the reproduced artifact as the reason of a
 direction. \\
@@ -47,9 +47,9 @@ question. \\
 evaluator-1 & Score the final artifact only, and cite an existing file for every score. \\
 evaluator-2 & Measure a quantity from a file; do not estimate what a file already states. \\
 evaluator-3 & Name one weakness with a target metric, a direction, and an expected size. \\
-evolver-1 & Append a statement to \texttt{prompts.json}; never rewrite an earlier statement. \\
+evolver-1 & Append a statement to \lstinline|prompts.json|; never rewrite an earlier statement. \\
 evolver-2 & Change one sampling value and one loss weight by at most the step of the constitution. \\
-evolver-3 & State the rollback condition of every change in \texttt{EVOLUTION.md}. \\
+evolver-3 & State the rollback condition of every change in \lstinline|EVOLUTION.md|. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -71,27 +71,27 @@ be checked against it.}
 Id & Statement & Evidence that the plan cites \\
 \midrule
 runtime-v1-1 & Write the seed, the epoch count, the interpreter version, and the torch version inside
-\texttt{minimal\_run.json}. & A run record that cannot be repeated without its seed. \\
-coder-v1-1 & Write \texttt{assets/assets.json} as an object with one \texttt{items} array; give every
-item a \texttt{file}, a \texttt{title}, and a \texttt{frontpage} flag. & Two repair passes on the
+\lstinline|minimal_run.json|. & A run record that cannot be repeated without its seed. \\
+coder-v1-1 & Write \lstinline|assets/assets.json| as an object with one \lstinline|items| array; give every
+item a \lstinline|file|, a \lstinline|title|, and a \lstinline|frontpage| flag. & Two repair passes on the
 asset index shape. \\
 evaluator-v1-1 & Write one completion line for each task that names the artifact which proves the task
-is complete, and cite that artifact in \texttt{evals.json} and \texttt{evals.md}. & A task score with
+is complete, and cite that artifact in \lstinline|evals.json| and \lstinline|evals.md|. & A task score with
 no artefact behind it. \\
-evolver-v1-1 & Name in \texttt{EVOLUTION.md} the level-three aspect that each change targets, and
+evolver-v1-1 & Name in \lstinline|EVOLUTION.md| the level-three aspect that each change targets, and
 revert a change whose targeted aspect falls in two consecutive validation passes. & A change with no
 target and no rollback rule. \\
-runtime-v2-1 & Write \texttt{minimal\_run.json} as an object with one \texttt{records} array, and put
+runtime-v2-1 & Write \lstinline|minimal_run.json| as an object with one \lstinline|records| array, and put
 the scale, the seconds, the exit code, the device, and the seed of each run inside one record. & The
 runtime minimal-run aspect at 0.0 with a record of 1366 bytes. \\
 coder-v2-1 & Measure the metric that the benchmark table of the paper names before an available metric,
-and record it in \texttt{metrics.json} under the term of the paper. & \texttt{reconstruction\_mse}
+and record it in \lstinline|metrics.json| under the term of the paper. & \lstinline|reconstruction_mse|
 named where the benchmark names a predictor score. \\
-evaluator-v2-1 & State in \texttt{gradient.json} for each change the target metric, the expected
+evaluator-v2-1 & State in \lstinline|gradient.json| for each change the target metric, the expected
 direction, and the expected size as a number, and cite the level-two loss and the level-three aspect
-that the change targets. & \texttt{evaluation\_gradient} at 0.1667 of quality. \\
-evolver-v2-1 & Write in \texttt{EVOLUTION.md} the exact file and the exact field of each change with
-the value before and the value after. & \texttt{evolution\_depth} at 0.0 of quality. \\
+that the change targets. & \lstinline|evaluation_gradient| at 0.1667 of quality. \\
+evolver-v2-1 & Write in \lstinline|EVOLUTION.md| the exact file and the exact field of each change with
+the value before and the value after. & \lstinline|evolution_depth| at 0.0 of quality. \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -102,8 +102,8 @@ the candidate metric identifier equals the control identifier of the same run, o
 verdict to unmeasured and name both identifiers.
 The plan of the second pass names a further Researcher statement.
 The published tree holds neither.
-\texttt{configs\_rw/v1/researcher/prompts.json} and \texttt{configs\_rw/v2/researcher/prompts.json}
-both hold the three seed statements and nothing more, and \texttt{researcher/prompt.md} is 24{,}664
+\lstinline|configs_rw/v1/researcher/prompts.json| and \lstinline|configs_rw/v2/researcher/prompts.json|
+both hold the three seed statements and nothing more, and \lstinline|researcher/prompt.md| is 24{,}664
 bytes in all three versions.
 
 Three readings fit the record, and we report the one the files support: the Researcher gained no
@@ -123,3 +123,10 @@ not the size of the improvement, because the tasks that the statements target ar
 loss averages over.
 Section~\ref{sec:analysis} states the consequence, and the ledger in Appendix~\ref{app:evolution} counts
 it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-statements.pdf}
+\caption{The growth of the statement tree across three versions. The Researcher keeps three statements while the other four subagents reach six, which is the asymmetry that Section~\ref{sec:analysis} reads as a mechanism and not as an accident.}
+\label{fig:statements}
+\end{figure}

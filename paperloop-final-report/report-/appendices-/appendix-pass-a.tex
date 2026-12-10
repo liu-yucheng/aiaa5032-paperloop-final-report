@@ -10,7 +10,7 @@ A number that appears here and nowhere in the body is a number that the body doe
 \subsection{The PINNs pass at the seed configuration}
 The pass ran on 5 December 2026 from 12:37 to 13:27, and it is the only pass in which all four Coder
 aspects reach one.
-The Runtime subagent needed 108\,s of uncharged setup time for the \texttt{torch} download, and the
+The Runtime subagent needed 108\,s of uncharged setup time for the \lstinline|torch| download, and the
 shared environment path is 149 characters, above the 120-character guidance that the Runtime prompt
 carries.
 
@@ -107,7 +107,7 @@ network access does not reproduce the page.
 \end{itemize}
 
 \subsection{The gradient of the seed passes}
-The PINNs pass proposed one change, and the decision is \texttt{apply}.
+The PINNs pass proposed one change, and the decision is \lstinline|apply|.
 Its stated weakness is that the comparison record of the Researcher is unreadable in both exploration
 rounds, because the exploration run writes a candidate metric with no control value of the same name.
 The measured size is 0.0 of a target of 1.0 on the verified comparison rate, and 3 of 3 research-tree
@@ -115,7 +115,7 @@ nodes cite no evidence file.
 The change appends one statement to the Researcher prompt and names the repair: match the metric
 identifier of the candidate against the control, and give every tree node one evidence path.
 
-The SNPSE pass proposed two changes and also chose \texttt{apply}.
+The SNPSE pass proposed two changes and also chose \lstinline|apply|.
 Its stated weakness is a pair of numbers that no file pair supports, and it names a latent parity gap
 of about five percentage points between the run record and the input file that the run read.
 The first change appends one statement to the Researcher prompt, and the second appends one statement
@@ -130,3 +130,10 @@ comparison rate.
 This is the first place where the composite loss and the audit disagree in direction: the SNPSE pass
 has the lower loss of the two (0.846 against 0.906) and the failing audit, because the loss is an
 average over twenty aspects and the audit is a set of gates.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-pass-a.pdf}
+\caption{The two seed passes. Both return OK on every stage, and the PINNs pass is the only one whose exploration stage ran. The two losses of these passes are the seed values that every later change is measured against.}
+\label{fig:pass-a}
+\end{figure}

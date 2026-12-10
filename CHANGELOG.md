@@ -3,6 +3,17 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.2.1
+
+- ➕ One figure in every appendix, fifteen in total.
+  - 🖼️ The corpus, the paper grid, the three dossiers, the scorecard, the arithmetic chain, the four
+    innovation designs, the repair line, the release line, the decision table, the statement tree, the
+    steering record, the provenance chain, and the handbook commands.
+  - 📈 The report grows to 27 pages: 8 of main content and 18 of appendices.
+- ✏️ Refreshed the documentation site for the new page counts and the new release.
+- ✅ Build: 27 pages, 8 of main content and 18 of appendices; TeX Live 2026, pdfTeX 1.40.29,
+  IEEEtran 1.8b.
+
 ## 🟢 v0.2.0
 
 - ➕ Nineteen appendices, from the instruction set to the figure handbook.

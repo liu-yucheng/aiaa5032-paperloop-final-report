@@ -19,16 +19,16 @@ strings that the evaluator writes into the level-three record.}
 \toprule
 Subagent & Aspects \\
 \midrule
-Runtime & \texttt{runtime\_manifest}, \texttt{runtime\_environment},
-\texttt{runtime\_scripts}, \texttt{runtime\_minimal\_run} \\
-Coder & \texttt{code\_runs}, \texttt{code\_library}, \texttt{code\_docs},
-\texttt{code\_figures} \\
-Researcher & \texttt{research\_decision}, \texttt{research\_directions},
-\texttt{research\_instructions}, \texttt{research\_probes} \\
-Evaluator & \texttt{evaluation\_evidence}, \texttt{evaluation\_parity},
-\texttt{evaluation\_gradient}, \texttt{evaluation\_consistency} \\
-Evolver & \texttt{evolution\_revision}, \texttt{evolution\_prompt\_appends},
-\texttt{evolution\_weight\_steps}, \texttt{evolution\_depth} \\
+Runtime & \lstinline|runtime_manifest|, \lstinline|runtime_environment|,
+\lstinline|runtime_scripts|, \lstinline|runtime_minimal_run| \\
+Coder & \lstinline|code_runs|, \lstinline|code_library|, \lstinline|code_docs|,
+\lstinline|code_figures| \\
+Researcher & \lstinline|research_decision|, \lstinline|research_directions|,
+\lstinline|research_instructions|, \lstinline|research_probes| \\
+Evaluator & \lstinline|evaluation_evidence|, \lstinline|evaluation_parity|,
+\lstinline|evaluation_gradient|, \lstinline|evaluation_consistency| \\
+Evolver & \lstinline|evolution_revision|, \lstinline|evolution_prompt_appends|,
+\lstinline|evolution_weight_steps|, \lstinline|evolution_depth| \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -48,6 +48,6 @@ sampling parameters, the tool list, the memory hints, and the style rules, in th
 One style for every prompt: ASD-STE100 non-strict mode, one term for one concept, no abbreviation in
 a name.
 One language for every artifact: the language of the pass, which defaults to US English and which
-the CLI flag \texttt{--language} replaces.
+the CLI flag \lstinline|--language| replaces.
 The style rules are not cosmetic; a report page that a human cannot parse is an artifact that no
 later stage can compare.

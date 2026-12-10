@@ -40,9 +40,9 @@ total & & 23 & 10 & 4 \\
 Three categories cover every repair that the record names:
 \begin{itemize}
 \item \textbf{An asset index with the wrong shape.} The contract asks for an object with one
-\texttt{items} array, and four passes wrote a different key first: one pass wrote the key
-\texttt{assets}, and the repair renamed it. Two passes also had to add a \texttt{title} and a
-\texttt{frontpage} flag to every item.
+\lstinline|items| array, and four passes wrote a different key first: one pass wrote the key
+\lstinline|assets|, and the repair renamed it. Two passes also had to add a \lstinline|title| and a
+\lstinline|frontpage| flag to every item.
 \item \textbf{A missing heading.} Two report pages were written without the closing heading that the
 task prompt asks for, and the repair appended it without touching the body of the page.
 \item \textbf{A stage that returned incomplete.} One self-evaluation stage and one innovation stage
@@ -76,3 +76,10 @@ A stage can pass while writing a file that a later reader cannot use, and the tw
 place where a pass could say so.
 A next version should make the exploration stage return \textsc{retry} when it writes no run record,
 because that single change would have caught the largest hole in our six passes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-repairs.pdf}
+\caption{The four repair events and the stage each one touched. Every repair is a gate record, and the three resume paths keep the stages that already hold an ok status, which is why a repair does not cost a full pass.}
+\label{fig:repairs}
+\end{figure}
