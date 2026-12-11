@@ -175,6 +175,15 @@ CODER_MODULES = [
 ]
 
 
+EVALUATOR_CASE = {
+    # Record: the 0.24.5 evaluator measurements of the six supplementary sessions, as
+    # Table tab:evaluator-comparison of the report states them. Pre-training is v0 and
+    # post-training is v2.
+    "P5": {"overall": (0.8999, 0.3878), "artifact": (0.0033, 0.0442)},
+    "P6": {"overall": (0.8164, 0.3547), "artifact": (0.0457, 0.0482)},
+}
+
+
 def save(fig, path: str, stem: str) -> None:
     """Write one figure as a vector PDF and as a preview PNG."""
     target = ROOT / path
@@ -574,6 +583,62 @@ def fig_tree() -> None:
     save(fig, "report-/appendices-/appendix-instructions-", "fig-tree")
 
 
+def fig_evaluator_final_run() -> None:
+    """Draw the supplementary cohort before and after one instruction update.
+
+    The record is the 0.24.5 measurement of six sessions: P5 and P6 are the test papers,
+    and P3 and P4 are the training papers. The left panel holds the overall level-two
+    loss on a 0 to 1 scale; the right panel holds the Evaluator artifact loss on its own
+    scale, because the two terms differ by an order of magnitude.
+    """
+    fig, axes = plt.subplots(1, 2, figsize=(3.45, 1.55))
+    panels = [
+        ("overall", "level-two loss", (0.0, 1.0), [0.0, 0.25, 0.5, 0.75, 1.0]),
+        ("artifact", "Evaluator artifact loss", (0.0, 0.06), [0.0, 0.02, 0.04, 0.06]),
+    ]
+    names = ["P5", "P6"]
+    positions = np.arange(len(names), dtype=float)
+    for ax, (key, label, limits, ticks) in zip(axes, panels):
+        for offset, (phase, colour, hatch) in enumerate(
+            [("before", COLORS["light"], None), ("after", COLORS["evaluator"], None)]
+        ):
+            values = [EVALUATOR_CASE[name][key][offset] for name in names]
+            ax.bar(
+                positions + (offset - 0.5) * 0.34,
+                values,
+                0.34,
+                color=colour,
+                edgecolor="#4D4D4D" if offset == 0 else "white",
+                linewidth=0.4,
+                hatch=hatch,
+                label=f"{phase} training",
+            )
+            for x, value in zip(positions + (offset - 0.5) * 0.34, values):
+                ax.text(
+                    x,
+                    value + limits[1] * 0.03,
+                    f"{value:.4f}",
+                    ha="center",
+                    va="bottom",
+                    fontsize=5.2,
+                    rotation=90,
+                    color="#1F1F1F",
+                )
+        ax.set_xticks(positions)
+        ax.set_xticklabels(names, fontsize=6.0)
+        ax.set_ylim(*limits)
+        ax.set_yticks(ticks)
+        ax.set_title(label, fontsize=6.8, pad=3)
+        ax.tick_params(axis="y", labelsize=6.0)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+    axes[0].set_ylabel("loss", fontsize=6.4)
+    axes[0].legend(loc="upper center", bbox_to_anchor=(1.12, -0.16), ncol=2, fontsize=5.6,
+                   handlelength=1.0, columnspacing=1.0)
+    fig.subplots_adjust(wspace=0.42)
+    save(fig, "report-/chapter-experiments-", "fig-evaluator-final-run")
+
+
 def write_data() -> None:
     """Write the tables that feed the figures, so a reader can rebuild them."""
     DATA.mkdir(parents=True, exist_ok=True)
@@ -585,11 +650,16 @@ def write_data() -> None:
         "prompt_maturity": PROMPT_MATURITY,
         "source_files_per_task": SOURCE_FILES,
         "coder_module_lines": dict(CODER_MODULES),
+        "evaluator_case": EVALUATOR_CASE,
+        "figure_scripts": {
+            "fig-evaluator-final-run": "fig_evaluator_final_run()",
+        },
         "notes": [
             "Times come from sessions/<session>/state.json.",
             "Losses come from evals/<split>/<session>/loss.json.",
             "Maturity values come from levels.levelTwo[].shortRunAspects.",
             "Artifact counts come from the six paper workspaces.",
+            "The supplementary cohort comes from the 0.24.5 evaluator records of six sessions.",
         ],
     }
     text = json.dumps(payload, indent=2)
@@ -611,6 +681,7 @@ def main() -> None:
     fig_reach()
     fig_gates()
     fig_tree()
+    fig_evaluator_final_run()
     write_data()
 
 
