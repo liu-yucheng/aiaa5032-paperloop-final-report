@@ -9,31 +9,7 @@ release, \url{https://github.com/liu-yucheng/aiaa5032-paperloop-dataset/releases
 each folder name starts with the name of the person who ran it. The citation for an item therefore
 names the runner as well as the record, and Table~\ref{tab:dataitems} is the index.
 
-\begin{table}[t]
-\centering
-\caption{The eleven data items. A dash in the last column means that the item is archived and that
-no sentence in this report rests on it.}
-\label{tab:dataitems}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llcl@{}}
-\toprule
-Item & Runner & Passes & Used by \\
-\midrule
-\texttt{few-shot-1} & Y.~Liu & 6 & Sec.~V, App.~G--I \\
-\texttt{few-shot-2} & J.~Huang & 6 & App.~T \\
-\texttt{few-shot-3} & Y.~Rong & 6 & --- \\
-\texttt{longer-training-1} & Y.~Liu & 16 & Sec.~VI-C \\
-\texttt{baseline-no-paperloop-4} & Y.~Liu & 2 & --- \\
-\texttt{baseline-no-paperloop-1} & Y.~Rong & 2 & --- \\
-\texttt{early-one-shot-p02} & J.~Huang & 1 & --- \\
-\texttt{early-one-shot-p03} & Y.~Rong & 1 & --- \\
-\texttt{early-one-shot-p04} & C.~Liu & 1 & --- \\
-\texttt{early-one-shot-p05} & F.~Chen & 1 & --- \\
-\texttt{early-one-shot-p06} & Y.~Liu & 1 & --- \\
-\bottomrule
-\end{tabular}
-\end{table}
+
 
 \subsection{\texttt{few-shot-1}: the six-pass train and test measurement}
 \label{app:item-fewshot-1}
@@ -115,3 +91,29 @@ one paper at a time, with no measurement revision shared across the set. The rep
 conclusion from them. Section~III describes the eight-stage system that replaced this prototype,
 and the contract argument in that section rests on the current code and on Section~V, not on these
 archives.
+
+\begin{table}[t]
+\centering
+\caption{The eleven data items. A dash in the last column means that the item is archived and that
+no sentence in this report rests on it.}
+\label{tab:dataitems}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Item & Runner & Passes & Used by \\
+\midrule
+\texttt{few-shot-1} & Y.~Liu & 6 & Sec.~V, App.~G--I \\
+\texttt{few-shot-2} & J.~Huang & 6 & App.~T \\
+\texttt{few-shot-3} & Y.~Rong & 6 & --- \\
+\texttt{longer-training-1} & Y.~Liu & 16 & Sec.~VI-C \\
+\texttt{baseline-no-paperloop-4} & Y.~Liu & 2 & --- \\
+\texttt{baseline-no-paperloop-1} & Y.~Rong & 2 & --- \\
+\texttt{early-one-shot-p02} & J.~Huang & 1 & --- \\
+\texttt{early-one-shot-p03} & Y.~Rong & 1 & --- \\
+\texttt{early-one-shot-p04} & C.~Liu & 1 & --- \\
+\texttt{early-one-shot-p05} & F.~Chen & 1 & --- \\
+\texttt{early-one-shot-p06} & Y.~Liu & 1 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
