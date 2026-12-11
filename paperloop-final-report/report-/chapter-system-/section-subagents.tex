@@ -2,10 +2,10 @@
 \label{sec:subagents}
 
 A subagent is one configuration file, one stage prompt, one tool list, and one set of loss aspects.
-The five subagents differ in role, in tool list, and in the aspects that judge them
-(Table~\ref{tab:subagents}).
-All five run at temperature 0.2 and high reasoning effort, and they inherit the provider and the
-model, so a change of model changes every subagent at once and none of them silently.
+The five differ in role, in tool list, and in the aspects that judge them (Table~\ref{tab:subagents}).
+They share the provider, the model, temperature 0.2, and high reasoning effort, so a change of model
+changes every subagent at once and none of them silently.
+The loss weights them; this text does not, so every subagent receives the same space below.
 
 \begin{table}[t]
 \caption{The five subagents. Each aspect carries equal weight, except on the Researcher, where the
@@ -33,21 +33,61 @@ Evolver & \lstinline|evolution_revision|, \lstinline|evolution_prompt_appends|,
 \end{tabular}
 \end{table}
 
-The tool list is a design decision, and one decision carries the weight of the record.
-The Evaluator is the only subagent without the shell.
-A stage that can run code can regenerate a failed artifact, and a regenerated artifact would make the
-loss of another subagent look better than the run that produced it.
-The other four hold the shell because their work needs it: an environment cannot be built without
-one, and a library cannot be tested without one.
-The Evolver therefore needs a different restraint, and it gets one from the integrity gate of
-Section~\ref{sec:contract} rather than from a missing tool.
+\subsubsection{Runtime: the environment before the science}
+The Runtime owns stage 1 and nothing later.
+It reads the original repository, and it writes the copy of the original code, an environment lock
+file, and one recorded minimal run, so that a later stage can tell a built environment from a claimed
+one.
+It holds the shell, because an environment cannot be built without one, and its four aspects read the
+manifest, the environment, the scripts, and the minimal run.
+A dependency tree that fails to resolve therefore costs one stage instead of the whole pass.
 
-The prompts are the parameters of the system, so they follow three rules.
-One rule per file: a subagent prompt holds the role, the task, the additional instructions, the
-sampling parameters, the tool list, the memory hints, and the style rules, in that order.
-One style for every prompt: ASD-STE100 non-strict mode, one term for one concept, no abbreviation in
-a name.
-One language for every artifact: the language of the pass, which defaults to US English and which
-the CLI flag \lstinline|--language| replaces.
+\subsubsection{Coder: the artifact that a reader can run}
+The Coder owns stages 2, 4, and 5, which is where inspection-grade artifacts come from.
+It reads the paper, the rubric, and the directions of the Researcher, and it writes a library, a
+three-flag entry script, a documentation site, a metrics file, and one candidate arm for each
+proposed direction.
+It holds the shell, because a library cannot be tested without one, and its four aspects read
+whether the code runs, whether the library and the documentation exist, and whether the figures are
+drawn.
+It carries the largest weight, 0.30 at the seed configuration.
+
+\subsubsection{Researcher: the claim around the artifact}
+The Researcher owns stages 3 and 6, the two report pages.
+It reads the artifacts of the Coder and the comparison table of the paper, and it writes a report
+page, a benchmark comparison, a decision record, and the open directions that stage 4 consumes.
+It holds the shell for its figure scripts, and its four aspects read the decision, the directions,
+the instructions, and the probes.
+It carries the smallest weight, 0.15, because a report is a claim about an artifact that another
+subagent already owns.
+
+\subsubsection{Evaluator: the measurement of the other four}
+\label{sec:evaluator}
+The Evaluator owns stage 7.
+It reads the session state, the attempt history, the recorded interventions, the artifacts of the
+other four subagents, and the canonical rubric, and it writes \texttt{evals.json},
+\texttt{evals.md}, and \texttt{gradient.json} for the Evolver.
+It is the only subagent without the shell: a stage that can regenerate an artifact would make the
+loss of another subagent look better than the run that produced it.
+Its four aspects read evidence resolution, score parity, proposal completeness, and score
+consistency.
+Appendix~\ref{app:evaluator-case} holds its output contract, its one appended rule, and the
+supplementary cohort that exercises it.
+
+\subsubsection{Evolver: the change with a receipt}
+The Evolver owns stage 8, which runs in a backward pass only.
+It reads the stored gradient and the evaluation record, and it writes the next configuration version,
+an evolution note, a checkpoint that names the parent version, and a receipt that moves the
+evaluation from \lstinline|pending| to \lstinline|applied|.
+It holds the shell, and its four aspects read the revision, the appended statements, the weight
+steps, and the depth of the tree.
+It cannot write a stage time limit or a metric definition (Section~\ref{sec:contract}), so the thing
+that produces the number cannot move the number.
+
+Two shared rules keep the five comparable.
+One rule per file: a prompt holds the role, the task, the additional instructions, the sampling
+parameters, the tool list, the memory hints, and the style rules, in that order.
+One style for every prompt and every artifact: ASD-STE100 non-strict mode, one term for one concept,
+and the language of the pass, which defaults to US English and which \lstinline|--language| replaces.
 The style rules are not cosmetic; a report page that a human cannot parse is an artifact that no
 later stage can compare.

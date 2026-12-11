@@ -1,25 +1,24 @@
 \subsection{Agents that improve themselves}
 \label{sec:related-self}
 
-Self-Refine and Reflexion improve one output with feedback inside one episode, with no change to the
-system that produced the output \cite{madaan2023selfrefine,shinn2023reflexion}.
+Self-Refine and Reflexion improve one output with feedback inside one episode and change nothing in
+the system that produced it \cite{madaan2023selfrefine,shinn2023reflexion}.
 Multi-agent code systems such as MetaGPT, ChatDev, and AutoGen fix a role structure and a
 communication protocol, and they improve the artifact, not the protocol
-\cite{hong2023metagpt,qian2023chatdev,wu2023autogen}.
-MLAgentBench and the AI Scientist build longer pipelines over machine-learning tasks and report the
-outcome of the pipeline \cite{huang2023mlagentbench,lu2024aiscientist}.
+\cite{hong2023metagpt,qian2023chatdev,wu2023autogen}, while MLAgentBench and the AI Scientist build
+longer pipelines and report the outcome of the pipeline
+\cite{huang2023mlagentbench,lu2024aiscientist}.
 Prompt-optimization methods such as APE, OPRO, and ProTeGi change the instruction from measured
-feedback, and they are the closest relatives of our evolver
+feedback and are the closest relatives of our evolver
 \cite{zhou2022ape,yang2023opro,pryzant2023protegi}.
-The Darwin G{\"o}del Machine goes further and rewrites its own code under a benchmark
-\cite{zhang2025dgm}, HarnessPro tunes the harness around the agent \cite{pan2026harnesspro}, and the
-recursive line of work lets an accepted rewrite become the agent of the next round
-\cite{srikanth2026recursive}.
+The Darwin G{\"o}del Machine rewrites its own code under a benchmark \cite{zhang2025dgm},
+HarnessPro tunes the harness around the agent \cite{pan2026harnesspro}, and the recursive line lets
+an accepted rewrite become the agent of the next round \cite{srikanth2026recursive}.
 
-Our evolver is a prompt-optimizer with three constraints that the methods above do not impose.
-It edits only a fixed set of configuration fields, with an append-only statement list per subagent.
-It must cite an evidence path for every proposal.
-It writes a new versioned tree, and a validation pass can roll every version back.
+Our evolver is a prompt-optimizer with three constraints that the methods above do not impose: it
+edits only a fixed set of configuration fields with an append-only statement list per subagent, it
+cites an evidence path for every proposal, and it writes a versioned tree that a validation pass can
+roll back.
 Fig.~\ref{fig:landscape} places the systems on two axes.
 
 \begin{figure}[t]
