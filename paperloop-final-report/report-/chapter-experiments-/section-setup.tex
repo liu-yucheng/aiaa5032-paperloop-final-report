@@ -27,6 +27,13 @@ The record also holds a rubric layer that a judge fills: five tasks, five axes p
 on a five-point scale per axis, together with a noise floor of 0.05 and a confidence verdict.
 We report the level-one loss, because it is the number that the evolver consumes, and we use the rubric
 layer only as corroboration.
-The version of the plugin is 0.4; the harness is the DeepSeek Harness that ships the plugin
+The execution version of the plugin is 0.24.2; the harness is the DeepSeek Harness that ships the plugin
 \cite{deepseek2026harness}, and the toolchain of this report is TeX Live 2026 with pdfTeX
 1.40.29.
+
+The main experiment uses the archived LIU cohort records.
+The reported losses were recomputed under measurement revision 0.24.5 on December 6, 2026,
+after the measurement-reader fixes introduced in 0.24.3.
+Execution version and measurement revision are recorded separately.
+The supplementary Evaluator case study uses HUANG's separate P3/P4-training and P5/P6-testing
+cohort, with the same recorded measurement revision~\cite{huang2026selected}.

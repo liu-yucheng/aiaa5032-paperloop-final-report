@@ -1,7 +1,7 @@
 \subsection{The gradient, the version, and the receipt}
 \label{sec:evolution}
 
-The evolver reads the evaluation record and writes a gradient: one object per weak aspect, with the
+Evaluator reads the task artifacts and writes \texttt{gradient.json} as a proposal: one object per weak aspect, with the
 subagent, the exact text to append to the prompt, the reason, the expected effect, the target aspect,
 the expected direction, and the expected change.
 The reason must cite an evidence path.
@@ -10,7 +10,7 @@ recorded \lstinline|reconstruction_mse| on a subsampled input, and the reason fo
 statement named the round-0 trial whose verdict was unmeasured.
 A proposal without a path does not pass the gate.
 
-A backward pass applies the gradient and writes a new version $v(N{+}1)$ under \lstinline|configs_rw|,
+Evolver reads this stored proposal during backward and writes a new version $v(N{+}1)$ under \lstinline|configs_rw|,
 with four artifacts: the new tree, an evolution note, a checkpoint that holds the parent version and
 the applied statements, and a receipt that moves the evaluation and the gradient from
 \lstinline|pending| to \lstinline|applied|.

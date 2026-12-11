@@ -1,0 +1,58 @@
+\subsection{Supplementary Evaluator case study}
+\label{sec:evaluator-results}
+
+We assess Evaluator integration on HUANG's separate six-session cohort:
+P5/P6 pre-training tests, P3/P4 training, batch backward, and P5/P6 post-training tests.
+The pre-update evaluations use v0 and the post-training evaluations use v2.
+All reported measurements in this case study use the supplied 0.24.5 records,
+without pooling them with the LIU main experiment~\cite{huang2026selected}.
+
+All six Evaluator stages complete, covering 30 task-product records.
+Four pass the output contract on the first return; the other two each require one automatic repair.
+The native evidence measurements record 105 resolved references across the six sessions.
+The six stages report 5,193,770 SDK tokens, including cached input and automatic repair calls.
+Token usage is distinct from billed monetary cost.
+
+\begin{table}[t]
+\caption{Evaluator measurements in the supplementary HUANG cohort, using measurement revision 0.24.5.}
+\label{tab:evaluator-comparison}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{3.2cm} c c@{}}
+\toprule
+Measure & P5: v0 $\to$ v2 & P6: v0 $\to$ v2 \\
+\midrule
+Level-two loss & $0.8999\to0.3878$ & $0.8164\to0.3547$ \\
+Artifact loss & $0.0033\to0.0442$ & $0.0457\to0.0482$ \\
+Evidence quality & $1.0\to1.0$ & $1.0\to1.0$ \\
+Score-parity quality & $1.0\to1.0$ & $1.0\to1.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Evaluator's v0 configuration contains three seed instructions.
+The update appends one instruction that compares an audit's generation time with the latest
+evaluated product's completion time and marks older audits as stale.
+The instruction is retained in v2 and included in both post-training prompts.
+In P5, the audit is 12.015 seconds newer than the latest product and is treated as current.
+In P6, it is 3,923.364 seconds older and is marked stale.
+Independent timestamp checks therefore connect the appended instruction to subsequent behavior.
+
+The level-two loss decreases on both papers, while artifact loss increases
+(Table~\ref{tab:evaluator-comparison}).
+Evaluator's maturity-related loss decreases from 0.9471 to 0.4907, and its short-run weight follows
+the recorded shot schedule.
+Thus the blended loss reduction does not establish improved artifact-level performance.
+The observed update demonstrates instruction retention and execution.
+Judgment accuracy and efficiency require repeated trials and independent reference judgments.
+All recorded learning verdicts remain provisional~\cite{huang2026selected}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/chapter-experiments-/fig-evaluator-final-run.pdf}
+\caption{Supplementary HUANG cohort: overall loss and Evaluator artifact loss before and after training.
+Overall loss uses the recomputed 0.24.5 readings.
+The panels use different vertical scales.}
+\label{fig:evaluator-case}
+\end{figure}

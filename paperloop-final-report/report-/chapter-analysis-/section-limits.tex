@@ -35,3 +35,13 @@ can match a statement to a change.
 Fourth, mask the aspects of a stage that a split does not run, so that the level-two loss of the
 Evolver is comparable across splits.
 None of the four needs a new model; all four need a stricter experiment.
+
+\subsubsection{Longer supplementary training}
+The team's ongoing \texttt{paperloop-longer-training-1} experiment follows a separate
+protocol~\cite{liu2026longerprotocol}.
+Eight paper--rubric pairs are assigned to training (pr01--pr04 and pr09--pr12),
+two to validation (pr07 and pr08), and two to testing (pr05 and pr06).
+Validation and testing precede training and are repeated after four batches of two training papers,
+with a backward update after each batch.
+This protocol will provide a longer configuration trajectory for evaluating prompt growth
+and Evaluator behavior; its outcomes are outside the completed experiments reported here.

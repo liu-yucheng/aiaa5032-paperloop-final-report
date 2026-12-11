@@ -1,0 +1,75 @@
+\section{Supplementary Evaluator Records}
+\label{app:evaluator-case}
+
+This appendix reports the separate HUANG cohort used in Section~\ref{sec:evaluator-results}.
+Its training papers are P3 and P4; its test papers are P5 and P6.
+The overall losses use the supplied measurement revision 0.24.5.
+
+
+The following table identifies the six experimental sessions and their evidence-reference
+counts~\cite{huang2026selected}.
+
+\begin{table}[!htbp]
+\caption{Experimental session identifiers and evidence-reference counts.}
+\label{tab:evaluator-sessions}
+\centering
+\figfont
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l l r c@{}}
+\toprule
+Session & Phase & Refs. & Check \\
+\midrule
+\texttt{20261204T012802\_p5\_0} & P5 pre-test & 15 & Pass \\
+\texttt{20261204T013202\_p6\_0} & P6 pre-test & 16 & Pass \\
+\texttt{20261204T013605\_p3\_0} & P3 train & 23 & Pass \\
+\texttt{20261204T014005\_p4\_0} & P4 train & 20 & Pass \\
+\texttt{20261204T171218\_p5\_1} & P5 post-test & 14 & Pass \\
+\texttt{20261204T185656\_p6\_1} & P6 post-test & 17 & Pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first two sessions are the seed tests; the middle two are training evaluations at v0; the last two
+are post-tests at v2.
+The timestamp rule is checked against the two post-test evaluations.
+
+\subsection{Evaluator prompt growth}
+
+
+The selected final experiment begins with three seed statements per subagent.
+The Evaluator statements
+require evidence for scores, direct use of recorded quantities, and measurable proposals.
+In v1 the
+Evaluator adds one timestamp instruction, and v2 preserves the same four entries.
+The earlier three
+statements are unchanged.
+
+\begin{table}[!htbp]
+\caption{Evaluator seed statements and the appended audit-timestamp instruction.}
+\label{tab:evaluator-statements}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{1.3cm} L{6.9cm}@{}}
+\toprule
+Statement & Instruction \\
+\midrule
+Seed 1 & Score the final artifact only, and cite an existing file for every score.
+\\
+Seed 2 & Measure a quantity from a file; do not estimate what a file already states.
+\\
+Seed 3 & Name one weakness with a target metric, a direction, and an expected size.
+\\
+Added at v1 & Compare audit generation time with the latest product completion time,
+and mark a stale audit in \texttt{evals.md}.
+\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The post-test growth record reports Runtime +2, Coder +2, Researcher +0, Evaluator +1, and Evolver +1.
+The configuration update therefore adds six statements across the system.
+
+The timestamp examples in the main text connect the added Evaluator instruction to observed later
+behavior.
+They demonstrate execution, while leaving broader accuracy and efficiency gains open~\cite{huang2026selected}.

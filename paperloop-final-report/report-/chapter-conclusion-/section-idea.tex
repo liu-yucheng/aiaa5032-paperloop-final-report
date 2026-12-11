@@ -1,0 +1,17 @@
+\subsection{Agent configuration as an optimization target}
+\label{sec:idea}
+
+PaperLoop maps a training-loop vocabulary onto an agentic system.
+A paper supplies a task.
+The current
+prompts and configurations guide the forward workflow.
+The Evaluator writes quality judgments and a
+configuration-change proposal; the plugin computes deterministic measurements and the scalar loss.
+Evolver consumes the proposal during backward and writes a configuration revision.
+
+The analogy does not imply differentiation through the foundation model.
+Updates change prompts and
+configuration files.
+A useful record connects the observed weakness, the proposed change and later
+behavior.
+Scientific artifacts remain the evidence of the run that produced them.

@@ -24,7 +24,7 @@ Stage & Owner & Deliverable and proof \\
 4 exploration code & Coder & one candidate arm for each proposed direction \\
 5 innovation code & Coder & control arm and treatment arms on one metric \\
 6 innovation report & Researcher & report page, decision record, claim status \\
-7 self-evaluation & Evaluator & twenty aspects, one scalar loss, gradient proposal \\
+7 self-evaluation & Evaluator & evals.json, evals.md, gradient.json; plugin computes loss \\
 8 self-evolution & Evolver & next configuration version, checkpoint, receipt \\
 \bottomrule
 \end{tabular}
@@ -35,8 +35,8 @@ Each stage has a reference time limit of 60\,s, 380\,s, 350\,s, or 150\,s, and s
 The limits are a budget, not a wall.
 A stage that passes its limit still completes, the plugin keeps the result, and the self-evaluation
 records one time-limit event.
-In the six passes of Section~\ref{sec:results} no stage passed its limit and no pass recorded an
-event, so our own data does not test the limit design, and Section~\ref{sec:limits} says so.
+Stage durations and recorded time-limit events are distinct measurements.
+The stage histories retain overruns and recovery events even when an intervention counter is zero.
 
 One pass works inside one workspace directory, named by the timestamp, the paper stem, and the rerun
 count (Appendix~\ref{app:instructions}).

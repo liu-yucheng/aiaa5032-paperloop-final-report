@@ -6,14 +6,15 @@ PaperLoop maps the parts of a PyTorch training loop onto the parts of an agentic
 The parameters are the six configuration files of the five subagents and the plugin.
 One version of that tree is one checkpoint.
 A paper is one data item.
-The eight-stage pass is the forward pass: it reads the paper, writes artifacts, and writes a loss.
-The evaluator is the loss function, and it writes one scalar loss from twenty measured aspects.
-The evolver is the gradient, and it writes one proposal per weak aspect.
+The seven-stage pass is the forward pass: it reads the paper, writes artifacts, and writes a loss.
+Evaluator writes evidence-based task judgments and a configuration-change proposal.
+The plugin computes the scalar loss from twenty native behavior aspects.
+Evolver applies the proposal during the separate backward stage.
 A backward pass applies the proposal and writes the next configuration version.
 
 The mapping is not decorative.
 It buys three properties that a fixed prompt cannot have.
-First, every loss has a record: the plugin writes \lstinline|evals.json| and \lstinline|loss.json|, and
+First, every loss has a record: Evaluator writes \lstinline|evals.json| and the plugin writes \lstinline|loss.json|, and
 the evaluator must name the file path that supports every reading.
 Second, every proposal names a target aspect, an expected direction, and an expected change, so a
 later pass can check whether the proposal worked.
@@ -24,7 +25,7 @@ instruction set that produced it, and a validation pass can roll the tree back.
 \centering
 \includegraphics[width=\columnwidth]{report-/fig-teaser.pdf}
 \caption{PaperLoop in one figure.
-One forward pass over one paper runs eight stages and five subagents; every arrow between two
+One forward pass over one paper runs seven stages through four subagents; every arrow between two
 stages is a file on disk, and the backward pass writes the next configuration version.
 Section~\ref{sec:results} reports the loss that the loop then moves.}
 \label{fig:teaser}

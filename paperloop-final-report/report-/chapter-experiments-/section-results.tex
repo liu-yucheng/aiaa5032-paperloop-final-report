@@ -12,7 +12,8 @@ same before and after: the Researcher is the worst, the Runtime and the Evaluato
 \caption{The six passes. $L^{(1)}$ is the level-one loss from \texttt{loss.json}; $\Delta$ is the
 change from the seed configuration on the same paper; n/a marks a pass that has no seed-configuration
 counterpart on that paper. The split column names the data split of the pass, and the version column
-names the configuration tree that the pass ran on.}
+names the configuration used when the pass was evaluated.
+Later backward updates do not change the version of an earlier evaluation.}
 \label{tab:main}
 \centering
 \figfont
@@ -23,8 +24,8 @@ Paper & Split & Version & $L^{(1)}$ & $\Delta$ & Wall clock \\
 \midrule
 P5 PINNs & test & v0 & 0.906 & n/a & 1800\,s \\
 P6 SNSE & test & v0 & 0.846 & n/a & 2914\,s \\
-P1 TimeVAE & train & v2 & 0.910 & n/a & 3790\,s \\
-P2 TreeGNN & train & v1 & 0.837 & n/a & 2983\,s \\
+P1 TimeVAE & train & v0 & 0.910 & n/a & 3790\,s \\
+P2 TreeGNN & train & v0 & 0.837 & n/a & 2983\,s \\
 P5 PINNs & test & v2 & \textbf{0.412} & $-0.495$ & 2473\,s \\
 P6 SNSE & test & v2 & \textbf{0.392} & $-0.454$ & 2222\,s \\
 \bottomrule

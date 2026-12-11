@@ -52,32 +52,24 @@ rather than the number of edited files.
 The release note of 0.24.5 adds two rules that matter as much: a correct artefact now earns the whole
 quality of an aspect, and the figure aspect counts an index entry only when it holds bytes.
 
-\subsection{What the repairs imply for our numbers}
-Five of the six repairs can only raise a recorded value, because each one widens what a reader counts.
-The evolver repair can move either way.
-The net effect on the level-two loss is therefore not predictable from the notes alone, and we do not
-claim a direction.
-We claim three consequences instead:
-\begin{itemize}
-\item \textbf{The recorded aspect values are a floor for five aspects.} A library aspect of 0.667 and a
-probe aspect of 0.000 describe the readers of 0.24.2, and a re-score under 0.24.10 can only lift them.
-\item \textbf{The artifact-term gap has a mechanism.} The screen parity of the PINNs pass reads 0.901
-at the seed configuration and 1.000 at version two, while the record prints 0.000 and 0.250 for the
-same pass pair. A reader that under-counted a nested package and a flat run record explains the gap
-without any dishonesty in the record.
-\item \textbf{A re-score is a next step and not a correction.} We keep the numbers that the passes
-wrote, because a report that re-scored its own evidence under a later release would describe neither
-the run nor the release.
-\end{itemize}
+\subsection{Execution and measurement provenance}
+The experiments ran under release 0.24.2.
+The supplied loss records identify \texttt{measurementRevision} 0.24.5 and retain
+\texttt{recomputedAt} timestamps dated December 6, 2026.
+The reported scalar losses and native aspect readings use those recomputed records.
+The measurement-reader corrections change how stored artifacts are counted;
+they are distinct from the configuration updates applied during training.
 
-The honest summary is short: the loop moved, the loss fell, and part of the fall is a property of a
-reader that two releases then changed.
-A reader who wants the current picture reruns the passes under 0.24.10, and the module now records
-enough to make that rerun a comparison instead of a fresh start.
+For the LIU main experiment, the recomputed test losses are 0.9064 and 0.8458 at v0,
+and 0.4115 and 0.3916 at v2.
+For the separate HUANG cohort, they are 0.9059 and 0.8288 at v0,
+and 0.3956 and 0.3692 at v2~\cite{huang2026selected}.
+The cohort identity, execution version, configuration version, and measurement revision
+jointly identify each reported result.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{report-/appendices-/fig-changelog.pdf}
-\caption{The release line from the seed version to version 0.24.10. The line is the measurement history and not the product history: each marker is a change that a pass in this report used.}
+\caption{The release line from the seed version to version 0.24.10. The line is the measurement history and not the product history: the experiments ran under 0.24.2 and the reported measurements use revision 0.24.5.}
 \label{fig:changelog}
 \end{figure}
