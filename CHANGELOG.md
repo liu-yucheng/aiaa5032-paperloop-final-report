@@ -3,9 +3,27 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.3.1
+
+- 📏 The main content now fits the eight-page limit of the course, with the references and the appendices outside it.
+  - ➕ Section 3-B gives one paragraph to each subagent, with the same shape and nearly the same length: the stages
+    it owns, what it must leave on disk, the four aspects that judge it, and its weight. One shared paragraph states
+    the two prompt rules, so the five paragraphs stay comparable.
+  - 🔀 The Evaluator material folded into the sections that use it. Section 5-C records what the stage returned over
+    six sessions, and Appendix T holds its output contract, its one appended rule, the supplementary cohort, and the
+    cohort figure and tables.
+  - 🧹 Four figures moved from the main content to Appendix R, where the captions stay verbatim. The main text points
+    to the appendix instead of printing the wall-clock spread, the session timeline, and the coverage grid.
+  - 🧾 Duplicated sentences removed: the weight rationale now lives in 3-B only, and the eight-of-one denominator
+    argument now lives in F2 only. The conclusion keeps three subsections, because the fourth restated Section 1-C.
+  - 📉 The main content now holds 7,065 words including the abstract, and the layout changed more than the word
+    count, because five figures left the flow and two duplicated sentences left the text.
+- 📈 Build: twenty-nine pages, eight of main content, one of references, twenty of appendices; `pdflatex` twice,
+  because the reference list is inline and a third pass changes nothing.
+
 ## 🟢 v0.3.0
 
-- 🧪 The supplementary Evaluator cohort enters the report.
+- 🧪 The supplementary Evaluator cohort enters the report. (v0.3.1 moved it to Section 5-C.)
   - ➕ Section 5-B and Appendix T describe a separate six-session cohort: P5/P6 pre-tests, P3/P4 training,
     and P5/P6 post-tests, all read from the 0.24.5 measurement revision.
   - 📉 Level-two loss falls 0.8999 → 0.3878 on P5 and 0.8164 → 0.3547 on P6, while the artifact loss rises

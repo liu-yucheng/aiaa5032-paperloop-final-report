@@ -1,13 +1,129 @@
 \section{Supplementary Evaluator Records}
 \label{app:evaluator-case}
 
-This appendix reports the separate HUANG cohort used in Section~\ref{sec:evaluator-results}.
-Its training papers are P3 and P4; its test papers are P5 and P6.
-The overall losses use the supplied measurement revision 0.24.5.
+This appendix holds what Section~\ref{sec:evaluator} states in one paragraph: the output contract of
+the Evaluator, the one instruction that the supplementary cohort appended, and the record of the six
+sessions that exercise it.
+The stage is described first, the cohort second, and the two tables of identifiers last, so that a
+reader can check a claim of the main text against a file without reading the section twice.
 
+\subsection{What the stage reads, and what it writes}
 
-The following table identifies the six experimental sessions and their evidence-reference
-counts~\cite{huang2026selected}.
+The Evaluator is the \texttt{self\_eval} subagent of PaperLoop.
+Runtime, Coder, and Researcher produce the artifacts; the Evaluator turns them into inspectable
+feedback for the Evolver.
+It reads session state, attempt history, recorded interventions, the scientific artifacts, the
+canonical rubric, and its active configuration.
+The stage does not rerun an experiment and does not modify the scientific artifacts that it judges.
+
+The rubric covers five task products: environment preparation, reproduction code, reproduction report
+with exploration, innovation code, and innovation report.
+Each product receives completion, correctness, depth, presentation, and reproducibility scores from
+0 to 5, with evidence references and a critical judgment.
+The active configuration requires uncertain judgments to be marked uncertain.
+Estimated \texttt{humanHours} describe model estimates rather than timed human work or measured
+HIB/DCC.
+
+\begin{table}[!htbp]
+\caption{Evaluator outputs and their roles in the PaperLoop update cycle.}
+\label{tab:evaluator-outputs}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.3cm} L{5.9cm}@{}}
+\toprule
+Output & Consumer and purpose \\
+\midrule
+\texttt{evals.json} & Plugin and Evolver: task scores, reasons, and evidence.
+\\
+\texttt{evals.md} & Human reviewers: readable evaluation consistent with the JSON record.
+\\
+\texttt{gradient.json} & Evolver: target subagent, reason, metric, direction, and expected change size.
+\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model supplies judgments; native code checks the output contract.
+These checks validate task identifiers, score ranges, required evidence references, numerical totals,
+and agreement between JSON and Markdown.
+A missing field can trigger an automatic repair.
+The plugin separately produces \texttt{levels.json}, \texttt{loss.json}, and deterministic audit
+records.
+A valid reference proves that a file can be found, and it does not prove the scientific
+interpretation of that file.
+
+The four \texttt{evaluation\_*} aspects assess the operational behavior of the Evaluator:
+evidence-file resolution, score parity, proposal completeness, and score consistency.
+They differ from the five scientific quality aspects that judge task products.
+The Evaluator proposes updates, and the Evolver applies them through \texttt{backward}.
+The Evaluator does not revise its own active configuration during scoring.
+
+\subsection{The one appended rule}
+
+The supplementary HUANG experiment adds one procedural rule: compare each deterministic audit's
+\texttt{generatedAt} timestamp with the latest evaluated product's \texttt{finishedAt} timestamp.
+An older audit must be identified as stale in \texttt{evals.md}.
+The rule addresses evidence freshness while it preserves the canonical score targets and the existing
+scientific outputs~\cite{huang2026selected}.
+
+\subsection{The supplementary HUANG cohort}
+
+The cohort is separate from the LIU main experiment: P5 and P6 are tested before training, P3 and P4
+train, one batch backward follows, and P5 and P6 are tested again.
+The pre-update evaluations use v0 and the post-training evaluations use v2.
+All reported measurements use the supplied 0.24.5 records, without pooling them with the main
+experiment~\cite{huang2026selected}.
+
+All six Evaluator stages complete, covering 30 task-product records.
+Four pass the output contract on the first return; the other two each require one automatic repair.
+The native evidence measurements record 105 resolved references across the six sessions.
+The six stages report 5,193,770 SDK tokens, including cached input and automatic repair calls.
+Token usage is distinct from billed monetary cost.
+
+\begin{table}[!htbp]
+\caption{Evaluator measurements in the supplementary HUANG cohort, using measurement revision 0.24.5.}
+\label{tab:evaluator-comparison}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{3.2cm} c c@{}}
+\toprule
+Measure & P5: v0 $\to$ v2 & P6: v0 $\to$ v2 \\
+\midrule
+Level-two loss & $0.8999\to0.3878$ & $0.8164\to0.3547$ \\
+Artifact loss & $0.0033\to0.0442$ & $0.0457\to0.0482$ \\
+Evidence quality & $1.0\to1.0$ & $1.0\to1.0$ \\
+Score-parity quality & $1.0\to1.0$ & $1.0\to1.0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The v0 configuration of the Evaluator contains three seed instructions.
+The update appends one instruction, which compares an audit's generation time with the latest
+evaluated product's completion time and marks older audits as stale.
+The instruction is retained in v2 and included in both post-training prompts.
+In P5 the audit is 12.015 seconds newer than the latest product and is treated as current.
+In P6 it is 3,923.364 seconds older and is marked stale.
+Independent timestamp checks therefore connect the appended instruction to later behavior.
+
+The level-two loss decreases on both papers, while the artifact loss increases
+(Table~\ref{tab:evaluator-comparison}).
+The maturity-related loss of the Evaluator decreases from 0.9471 to 0.4907, and its short-run weight
+follows the recorded shot schedule.
+The blended loss reduction therefore does not establish improved artifact-level performance.
+The observed update demonstrates instruction retention and execution; judgment accuracy and
+efficiency require repeated trials and independent reference judgments.
+All recorded learning verdicts remain provisional~\cite{huang2026selected}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{report-/chapter-experiments-/fig-evaluator-final-run.pdf}
+\caption{Supplementary HUANG cohort: overall loss and Evaluator artifact loss before and after training.
+Overall loss uses the recomputed 0.24.5 readings.
+The panels use different vertical scales.}
+\label{fig:evaluator-case}
+\end{figure}
 
 \begin{table}[!htbp]
 \caption{Experimental session identifiers and evidence-reference counts.}
@@ -29,20 +145,17 @@ Session & Phase & Refs. & Check \\
 \end{tabular}
 \end{table}
 
-The first two sessions are the seed tests; the middle two are training evaluations at v0; the last two
-are post-tests at v2.
+The first two sessions are the seed tests, the middle two are training evaluations at v0, and the
+last two are post-tests at v2.
 The timestamp rule is checked against the two post-test evaluations.
 
 \subsection{Evaluator prompt growth}
 
-
 The selected final experiment begins with three seed statements per subagent.
-The Evaluator statements
-require evidence for scores, direct use of recorded quantities, and measurable proposals.
-In v1 the
-Evaluator adds one timestamp instruction, and v2 preserves the same four entries.
-The earlier three
-statements are unchanged.
+The Evaluator statements require evidence for scores, direct use of recorded quantities, and
+measurable proposals.
+In v1 the Evaluator adds one timestamp instruction, and v2 preserves the same four entries.
+The earlier three statements are unchanged.
 
 \begin{table}[!htbp]
 \caption{Evaluator seed statements and the appended audit-timestamp instruction.}
@@ -68,8 +181,5 @@ and mark a stale audit in \texttt{evals.md}.
 \end{table}
 
 The post-test growth record reports Runtime +2, Coder +2, Researcher +0, Evaluator +1, and Evolver +1.
-The configuration update therefore adds six statements across the system.
-
-The timestamp examples in the main text connect the added Evaluator instruction to observed later
-behavior.
-They demonstrate execution, while leaving broader accuracy and efficiency gains open~\cite{huang2026selected}.
+The configuration update therefore adds six statements across the system, and the four entries of the
+Evaluator keep the same order from v1 to v2.

@@ -3,18 +3,18 @@
 
 PaperLoop treats the configuration of a paper-reproduction agent as the parameters of a model, and it
 closes a loop between a measured loss and a configuration change.
-The system runs one paper in eight stages with five subagents, it writes a three-level loss over
-twenty aspects, and it turns the loss into a versioned configuration tree with an append-only record
-of every statement.
+The system runs one paper in eight stages with five subagents, writes a three-level loss over twenty
+aspects, and turns the loss into a versioned configuration tree with an append-only record of every
+statement.
 On four papers and six passes the test loss falls by 54.6\,\% and 53.7\,\%, and the artifacts that the
 fall produces are inspection-grade: a library, a documentation site, a run manifest, a metric file,
 and a report that is allowed to say that an innovation arm lost.
 
 The same measurement takes the result apart.
 The whole fall comes from the term that measures what the system carries, the artifact term becomes
-slightly worse, and the mechanism is an exploration stage that the second pass skipped while the
-loss still counted its task as a zero.
+slightly worse, and the mechanism is an exploration stage that the second pass skipped while the loss
+still counted its task as a zero.
 We report the negative result because the loop made it visible, and we report the five failure modes
-because each of them is a place where a future version can be stricter without being larger.
+because each is a place where a future version can be stricter without being larger.
 A loop that can measure its own improvement is worth building even when the first measurement is bad
-news; without the measurement, the same run would have looked like a success.
+news; without it, the same run would have looked like a success.

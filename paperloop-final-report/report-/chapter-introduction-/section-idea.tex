@@ -6,14 +6,12 @@ PaperLoop maps the parts of a PyTorch training loop onto the parts of an agentic
 The parameters are the six configuration files of the five subagents and the plugin.
 One version of that tree is one checkpoint.
 A paper is one data item.
-The seven-stage pass is the forward pass: it reads the paper, writes artifacts, and writes a loss.
-Evaluator writes evidence-based task judgments and a configuration-change proposal.
-The plugin computes the scalar loss from twenty native behavior aspects.
-Evolver applies the proposal during the separate backward stage.
-A backward pass applies the proposal and writes the next configuration version.
+The seven-stage forward pass reads the paper, writes artifacts, and writes a loss: Evaluator writes
+evidence-based task judgments and a configuration-change proposal, the plugin reduces twenty native
+behavior aspects to one scalar, and a separate backward pass applies the proposal and writes the next
+configuration version.
 
-The mapping is not decorative.
-It buys three properties that a fixed prompt cannot have.
+The mapping buys three properties that a fixed prompt cannot have.
 First, every loss has a record: Evaluator writes \lstinline|evals.json| and the plugin writes \lstinline|loss.json|, and
 the evaluator must name the file path that supports every reading.
 Second, every proposal names a target aspect, an expected direction, and an expected change, so a
