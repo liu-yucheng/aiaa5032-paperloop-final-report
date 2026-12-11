@@ -3,6 +3,11 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.4.1
+
+- 🧷 The data-item table now sits with the appendix that indexes it, instead of rising above the Appendix U
+  heading, where it read as part of Appendix T.
+
 ## 🟢 v0.4.0
 
 - 📚 Every experiment number in the main content now comes from a cited data item, and Appendix U introduces each item.
