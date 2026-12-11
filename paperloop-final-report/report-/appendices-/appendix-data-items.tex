@@ -1,0 +1,117 @@
+\section{The Eleven Data Items}
+\label{app:dataitems}
+\sloppy
+
+A reader who wants to check a sentence in Sections~IV--VI can start here. The main content draws
+its conclusions from eleven archived data items and from nothing else. One item is one workspace,
+usually with the app data that the loop wrote while the workspace ran. All eleven sit in one
+release, \url{https://github.com/liu-yucheng/aiaa5032-paperloop-dataset/releases/tag/v0.5.0}, and
+each folder name starts with the name of the person who ran it. The citation for an item therefore
+names the runner as well as the record, and Table~\ref{tab:dataitems} is the index.
+
+\begin{table}[t]
+\centering
+\caption{The eleven data items. A dash in the last column means that the item is archived and that
+no sentence in this report rests on it.}
+\label{tab:dataitems}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Item & Runner & Passes & Used by \\
+\midrule
+\texttt{few-shot-1} & Y.~Liu & 6 & Sec.~V, App.~G--I \\
+\texttt{few-shot-2} & J.~Huang & 6 & App.~T \\
+\texttt{few-shot-3} & Y.~Rong & 6 & --- \\
+\texttt{longer-training-1} & Y.~Liu & 16 & Sec.~VI-C \\
+\texttt{baseline-no-paperloop-4} & Y.~Liu & 2 & --- \\
+\texttt{baseline-no-paperloop-1} & Y.~Rong & 2 & --- \\
+\texttt{early-one-shot-p02} & J.~Huang & 1 & --- \\
+\texttt{early-one-shot-p03} & Y.~Rong & 1 & --- \\
+\texttt{early-one-shot-p04} & C.~Liu & 1 & --- \\
+\texttt{early-one-shot-p05} & F.~Chen & 1 & --- \\
+\texttt{early-one-shot-p06} & Y.~Liu & 1 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texttt{few-shot-1}: the six-pass train and test measurement}
+\label{app:item-fewshot-1}
+
+Runner Y.~Liu, 5 December 2026~\cite{liu2026itemfewshot1}. Six passes sit in six session
+directories whose names run from 12:37 to 17:14: P5, P6, P1, P2, and then P5 and P6 again after
+the two backward passes. The app data holds parameters v0 to v2, three applied evaluations, six
+test evaluations, one validation evaluation, and seven session records. The record for P2 names the change that produced v1 and the aspect it targeted, and the record for
+P1 names the change that produced v2. Those two records are the substance of the evolution table in
+Appendix~\ref{app:evolution}. Every loss, cost, and token figure in Section~V comes from this item.
+
+\subsection{\texttt{few-shot-2}: the Evaluator cohort}
+\label{app:item-fewshot-2}
+
+Runner J.~Huang, 4 December 2026~\cite{huang2026itemfewshot2}. Six sessions in one day: the P5 and
+P6 pre-tests at 01:28 and 01:32, the P3 and P4 training passes at 01:36 and 01:40, and the two
+post-tests at 17:12 and 18:56. The app data holds parameters v0 to v2, three applied evaluations,
+six test evaluations, one validation evaluation, and seven session records. Its completion note
+states that all six paper sessions and both backward updates finished, and that earlier pending
+Runtime attempts remain in the history. The archive is a sanitized copy and not a live state
+directory, so the paths differ from the runner's machine while the evidence relations hold.
+Appendix~\ref{app:evaluator-case} reports this cohort and no other.
+
+\subsection{\texttt{few-shot-3}: an independent replication}
+\label{app:item-fewshot-3}
+
+Runner Y.~Rong, 5 December 2026~\cite{rong2026itemfewshot3}, plugin 0.24.2 on DeepSeek Harness
+0.2.2-rc.5 with the shipped Creator preset. Six sessions: P5, P6, P1, P3, then P5 and P6 again. The
+schedule replaces P2 with P3, so it is not a copy of the arrangement in
+Appendix~\ref{app:item-fewshot-1} but a second arrangement of the same loop. The app data holds
+parameters v0 to v2, three applied evaluations, six test evaluations, and one validation
+evaluation. The report draws no conclusion from this item. It is archived so that a later report
+can compare the two arrangements without running either again.
+
+\subsection{\texttt{longer-training-1}: twelve papers and four evolution steps}
+\label{app:item-longer}
+
+Runner Y.~Liu, 9--10 December 2026, on papers p01 to p12 of subset-5~\cite{liu2026itemlonger1}.
+Sixteen sessions cover twelve papers once and four of them a second time, and the app data holds
+parameters v0 to v8 with nine applied evaluations, so four evolution steps left a version behind.
+The run summary inside the workspace carries the loss ledger for every split.
+Section~\ref{sec:limits} names this item as the longer schedule that a future report would use. The
+analysis here draws no conclusion from it, so this appendix describes the shape of the record and
+not its numbers.
+
+\subsection{\texttt{baseline-no-paperloop-4}: P1 and P6 without the plugin}
+\label{app:item-baseline-4}
+
+Runner Y.~Liu, December 2026~\cite{liu2026itembaseline4}. Two paper directories hold P1 and P6
+written with the plugin switched off, next to the task list and a self-evaluation page that names
+the arrangement. The workspace has no app data, so the loop never scored it and no evaluation
+record exists to compare against Section~V. The item is archived as the shape of a comparison that
+this report does not make.
+
+\subsection{\texttt{baseline-no-paperloop-1}: P5 and P6 without the plugin}
+\label{app:item-baseline-1}
+
+Runner Y.~Rong, 5 December 2026~\cite{rong2026itembaseline1}. P5 and P6 again, with the plugin
+disabled. The run record states the host, the model, the effort, and the wall clock, and it lists
+an activation of 2376.562 seconds for P5 and 2717.776 seconds for P6. It has no app data either, so
+the same limit holds: the record holds a run and not a loss.
+
+\subsection{The five early one-shot runs}
+\label{app:item-early}
+
+Five archives from 9--10 November 2026 hold one paper each, under the names p02 to p06, and they
+come from the prototype that ran before the stage set reached eight. They differ in what they keep.
+The P3 run by Y.~Rong~\cite{rong2026itemearlyp03} keeps a research-harness tree with a report dated
+9 November on a Tesla T4 of 14.58 GiB, twenty epochs, and the published configuration of the
+Latent Spectral Models code. The P4 run by C.~Liu~\cite{liuc2026itemearlyp04} keeps a delivery note
+that records seven of seven stages ok on a Batch and Match reproduction, macOS arm64 on CPU with
+JAX 0.4.35, and one run identifier per stage. The P5 run by F.~Chen~\cite{chen2026itemearlyp05}
+keeps the app-data layout alone: read-only and read-write configuration, evaluations, history, and
+the workspace below them. The P2 run by J.~Huang~\cite{huang2026itemearlyp02} and the P6 run by
+Y.~Liu~\cite{liu2026itemearlyp06} keep only the three task directories of the workspace.
+
+The five together show what the prototype produced and what it threw away, seven stages at a time,
+one paper at a time, with no measurement revision shared across the set. The report draws no
+conclusion from them. Section~III describes the eight-stage system that replaced this prototype,
+and the contract argument in that section rests on the current code and on Section~V, not on these
+archives.

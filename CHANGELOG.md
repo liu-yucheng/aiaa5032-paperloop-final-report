@@ -3,6 +3,20 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.4.0
+
+- 📚 Every experiment number in the main content now comes from a cited data item, and Appendix U introduces each item.
+  - ➕ Appendix U, "The Eleven Data Items", gives one table row and one short subsection to each archived workspace:
+    the six-pass measurement, the Evaluator cohort, the independent replication, the longer schedule, the two
+    no-plugin baselines, and the five early one-shot prototype runs. An item that supports no claim says so in the
+    table and in its own subsection.
+  - 🔗 Eleven bibliography entries replace the two ad-hoc records that used to stand for them. All eleven name the
+    same course dataset release, and each names the runner, the date, and the folders that it archives.
+  - 🎯 Section 5-A now cites the six-pass item for the main experiment and the cohort item for the supplementary
+    Evaluator case, so a reader can tell which sentence rests on which record.
+  - 🔤 The reference list sets flush left, so a long folder name no longer runs past the right margin.
+  - 📏 30 pages: 8 of main content, 1 of references, 21 of appendices.
+
 ## 🟢 v0.3.1
 
 - 📏 The main content now fits the eight-page limit of the course, with the references and the appendices outside it.
