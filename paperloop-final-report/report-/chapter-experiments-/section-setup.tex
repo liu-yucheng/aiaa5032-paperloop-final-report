@@ -3,37 +3,33 @@
 
 The dataset holds six papers with a public code repository and a reported numeric result
 \cite{paperloop2026dataset}.
-We use four of them, from three areas: a variational autoencoder for time series (P1), a
-tree-decomposed graph neural network for hierarchical forecasting (P2), a study of the training
-difficulty of physics-informed neural networks (P5), and sequential neural score estimation (P6).
-P1 and P2 are the train split and they produced the two backward passes.
-P5 and P6 are the test split; each of them ran once at the seed configuration and once at version two,
-so the two test rows at v2 are the honest endpoint of the loop.
+We use four, from three areas: a variational autoencoder for time series (P1), a tree-decomposed
+graph neural network for hierarchical forecasting (P2), a study of the training difficulty of
+physics-informed neural networks (P5), and sequential neural score estimation (P6).
+P1 and P2 are the train split and produced the two backward passes; P5 and P6 are the test split, and
+each ran once at the seed configuration and once at version two, so the two test rows at v2 are the
+honest endpoint of the loop.
 
-A paper pass runs on a CPU-only device with a shared Python environment that the Runtime stage builds
-with \lstinline|uv|.
-Every reported number comes from a file that the pass wrote, and the pass fixes one seed per paper;
-the PINNs pass records seed 1234 and a run of four steps at the minimal scale, because the plugin
-never runs the reduced scale or the full scale.
-The model behind every subagent is the harness default, inherited by all five subagents, at
-temperature 0.2 and high reasoning effort.
+A pass runs on a CPU-only device with a shared Python environment that the Runtime stage builds with
+\lstinline|uv|, and every reported number comes from a file that the pass wrote.
+The pass fixes one seed per paper; the PINNs pass records seed 1234 and a run of four steps at the
+minimal scale, because the plugin never runs the reduced or the full scale.
+Every subagent inherits the harness default model at temperature 0.2 and high reasoning effort.
 
-The protocol of a measurement is fixed in advance.
+The protocol is fixed in advance.
 We read the level-one loss, the level-two loss, and the level-three quality from
 \lstinline|loss.json|; the stage status and the wall clock from \lstinline|state.json|; the artifact
 inventory from the paper workspace; and the declared effects from the two ledgers.
-No number in this report comes from a transcript, and no number is recomputed by hand.
-The record also holds a rubric layer that a judge fills: five tasks, five axes per task, and a score
-on a five-point scale per axis, together with a noise floor of 0.05 and a confidence verdict.
-We report the level-one loss, because it is the number that the evolver consumes, and we use the rubric
-layer only as corroboration.
-The execution version of the plugin is 0.24.2; the harness is the DeepSeek Harness that ships the plugin
-\cite{deepseek2026harness}, and the toolchain of this report is TeX Live 2026 with pdfTeX
-1.40.29.
+No number in this report comes from a transcript, and none is recomputed by hand.
+The record also holds a rubric layer that a judge fills: five tasks, five axes per task, a score on a
+five-point scale per axis, a noise floor of 0.05, and a confidence verdict.
+We report the level-one loss, because it is the number that the evolver consumes, and we use the
+rubric layer only as corroboration.
+The execution version of the plugin is 0.24.2, the harness is the DeepSeek Harness that ships it
+\cite{deepseek2026harness}, and the toolchain of this report is TeX Live 2026 with pdfTeX 1.40.29.
 
-The main experiment uses the archived LIU cohort records.
-The reported losses were recomputed under measurement revision 0.24.5 on December 6, 2026,
-after the measurement-reader fixes introduced in 0.24.3.
-Execution version and measurement revision are recorded separately.
-The supplementary Evaluator case study uses HUANG's separate P3/P4-training and P5/P6-testing
-cohort, with the same recorded measurement revision~\cite{huang2026selected}.
+The main experiment uses the archived LIU cohort records, recomputed under measurement revision
+0.24.5 on December 6, 2026, after the measurement-reader fixes of 0.24.3; execution version and
+measurement revision are recorded separately.
+The supplementary Evaluator case study uses HUANG's separate cohort of P3/P4 training and P5/P6
+testing at the same measurement revision~\cite{huang2026selected}.

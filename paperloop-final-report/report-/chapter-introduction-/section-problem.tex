@@ -1,49 +1,34 @@
 \subsection{The problem with paper reproduction agents}
 \label{sec:problem}
 
-A paper reports a result, a protocol, and a code repository.
-Reproducing the paper means running the code at the reported setting and checking the number.
-The work is not one task.
-It is a chain of tasks: build the environment, repair the code, read the tables, run the
+A paper reports a result, a protocol, and a code repository; reproducing it means running the code at
+the reported setting and checking the number.
+The work is not one task but a chain: build the environment, repair the code, read the tables, run the
 experiment, compare the claim, and report the gap.
 Each link has a failure mode, and a failure at link one hides every later link.
 
 Agents now attempt this chain \cite{starace2025paperbench,hu2026reproagent,zhao2026autoreproduce,
 kim2025reproduction}.
-The agents of the current generation produce a plausible report.
-The reports are hard to audit, because the agent states a number without a file that holds the
-number, and because a failed stage looks the same as a stage that never ran.
+Their reports are plausible and hard to audit: the agent states a number without a file that holds it,
+and a failed stage looks the same as a stage that never ran.
 
-Our own first attempt showed this failure directly.
+Our first attempt failed this way.
 One pass reported a reproduction of a time-series model with no prediction score at all: the code
-measured a reconstruction error on a subsampled input, while the paper reports a predictor score on
-a synthetic series.
-The gap was undefined, and the report said so, but the system had no way to learn from it.
+measured a reconstruction error on a subsampled input, while the paper reports a predictor score on a
+synthetic series.
+The gap was undefined, and the report said so, but the system could not learn from it.
 
 \subsection{Why a fixed prompt cannot fix a chain}
 \label{sec:fixed}
 
-The usual remedy is a better prompt.
-A human reads a failed transcript, adds a sentence, and runs again.
-This remedy has three costs.
-The sentence is not tied to a measurement, so nobody knows whether it helped.
-The sentence is not tied to a place in the chain, so one repair can break a stage that worked.
-The sentence is not versioned, so a run cannot say which instruction set produced it.
+The usual remedy is a better prompt: a human reads a failed transcript, adds a sentence, and runs
+again.
+The remedy has three costs.
+The sentence is not tied to a measurement, so nobody knows whether it helped; it is not tied to a
+place in the chain, so one repair can break a stage that worked; and it is not versioned, so a run
+cannot say which instruction set produced it.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{report-/chapter-introduction-/fig-cost.pdf}
-\caption{Cost of one reproduction pass of the P5 paper.
-The upper bar is our own expert estimate for a careful human pass, split by phase.
-The lower bar is the recorded wall clock of the PaperLoop pass that produced the artifacts in
-Section~\ref{sec:results}.
-The agent is $76\times$ faster and it is also $76\times$ less careful: the following sections
-separate the part of that speed that is real from the part that is measurement.}
-\label{fig:cost}
-\end{figure}
-
-Figure~\ref{fig:cost} states the reason we built the system.
-A careful human pass over one paper costs about 52 expert hours.
-An agent pass costs about 0.68 hours of wall clock.
-The difference is large enough that a wrong answer is cheap and a right answer is valuable.
+Figure~\ref{fig:cost} in Appendix~\ref{app:figures} states the reason we built the system: a careful
+human pass over one paper costs about 52 expert hours, and an agent pass costs about 0.68 hours of
+wall clock.
 A system that runs this pass 76 times must know which run is better.
