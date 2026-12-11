@@ -3,6 +3,26 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.3.0
+
+- 🧪 The supplementary Evaluator cohort enters the report.
+  - ➕ Section 5-B and Appendix T describe a separate six-session cohort: P5/P6 pre-tests, P3/P4 training,
+    and P5/P6 post-tests, all read from the 0.24.5 measurement revision.
+  - 📉 Level-two loss falls 0.8999 → 0.3878 on P5 and 0.8164 → 0.3547 on P6, while the artifact loss rises
+    0.0033 → 0.0442 and 0.0457 → 0.0482.
+  - 🖼️ A thirteenth figure, drawn by `make-figures.py`, with its numbers in `figure-data.json`.
+- 🔧 Repairs to the existing text.
+  - 🧮 The worked arithmetic now prints the recorded short-run terms: Runtime 0.4488 and Coder 0.4511, so
+    both rows sum to the level-two loss of 0.3454 and 0.4047.
+  - 🔗 The conclusion reads `section-idea`, and the duplicated contribution file is removed, so no source
+    file is orphaned.
+  - 🔢 One tool count in every section: eleven model-callable tools and eight slash commands.
+  - 🧾 The four-task scorecard figure is labeled schematic, and the exploration claim is scoped to the main
+    six-pass measurement.
+- 📈 Build: thirty pages, ten of main content, one of references, nineteen of appendices; TeX Live 2026,
+  pdfTeX 1.40.29, IEEEtran 1.8b. The reference list is inline, so the build runs `pdflatex` three times and
+  no BibTeX pass.
+
 ## 🟢 v0.2.2
 
 - 🧾 `.gitignore` no longer excludes PDF files.

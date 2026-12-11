@@ -37,7 +37,7 @@
       <h1>🔢 <span lang="en">Numbers</span><span lang="zh">数字</span></h1>
 
       <section lang="en">
-        <p class="lede">📌 Six passes, two test papers, one scalar per pass, and four audit gates.</p>
+        <p class="lede">📌 Six passes, two test papers, one scalar per pass, four audit gates, and one supplementary cohort.</p>
 
         <h2 id="passes">🧪 The six passes</h2>
         <ul>
@@ -58,6 +58,22 @@
               <li>🕒 No stage passed its reference limit, so the time-limit path is designed and unmeasured.</li>
             </ul>
           </li>
+        </ul>
+
+        <h2 id="supplementary">🧪 The supplementary cohort</h2>
+        <ul>
+          <li>🧷 <span class="term">Design</span> — six sessions over four papers: P5 and P6 tested before training,
+            P3 and P4 trained, then P5 and P6 tested again.
+            <ul>
+              <li>📏 All six readings use the 0.24.5 measurement revision, and they are never pooled with the six
+                main passes.</li>
+            </ul>
+          </li>
+          <li>📉 <span class="term">Level-two loss</span> — 0.8999 → 0.3878 on P5 and 0.8164 → 0.3547 on P6.</li>
+          <li>🧯 <span class="term">Artifact loss</span> — 0.0033 → 0.0442 on P5 and 0.0457 → 0.0482 on P6, which moves
+            the other way from the blended loss.</li>
+          <li>🧾 <span class="term">Evidence</span> — 105 resolved references over 30 task-product records, four first-pass
+            contracts, and two automatic repairs.</li>
         </ul>
 
         <h2 id="gates">🚪 The four audit gates</h2>
@@ -101,11 +117,18 @@
       </section>
 
       <section lang="zh">
-        <p class="lede">📌 六次运行、两篇测试论文、每次一个标量、四道审计闸门。</p>
+        <p class="lede">📌 六次运行、两篇测试论文、每次一个标量、四道审计闸门，另加一组补充会话。</p>
         <h2>🧪 六次运行</h2>
         <ul>
           <li>📉 <span class="term">结果</span> —— 两篇留出论文的一级损失从 0.906 降到 0.412（−54.6 %），从 0.846 降到 0.392（−53.7 %）。</li>
           <li>⏱️ <span class="term">时钟</span> —— 每次 1800 秒到 3790 秒，没有任何阶段超过参考时限。</li>
+        </ul>
+        <h2>🧪 补充组</h2>
+        <ul>
+          <li>🧷 <span class="term">设计</span> —— 四篇论文、六次会话：P5 与 P6 训练前测试，P3 与 P4 训练，P5 与 P6 再测；六次读数都取自 0.24.5 度量版本，不与主组混算。</li>
+          <li>📉 <span class="term">二级损失</span> —— P5 由 0.8999 降至 0.3878，P6 由 0.8164 降至 0.3547。</li>
+          <li>🧯 <span class="term">产物损失</span> —— P5 由 0.0033 升至 0.0442，P6 由 0.0457 升至 0.0482，与合成损失反向。</li>
+          <li>🧾 <span class="term">证据</span> —— 30 条任务产物记录、105 条可解析引用、四次一次通过、两次自动修复。</li>
         </ul>
         <h2>🚪 四道闸门</h2>
         <ul>
