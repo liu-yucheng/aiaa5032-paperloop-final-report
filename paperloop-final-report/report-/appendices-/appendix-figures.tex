@@ -4,8 +4,7 @@
 Every figure in this report is drawn from a recorded file, and no figure holds a number that a table of
 this report does not also state.
 Twelve figures read the six passes of the main measurement; the thirteenth reads the supplementary
-cohort of Section~\ref{sec:evaluator-results}, whose records are the 0.24.5 measurements of a separate
-team member.
+cohort recorded below, whose records are the 0.24.5 measurements of a separate team member.
 This appendix maps each figure to its record and to the script that draws it, so that a reader can
 regenerate the figure and compare the two.
 
@@ -51,6 +50,39 @@ value; a layout only. \\
 \bottomrule
 \end{tabular}
 \end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/chapter-introduction-/fig-cost.pdf}
+\caption{Cost of one reproduction pass of the P5 paper.
+The upper bar is our own expert estimate for a careful human pass, split by phase.
+The lower bar is the recorded wall clock of the PaperLoop pass that produced the artifacts in
+Section~\ref{sec:results}.
+The agent is $76\times$ faster and it is also $76\times$ less careful: the following sections
+separate the part of that speed that is real from the part that is measurement.}
+\label{fig:cost}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/chapter-analysis-/fig-coverage.pdf}
+\caption{Source files per coder task in the six passes.
+The exploration task exists in one of six passes, and the reproduction and innovation tasks exist in
+all six.
+The one green bar is the only exploration artifact in the LIU main cohort.}
+\label{fig:coverage}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{report-/chapter-system-/fig-timeline.pdf}
+\caption{Recorded wall clock of the six passes, split by the subagent that owned each stage.
+A bar stops at the last stage that the pass ran; the exploration stage is absent from five of the six
+bars because it never ran, not because it was fast.
+The spread from 1800\,s to 3790\,s comes mostly from the environment stage, which a paper with a
+heavy dependency tree can dominate.}
+\label{fig:timeline}
+\end{figure}
 
 \subsection{What makes a figure checkable}
 Three rules applied to all thirteen:

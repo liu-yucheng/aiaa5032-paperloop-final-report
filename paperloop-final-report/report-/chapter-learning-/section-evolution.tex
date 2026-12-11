@@ -1,30 +1,26 @@
 \subsection{The gradient, the version, and the receipt}
 \label{sec:evolution}
 
-Evaluator reads the task artifacts and writes \texttt{gradient.json} as a proposal: one object per weak aspect, with the
-subagent, the exact text to append to the prompt, the reason, the expected effect, the target aspect,
-the expected direction, and the expected change.
-The reason must cite an evidence path.
-In the first backward pass the reason for the Coder statement named the reproduction output that
-recorded \lstinline|reconstruction_mse| on a subsampled input, and the reason for the Researcher
-statement named the round-0 trial whose verdict was unmeasured.
-A proposal without a path does not pass the gate.
+Evaluator reads the task artifacts and writes \texttt{gradient.json} as a proposal: one object per weak
+aspect, with the subagent, the exact text to append, the reason, the expected effect, the target
+aspect, the direction, and the size.
+The reason must cite an evidence path, and a proposal without a path does not pass the gate.
+In the first backward pass the Coder statement cited the reproduction output that recorded
+\lstinline|reconstruction_mse| on a subsampled input, and the Researcher statement cited the round-0
+trial whose verdict was unmeasured.
 
-Evolver reads this stored proposal during backward and writes a new version $v(N{+}1)$ under \lstinline|configs_rw|,
-with four artifacts: the new tree, an evolution note, a checkpoint that holds the parent version and
-the applied statements, and a receipt that moves the evaluation and the gradient from
-\lstinline|pending| to \lstinline|applied|.
-The statements are append-only, so a version states exactly which sentences it added, and no version
-can rewrite a sentence that an earlier version added.
+Evolver reads the stored proposal during backward and writes a new version $v(N{+}1)$ under
+\lstinline|configs_rw| with four artifacts: the new tree, an evolution note, a checkpoint that holds the
+parent version and the applied statements, and a receipt that moves the evaluation and the gradient
+from \lstinline|pending| to \lstinline|applied|.
+The statements are append-only, so a version states exactly which sentences it added and cannot
+rewrite a sentence that an earlier version added.
 
-Each of our two backward passes appended four statements, one for each of Runtime, Coder, Evaluator,
-and Evolver.
+Each of our two backward passes appended four statements, one each for Runtime, Coder, Evaluator, and
+Evolver.
 The Researcher gained none, and its prompt shrank from 843 to 555 bytes, which
 Fig.~\ref{fig:maturity} shows as a fall of its short-run term.
-The recorded effect of one statement is visible in the text.
 The first pass appended to the Coder: measure the metric that the benchmark table names before an
 available metric, and record it in \lstinline|metrics.json| under the paper term.
-That sentence addresses the failure of Section~\ref{sec:problem} directly, and it names the file and
-the key.
-This is the behaviour we wanted from the loop: the repair is specific, it is traceable to a record,
-and it survives in the tree.
+That sentence names the file and the key, it addresses the failure of Section~\ref{sec:problem}
+directly, and it survives in the tree: the repair is specific and traceable to a record.

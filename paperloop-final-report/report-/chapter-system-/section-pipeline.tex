@@ -1,11 +1,10 @@
 \subsection{Eight stages, one paper, one workspace}
 \label{sec:pipeline}
 
-A forward pass executes seven stages in a fixed order and stops.
-Table~\ref{tab:stages} names each stage, its owner, and its deliverable.
-A backward pass executes the eighth stage, self-evolution.
-A validation pass and a test pass run stages one to seven and stop before stage eight, so they write
-a loss and no configuration version.
+A forward pass executes seven stages in a fixed order and stops, and a backward pass executes the
+eighth (Table~\ref{tab:stages}).
+A validation pass and a test pass run stages one to seven and stop before stage eight, so they write a
+loss and no configuration version.
 
 \begin{table}[t]
 \caption{The stages of one pass, the subagent that owns each stage, and the artifact that the stage
@@ -32,15 +31,13 @@ Stage & Owner & Deliverable and proof \\
 
 Each stage has a reference time limit of 60\,s, 380\,s, 350\,s, or 150\,s, and self-evolution has
 120\,s.
-The limits are a budget, not a wall.
-A stage that passes its limit still completes, the plugin keeps the result, and the self-evaluation
-records one time-limit event.
-Stage durations and recorded time-limit events are distinct measurements.
-The stage histories retain overruns and recovery events even when an intervention counter is zero.
+The limits are a budget, not a wall: a stage that passes its limit still completes, the plugin keeps
+the result, and the self-evaluation records one time-limit event.
+Stage durations and recorded events are therefore distinct measurements, and the stage histories keep
+overruns and recovery events even when an intervention counter is zero.
 
 One pass works inside one workspace directory, named by the timestamp, the paper stem, and the rerun
 count (Appendix~\ref{app:instructions}).
-The workspace is the only channel between stages: stage $n+1$ reads the files of stage $n$ and
-nothing else.
-A stage that reads a conversation instead of a file cannot be scored, so the contract removes that
-class of failure by construction.
+The workspace is the only channel between stages: stage $n+1$ reads the files of stage $n$ and nothing
+else, so a stage that reads a conversation instead of a file cannot be scored, and the contract
+removes that class of failure by construction.

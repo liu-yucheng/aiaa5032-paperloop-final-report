@@ -3,7 +3,8 @@
 - 📄 **What**: the AIAA5032 PaperLoop group final report, written in LaTeX.
   - 🎯 **Scope**: a training loop for an agentic paper-reproduction system, measured over four papers and
     six recorded passes, plus a supplementary six-session cohort that measures the Evaluator alone.
-  - 📏 **Length**: 10 pages of main content, one page of references, and 19 pages of appendices.
+  - 📏 **Length**: 8 pages of main content, which is the course limit, one page of references, and 20 pages
+    of appendices. References and appendices do not count toward the limit.
 - 🧩 **Contents**:
   - 📂 [`paperloop-final-report/`](./paperloop-final-report): the report.
     - 📜 `report.tex`: the entry source, plus the section and appendix includes.
@@ -14,7 +15,8 @@
   - 📚 [`paperloop-final-report/related-works/`](./paperloop-final-report/related-works): the cited papers.
 - 🔁 **Rebuild**:
   - 🐍 `python make-figures.py`: redraw every figure as vector PDF and review PNG.
-  - 🧾 `pdflatex report.tex` three times: build the PDF. The reference list is inline, so no BibTeX pass runs.
+  - 🧾 `pdflatex report.tex` twice: build the PDF. The reference list is inline, so no BibTeX pass runs, and a
+    third pass changes nothing.
   - ✅ Check `figure-data.json` against the record when a number changes.
 - 🧭 **Sources**:
   - 🔌 Plugin: [aiaa5032-paperloop](https://github.com/liu-yucheng/aiaa5032-paperloop).
