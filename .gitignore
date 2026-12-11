@@ -319,3 +319,7 @@
 # Review artifacts of the figure script.
 **/preview/
 **/figure-data/
+
+# Python bytecode caches.
+**/__pycache__/
+**/*.pyc

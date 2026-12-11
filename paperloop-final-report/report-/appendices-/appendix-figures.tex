@@ -1,15 +1,16 @@
 \section{Figure Provenance}
-% REVIEW: The new Evaluator figure uses the HUANG 0.24.5 records; existing main-result figures use LIU
-% REVIEW: records.
 \label{app:figures}
 
 Every figure in this report is drawn from a recorded file, and no figure holds a number that a table of
 this report does not also state.
+Twelve figures read the six passes of the main measurement; the thirteenth reads the supplementary
+cohort of Section~\ref{sec:evaluator-results}, whose records are the 0.24.5 measurements of a separate
+team member.
 This appendix maps each figure to its record and to the script that draws it, so that a reader can
 regenerate the figure and compare the two.
 
 \begin{table*}[t]
-\caption{The twelve figures, the record that each one reads, and an anchor value that a reader can check
+\caption{The thirteen figures, the record that each one reads, and an anchor value that a reader can check
 against the same record. The drawing script writes a vector PDF for the report, a PNG for review, and
 \lstinline|figure-data/figure-data.json| with every plotted number.}
 \label{tab:figures}
@@ -30,6 +31,9 @@ Fig.~\ref{fig:blend} & The short-run weight ladder and the level-two loss of the
 \lstinline|levels.json| of the two test rows. & $w = 0.950$, $0.855$, $0.693$. \\
 Fig.~\ref{fig:main} & The level-one loss of the six passes with the relative change. & \lstinline|loss.json|
 of the six rows. & $-54.6\,\%$ and $-53.7\,\%$. \\
+Fig.~\ref{fig:evaluator-case} & Overall loss and Evaluator artifact loss of the supplementary
+cohort, before and after training. & The 0.24.5 evaluator records of the six sessions in
+Table~\ref{tab:evaluator-sessions}. & $0.8999\to0.3878$ and $0.0033\to0.0442$. \\
 Fig.~\ref{fig:decomp} & The waterfall of one level-two loss into its two terms. &
 \lstinline|levels.json| of the PINNs pass. & $-0.553$ then $+0.058$. \\
 Fig.~\ref{fig:coverage} & Source files per task and the state of the four ledger slots. &
@@ -49,11 +53,11 @@ value; a layout only. \\
 \end{table*}
 
 \subsection{What makes a figure checkable}
-Three rules applied to all twelve:
+Three rules applied to all thirteen:
 \begin{itemize}
 \item \textbf{No series is generated.} Every plotted number is read from a record, and a figure that
 needed a value that no record holds was dropped instead of estimated.
-\item \textbf{One script, one style.} A single script draws all twelve, so the axis range, the tick
+\item \textbf{One script, one style.} A single script draws all thirteen, so the axis range, the tick
 density, the font size, and the palette are the same everywhere and a reader compares shapes and not
 styles.
 \item \textbf{A data dump beside the figure.} The script writes every plotted number to one JSON file,

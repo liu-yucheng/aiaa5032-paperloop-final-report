@@ -2,19 +2,19 @@
 
 - 📄 **What**: the AIAA5032 PaperLoop group final report, written in LaTeX.
   - 🎯 **Scope**: a training loop for an agentic paper-reproduction system, measured over four papers and
-    six recorded passes.
-  - 📏 **Length**: 8 pages of main content plus 17 pages of appendices.
+    six recorded passes, plus a supplementary six-session cohort that measures the Evaluator alone.
+  - 📏 **Length**: 10 pages of main content, one page of references, and 19 pages of appendices.
 - 🧩 **Contents**:
   - 📂 [`paperloop-final-report/`](./paperloop-final-report): the report.
     - 📜 `report.tex`: the entry source, plus the section and appendix includes.
     - 🧱 `report-/`: one directory per section and per appendix, and one figure per chapter.
     - 🔢 `figure-data/figure-data.json`: every plotted number, written by the figure script.
-    - 🛠️ `make-figures.py`: the single script that draws all twelve figures.
+    - 🛠️ `make-figures.py`: the single script that draws all thirteen figures.
   - 🗂️ [`docs/`](./docs): the documentation website of this repository.
   - 📚 [`paperloop-final-report/related-works/`](./paperloop-final-report/related-works): the cited papers.
 - 🔁 **Rebuild**:
   - 🐍 `python make-figures.py`: redraw every figure as vector PDF and review PNG.
-  - 🧾 `pdflatex report.tex`, `bibtex report`, `pdflatex report.tex`, `pdflatex report.tex`: build the PDF.
+  - 🧾 `pdflatex report.tex` three times: build the PDF. The reference list is inline, so no BibTeX pass runs.
   - ✅ Check `figure-data.json` against the record when a number changes.
 - 🧭 **Sources**:
   - 🔌 Plugin: [aiaa5032-paperloop](https://github.com/liu-yucheng/aiaa5032-paperloop).
