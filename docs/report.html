@@ -37,7 +37,7 @@
       <h1>📜 <span lang="en">Report Map</span><span lang="zh">报告地图</span></h1>
 
       <section lang="en">
-        <p class="lede">📌 Seven sections of main content, nineteen appendices, and one job per section.</p>
+        <p class="lede">📌 Seven sections of main content, twenty appendices, and one job per section.</p>
 
         <h2 id="body">📄 Main content</h2>
         <ul>
@@ -70,6 +70,8 @@
             <ul>
               <li>🎯 Claim: the loss falls 54.6 % and 53.7 % on the two held-out papers.</li>
               <li>⚠️ Caveat: the two test rows at version two are the only honest estimate of the loop.</li>
+              <li>🧪 Supplementary cohort: a separate six-session case study measures the Evaluator alone, and the
+                artefact term rises while the blended loss falls (Section 5-B).</li>
             </ul>
           </li>
           <li>6️⃣ <span class="term">Analysis</span> — the decomposition and the five failure modes.
@@ -92,20 +94,22 @@
           <li>🗃️ E–F — the dataset and the twenty-eight papers.</li>
           <li>🧪 G–I — the three pass families, with a stage clock and a score table each.</li>
           <li>🔢 J–K — the audit scorecard and the worked arithmetic of one pass.</li>
-          <li>🧭 L–R — the innovation harnesses, the repairs, the changelog, the decisions, the statements, the steering
+          <li>🧭 L–S — the innovation harnesses, the repairs, the changelog, the decisions, the statements, the steering
             log, the figure provenance, and the handbook.</li>
+          <li>🧪 T — the supplementary Evaluator cohort: six session identifiers, the three seed statements, the one
+            appended instruction, and the per-session evidence counts.</li>
         </ul>
 
         <h2 id="build">🔁 Build</h2>
         <ul>
-          <li>🐍 <code>python make-figures.py</code> — twelve figures, vector PDF plus review PNG.</li>
-          <li>🧾 <code>pdflatex report.tex</code>, <code>bibtex report</code>, then two more LaTeX runs.</li>
+          <li>🐍 <code>python make-figures.py</code> — thirteen figures, vector PDF plus review PNG.</li>
+          <li>🧾 <code>pdflatex report.tex</code> three times; the reference list is inline, so no BibTeX pass runs.</li>
           <li>✅ <code>figure-data/figure-data.json</code> holds every plotted number.</li>
         </ul>
       </section>
 
       <section lang="zh">
-        <p class="lede">📌 正文七章、附录十九个，每章只承担一件事。</p>
+        <p class="lede">📌 正文七章、附录二十个，每章只承担一件事。</p>
         <h2>📄 正文</h2>
         <ul>
           <li>1️⃣ <span class="term">引言</span> —— 问题、成本差距、五项贡献。</li>
@@ -115,6 +119,7 @@
           <li>5️⃣ <span class="term">端到端实验</span> —— 四篇论文、六次运行、一张结果表。</li>
           <li>6️⃣ <span class="term">分析</span> —— 分解与五种失效模式。</li>
           <li>7️⃣ <span class="term">结论</span> —— 测到了什么、测不到什么、下一步改什么。</li>
+          <li>🧪 <span class="term">补充案例</span> —— 另一组六次会话单独测量 Evaluator（附录 T）。</li>
         </ul>
       </section>
     </main>
