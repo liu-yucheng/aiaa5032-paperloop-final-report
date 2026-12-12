@@ -13,7 +13,7 @@ metadata-only Windows wheel, and \lstinline|tensorflow-io-gcs-filesystem| 0.31.0
 index drops.
 Three stages needed a repair pass, so the record of this pass is the busiest of the six.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Stage clock of the two train passes. Self-evolution runs in both, and no calibration or
 validation pass exists to check the result of either one.}
 \label{tab:trainclock}
@@ -63,7 +63,7 @@ run.
 \end{itemize}
 
 \subsection{Scores of the two train passes}
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{The five product scores of the train passes and the aspect means that the loss uses. The
 TimeVAE pass has the highest level-one loss of the six (0.910) and the TreeGNN pass the lowest of the
 seed configurations (0.837).}
@@ -133,10 +133,3 @@ The audit of the two train passes reads 0.104 prompt maturity and 0.000 configur
 both, with output parity, render rate, and asset validity at their targets.
 The prompt term of the seed configuration is therefore the same for four of the six passes, and the
 only two passes that move it are the two that ran after a backward pass.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{report-/appendices-/fig-pass-b.pdf}
-\caption{The two train passes. Each one writes the next configuration version, and each one adds four statements to the tree. The two papers stay in the train split so that no test paper can decide a configuration.}
-\label{fig:pass-b}
-\end{figure}

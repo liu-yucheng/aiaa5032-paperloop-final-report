@@ -6,7 +6,7 @@ Ours was not clean: ten repair passes and four resumes sit inside the six passes
 intervention appears at all.
 This appendix counts them and says what each one broke.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Every repair, resume, and retry of the six passes, by stage. A repair is a second attempt that
 the recorder counts as one stage; a resume is a human interrupt that the plugin continues from the same
 stage.}
@@ -77,9 +77,10 @@ place where a pass could say so.
 A next version should make the exploration stage return \textsc{retry} when it writes no run record,
 because that single change would have caught the largest hole in our six passes.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{report-/appendices-/fig-repairs.pdf}
-\caption{The four repair events and the stage each one touched. Every repair is a gate record, and the three resume paths keep the stages that already hold an ok status, which is why a repair does not cost a full pass.}
+\caption{The four repair events and the stage each one touched. Every repair is a gate record, and the three resume
+paths keep the stages that already hold an ok status, which is why a repair does not cost a full pass.}
 \label{fig:repairs}
 \end{figure}

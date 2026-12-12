@@ -12,7 +12,8 @@ behavior aspects to one scalar, and a separate backward pass applies the proposa
 configuration version.
 
 The mapping buys three properties that a fixed prompt cannot have.
-First, every loss has a record: Evaluator writes \lstinline|evals.json| and the plugin writes \lstinline|loss.json|, and
+First, every loss has a record: Evaluator writes \lstinline|evals.json| and the plugin writes
+\lstinline|loss.json|, and
 the evaluator must name the file path that supports every reading.
 Second, every proposal names a target aspect, an expected direction, and an expected change, so a
 later pass can check whether the proposal worked.

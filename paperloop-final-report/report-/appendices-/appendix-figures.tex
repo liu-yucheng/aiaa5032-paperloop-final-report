@@ -30,7 +30,7 @@ Fig.~\ref{fig:blend} & The short-run weight ladder and the level-two loss of the
 \lstinline|levels.json| of the two test rows. & $w = 0.950$, $0.855$, $0.693$. \\
 Fig.~\ref{fig:main} & The level-one loss of the six passes with the relative change. & \lstinline|loss.json|
 of the six rows. & $-54.6\,\%$ and $-53.7\,\%$. \\
-Fig.~\ref{fig:evaluator-case} & Overall loss and Evaluator artifact loss of the supplementary
+Table~\ref{tab:evaluator-comparison} & Overall loss and Evaluator artifact loss of the supplementary
 cohort, before and after training. & The 0.24.5 evaluator records of the six sessions in
 Table~\ref{tab:evaluator-sessions}. & $0.8999\to0.3878$ and $0.0033\to0.0442$. \\
 Fig.~\ref{fig:decomp} & The waterfall of one level-two loss into its two terms. &
@@ -51,7 +51,7 @@ value; a layout only. \\
 \end{tabular}
 \end{table*}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{report-/chapter-introduction-/fig-cost.pdf}
 \caption{Cost of one reproduction pass of the P5 paper.
@@ -63,7 +63,7 @@ separate the part of that speed that is real from the part that is measurement.}
 \label{fig:cost}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{report-/chapter-analysis-/fig-coverage.pdf}
 \caption{Source files per coder task in the six passes.
@@ -73,7 +73,7 @@ The one green bar is the only exploration artifact in the LIU main cohort.}
 \label{fig:coverage}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{report-/chapter-system-/fig-timeline.pdf}
 \caption{Recorded wall clock of the six passes, split by the subagent that owned each stage.
@@ -110,9 +110,11 @@ a causal decomposition, because the two terms move together when a prompt change
 Every other figure is a direct plot of a recorded number, and the anchor column of
 Table~\ref{tab:figures} is the fastest way to check one.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{report-/appendices-/fig-figures.pdf}
-\caption{The provenance chain from the evaluation record to the twelve printed figures. The script reads the same data file that the tables read, so a plotted number and a tabulated number cannot disagree without a failed comparison.}
+\caption{The provenance chain from the evaluation record to the twelve printed figures. The script reads the same
+data file that the tables read, so a plotted number and a tabulated number cannot disagree without a failed
+comparison.}
 \label{fig:figures}
 \end{figure}
