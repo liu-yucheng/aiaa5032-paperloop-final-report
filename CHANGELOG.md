@@ -3,7 +3,7 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
-## 🟢 v0.7.5
+## 🟢 v0.7.6
 
 - 🌐 Appendix M states that a webpage version of the report is available at
   `https://liu-yucheng.github.io/aiaa5032-paperloop-final-report/index.html`, and says what the site
@@ -11,6 +11,25 @@
 - 🩹 The appendix that states the AI usage regained its table: a control byte in the table start and a
   broken row terminator had turned it into a build error, and both are repaired.
 - 📄 Length unchanged: 28 pages, 8 of main content, 20 of references and appendices.
+
+## 🟢 v0.7.4
+
+- 🗂️ The availability sources entered the repository, so a reader can rebuild both artifacts from the
+  tracked files and not from a local copy.
+
+## 🟢 v0.7.3
+
+- 🔗 Section VII states where the source of this report is, next to the plugin and the dataset.
+
+## 🟢 v0.7.2
+
+- 📦 The submission copy `AIAA5032-PaperLoop-Group-Final-Report.pdf` is tracked, so the file that the
+  course receives is the file that the repository holds.
+
+## 🟢 v0.7.1
+
+- 🔢 Page one carries a centred page number: the conference class sets the first page to the empty
+  style, and the plain style now follows the title block.
 
 ## 🟢 v0.7.0
 
