@@ -3,6 +3,16 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.5.1
+
+- 🖼️ A graphical abstract now opens the report.
+  - 🎞️ One band of four steps: one paper and its rubric, eight stages and five subagents, twenty-one
+    aspects and one scalar loss, then the measured move from 0.906 to 0.412 at 54.6 %.
+  - 🏷️ It is Fig. 1 and it sits at the top of the second column of page 1, directly under the abstract.
+  - ✂️ The page count did not move: 27 pages, 8 of main content, 1 of references, 18 of appendices.
+    The space came from a shorter Section VII-C, a shorter availability paragraph, and a lower teaser
+    figure, so no number changed.
+
 ## 🟢 v0.5.0
 
 - ❓ The two research questions now have a section, a table, and an answer.

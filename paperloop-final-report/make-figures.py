@@ -232,7 +232,7 @@ def arrow(ax, start, end, color="#4D4D4D", width=0.7, connection="arc3,rad=0"):
 
 def fig_teaser() -> None:
     """Draw the eight-stage loop as one compact chain."""
-    fig, ax = plt.subplots(figsize=(3.45, 1.55))
+    fig, ax = plt.subplots(figsize=(3.45, 1.42))
     ax.set_xlim(-0.10, 4.32)
     ax.set_ylim(0, 2.92)
     ax.axis("off")
