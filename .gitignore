@@ -323,3 +323,8 @@
 # Python bytecode caches.
 **/__pycache__/
 **/*.pyc
+
+# Local agent notes and style packs, kept out of the release tree.
+AGENTS.md
+CLAUDE.md
+__styles__/
