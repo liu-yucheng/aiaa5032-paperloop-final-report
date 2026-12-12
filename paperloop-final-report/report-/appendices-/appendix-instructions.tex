@@ -5,15 +5,6 @@ Fig.~\ref{fig:tree} shows the workspace that the contract fixes for one paper.
 Table~\ref{tab:prompt} lists the prompt of each subagent, its tool list, and its growth between the
 seed configuration and version two.
 
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.92\columnwidth]{report-/appendices-/appendix-instructions-/fig-tree.pdf}
-\caption{One paper workspace.
-The four stages of the reproduction and the innovation side write under their own folder; the
-evaluation and the evolution records live outside the workspace, in the application data, so a paper
-pass cannot read the score of its predecessor.}
-\label{fig:tree}
-\end{figure}
 
 \begin{table}[!htbp]
 \caption{Prompt file size and tool list per subagent. The last column is the number of statements
@@ -46,6 +37,29 @@ All five subagents run at temperature 0.2 with high reasoning effort, and they i
 and the model from the harness.
 The style rule of every prompt is ASD-STE100 non-strict mode with academic US English fallback, one
 term for one concept, and no abbreviation in a name.
+
+\begin{table}[t]
+\caption{The stages of one pass, the subagent that owns each stage, and the artifact that the stage
+must leave on disk. Stage eight runs in a backward pass only.}
+\label{tab:stages}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l L{1.35cm} L{3.30cm}@{}}
+\toprule
+Stage & Owner & Deliverable and proof \\
+\midrule
+1 runtime setup & Runtime & original code, environment lock, one recorded minimal run \\
+2 reproduction code & Coder & library, three-flag entry script, two recorded runs, docs site \\
+3 reproduction report & Researcher & report page, benchmark comparison, open directions \\
+4 exploration code & Coder & one candidate arm for each proposed direction \\
+5 innovation code & Coder & control arm and treatment arms on one metric \\
+6 innovation report & Researcher & report page, decision record, claim status \\
+7 self-evaluation & Evaluator & evals.json, evals.md, gradient.json; plugin computes loss \\
+8 self-evolution & Evolver & next configuration version, checkpoint, receipt \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Reproduction handbook}
 \label{app:handbook}
