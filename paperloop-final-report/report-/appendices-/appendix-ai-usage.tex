@@ -1,0 +1,49 @@
+\section{AI Usage}
+\label{app:ai-usage}
+
+This appendix states how an AI agent was used while the project ran: DeepSeek Harness, the same harness
+that runs a pass, and the work that stayed with the team.
+
+\begin{table}[t]
+\caption{The work that the agent did and the work that stayed with the team. The right column is the
+check that a member ran before the output was accepted.}
+\label{tab:ai-usage}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+egin{tabular}{@{}L{2.15cm} L{2.95cm} L{2.85cm}@{}}
+\toprule
+Stage & What the agent did & The check that a member ran \\
+\midrule
+Design & Drafted the twenty-one aspects and the subagent prompts from the team's description of the
+loop & The team fixed the twenty-one names, the weights of \S\ref{sec:loss}, and the three gates that a
+stage must pass \\
+Implementation & Wrote the first version of the plugin, the six stage prompts, and the tool list, from
+the team's file contract & A member read each prompt, and the contract of \S\ref{sec:pipeline} is the
+list that the team agreed \\
+Experiments & Ran the passes, wrote the workspaces, and filled the tables of Appendices E to I from the
+records & The team set the seeds, the scale flags, and the paper list, and read the log of each pass \\
+Measurement & Drew the figures from the record files & Each anchor value of a figure is compared against
+the table that states it, and Appendix P lists the pairs \\
+Writing & Assembled the report source, the appendix tables, and the documentation site &
+The team set every claim, number, and reading, and the record check of Appendix~C runs on each
+build \
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What the agent did not decide}
+
+The agent did not choose the research questions, the module boundaries, the twenty-one aspects, the
+weight per aspect, or the reading of any pass.
+Each of those is a decision that this report states in the team's name, and each is a judgement that a
+reader is entitled to dispute.
+The agent did not score the work either: the loss is a deterministic function of files, printed in
+Appendix B.
+
+\subsection{What the agent changed in the way we worked}
+
+A claim names a file before a member writes it, because the agent can produce a plausible sentence
+and cannot produce a record, so the record settles the argument.
+A reader should discount the prose and not the numbers: the agent wrote drafts, and every number is
+printed from a record.

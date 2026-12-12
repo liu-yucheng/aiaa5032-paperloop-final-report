@@ -1,33 +1,20 @@
 \subsection{Eight stages, one paper, one workspace}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/appendix-instructions-/fig-tree.pdf}
+\caption{The workspace that the contract fixes. Three directories carry the artifacts of the three
+code tasks, the workspace holds one evaluation record and one plan, and the workspace itself is the
+only channel between two stages.}
+\label{fig:tree}
+\end{figure}
+
 \label{sec:pipeline}
 
 A forward pass executes seven stages in a fixed order and stops, and a backward pass executes the
-eighth (Table~\ref{tab:stages}).
+eighth (Table~\ref{tab:stages} in Appendix~\ref{app:instructions}).
 A validation pass and a test pass run stages one to seven and stop before stage eight, so they write a
 loss and no configuration version.
 
-\begin{table}[t]
-\caption{The stages of one pass, the subagent that owns each stage, and the artifact that the stage
-must leave on disk. Stage eight runs in a backward pass only.}
-\label{tab:stages}
-\centering
-\figfont
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}l L{1.35cm} L{3.30cm}@{}}
-\toprule
-Stage & Owner & Deliverable and proof \\
-\midrule
-1 runtime setup & Runtime & original code, environment lock, one recorded minimal run \\
-2 reproduction code & Coder & library, three-flag entry script, two recorded runs, docs site \\
-3 reproduction report & Researcher & report page, benchmark comparison, open directions \\
-4 exploration code & Coder & one candidate arm for each proposed direction \\
-5 innovation code & Coder & control arm and treatment arms on one metric \\
-6 innovation report & Researcher & report page, decision record, claim status \\
-7 self-evaluation & Evaluator & evals.json, evals.md, gradient.json; plugin computes loss \\
-8 self-evolution & Evolver & next configuration version, checkpoint, receipt \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 Each stage has a reference time limit of 60\,s, 380\,s, 350\,s, or 150\,s, and self-evolution has
 120\,s.
