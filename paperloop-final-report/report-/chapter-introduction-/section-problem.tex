@@ -18,17 +18,54 @@ measured a reconstruction error on a subsampled input, while the paper reports a
 synthetic series.
 The gap was undefined, and the report said so, but the system could not learn from it.
 
-\subsection{Why a fixed prompt cannot fix a chain}
+\subsection{Two research questions}
 \label{sec:fixed}
 
-The usual remedy is a better prompt: a human reads a failed transcript, adds a sentence, and runs
-again.
-The remedy has three costs.
-The sentence is not tied to a measurement, so nobody knows whether it helped; it is not tied to a
-place in the chain, so one repair can break a stage that worked; and it is not versioned, so a run
-cannot say which instruction set produced it.
+This report asks two questions, and it answers each of them twice: once with a design argument, and
+once with a measurement over six passes.
 
-Figure~\ref{fig:cost} in Appendix~\ref{app:figures} states the reason we built the system: a careful
-human pass over one paper costs about 52 expert hours, and an agent pass costs about 0.68 hours of
-wall clock.
-A system that runs this pass 76 times must know which run is better.
+\noindent\textbf{RQ1.} How could we better design an agentic system that helps us reproduce
+research paper computational results?
+
+\noindent\textbf{RQ2.} How could we better design a self-evolving agentic system that gradually
+learns better solutions to research question one?
+
+The order matters.
+RQ2 has no meaning until RQ1 fixes what counts as a solution, because a loop needs a loss before it can
+improve one.
+The usual remedy for a failed reproduction is a better prompt: a human reads the transcript, adds a
+sentence, and runs again.
+The remedy has three costs — the sentence is not tied to a measurement, so nobody knows whether it
+helped; it is not tied to a place in the chain, so one repair can break a stage that worked; and it is
+not versioned, so a run cannot say which instruction set produced it.
+Table~\ref{tab:questions} states what a usable answer to each question must supply, and where this
+report supplies it.
+
+\begin{table}[t]
+\caption{The two research questions, the parts that a usable answer must supply, and the parts of this
+report that supply them. \textsc{rq1} is a design question about the system and \textsc{rq2} is a
+measurement question about the loop that improves it.}
+\label{tab:questions}
+\centering
+\figfont
+\begin{tabular}{@{}L{1.55cm} L{3.15cm} L{3.05cm}@{}}
+\toprule
+Question & A usable answer must supply & This report supplies \\
+\midrule
+\textsc{rq1} & a staged contract with one file per stage; a grader that reads artifacts and not
+transcripts; a per-stage measurement that names the gap &
+Sections~\ref{sec:pipeline}--\ref{sec:loss} give the eight stages, the twenty aspects, and the loss;
+Section~\ref{sec:results} measures six passes \\[2pt]
+\textsc{rq2} & a record for every statement; a version for every configuration; a re-measurement that
+is allowed to fail; a rollback when it does &
+Sections~\ref{sec:evolution}--\ref{sec:analysis} give the gradient, the receipt, the waterfall, and the
+five failure modes; Appendix~\ref{app:evolution} gives the tree \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:cost} in Appendix~\ref{app:figures} states the second reason we built the system: a
+careful human pass over one paper costs about 52 expert hours, and an agent pass costs about 0.68 hours
+of wall clock.
+A system that runs this pass 76 times must know which run is better, and a system that knows which run
+is better must be able to keep the better one.

@@ -13,7 +13,7 @@ reproduction report falls from 4.1 to 3.4, so the pass improves one product and 
 The mechanism is in the artefacts: the second run records $L^2$ relative error 1.025936 at seed 1234
 with 30 passing tests, and its exploration stage wrote nothing at all.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Stage clock of the two test passes at version two. Both passes leave the exploration stage
 pending with zero attempts, and both still return a complete loss, because the stage is inside the
 report task and not beside it.}
@@ -44,7 +44,7 @@ the reproduction code of the second pass, and the reason is not efficiency: the 
 stage removes about 330\,s and one repair pass from each pass.
 
 \subsection{Scores at version two}
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{The product scores of the two test passes. Six of the ten rows are higher than the matching
 row of the seed configuration and two are lower, which is what a 0.24 change of the level-one loss
 buys.}
@@ -118,10 +118,3 @@ The verdict is a failure on two of the three learning metrics, and the second te
 two, because both read the same configuration tree.
 The loss falls by more than half while two of the three learning gates stay closed: that contrast is the
 shortest statement of what this report found.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{report-/appendices-/fig-pass-c.pdf}
-\caption{The two test passes at the seed configuration and at version two. The arrow marks the same pass run twice under the same rubric, so the difference between the two rows is the effect of the two backward passes and not of a new paper.}
-\label{fig:pass-c}
-\end{figure}

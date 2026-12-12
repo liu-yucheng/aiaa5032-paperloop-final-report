@@ -15,7 +15,7 @@ pass cannot read the score of its predecessor.}
 \label{fig:tree}
 \end{figure}
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Prompt file size and tool list per subagent. The last column is the number of statements
 that the two backward passes appended, on top of the three seed statements of every subagent. The
 Researcher file is byte-identical at both versions, and its statement block still fell, which
@@ -46,3 +46,106 @@ All five subagents run at temperature 0.2 with high reasoning effort, and they i
 and the model from the harness.
 The style rule of every prompt is ASD-STE100 non-strict mode with academic US English fallback, one
 term for one concept, and no abbreviation in a name.
+
+\subsection{Reproduction handbook}
+\label{app:handbook}
+
+This appendix is the shortest path from a clean machine to a number that a reader can check.
+It states the toolchain, the commands, the expected output of each command, and the four traps that
+cost this project the most time.
+
+\subsection{Toolchain}
+\begin{itemize}
+\item \textbf{Report.} TeX Live 2026 with pdfTeX 3.141592653-2.6-1.40.29 and IEEEtran 1.8b, conference
+option. No other LaTeX package is required beyond the standard distribution.
+\item \textbf{Figures.} Python 3 with \lstinline|matplotlib| only, and no other plotting library.
+The script writes a vector PDF for the report and a raster PNG for review, so a figure can be checked
+without a LaTeX build.
+\item \textbf{Plugin.} Node.js with \lstinline|pnpm|, and a compiled bundle that the plugin host loads.
+\item \textbf{Pass runtime.} \lstinline|uv| manages the shared environment, and the environment lives at
+\lstinline|runtime/.venv| inside the pass workspace.
+\end{itemize}
+
+\subsection{Build the report}
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true]
+pdflatex report && bibtex report \
+  && pdflatex report && pdflatex report
+\end{lstlisting}
+
+The build writes \lstinline|report.pdf|.
+The body is eight pages, and the references and the appendices follow it, so the total count is the
+one that the PDF reports rather than a number that this appendix fixes.
+A build without an error prints no line that starts with an exclamation mark, and a build with an
+undefined reference prints \lstinline|LaTeX Warning: Reference|.
+The report uses \lstinline|balance| so that the last page of the body has two equal columns.
+
+\subsection{Rebuild the figures}
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true]
+python make-figures.py
+\end{lstlisting}
+
+The script reads the recorded files under the plugin app data directory and writes one PDF per figure, a PNG
+of each figure under \lstinline|preview/|, and \lstinline|figure-data/figure-data.json| with every number that
+a figure draws.
+A reader who points \lstinline|PAPERLOOP_APP_DATA| at a copy of the app data reproduces the figures from
+the record and not from the report.
+
+\subsection{Run one pass}
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true]
+/paperloop_forward papers/p5_2024_Rathore-Etal_*.pdf \
+  --rubrics rubrics/r5_2024_Rathore-Etal_*.json
+\end{lstlisting}
+
+The pass writes one workspace directory named \lstinline|<timestamp>_<paper-stem>_<rerun>|, an
+evaluation record under \lstinline|evals/pending/|, and a plan under \lstinline|evolutions/pending/|.
+A forward pass fits ten minutes; the stage reference limits are 60, 380, 350, and 150 seconds and the
+self-evolution limit is 120 seconds.
+A stage that returns \textsc{blocked} stops the pass, and \lstinline|/paperloop_resume| continues it from
+the stopped stage.
+
+\subsection{Rebuild the index of the dataset}
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true]
+python tools/build_evals.py --check
+\end{lstlisting}
+
+The command verifies the naming rule, the paper and rubric pairing, and the schema of every rubric, and
+it exits non-zero on the first break.
+A rubric that a check rejects cannot be read by a pass, so this command is the gate between the dataset
+and the evaluation.
+
+\subsection{Check one number}
+Every number in the body has a four-step chain, and a reader who doubts one number walks the chain:
+\begin{enumerate}
+\item \lstinline|loss.json| in the evaluation record holds the level-one loss and the aspect means.
+\item \lstinline|levels.json| in the pass workspace holds the twenty aspect readings and the prompt growth.
+\item \lstinline|evals.json| holds the six-sentence judgement of each product with its five sub-scores.
+\item The artefact under the workspace, for example \lstinline|reproduction/code/run_manifest.json|,
+holds the value that the judgement cites.
+\end{enumerate}
+A number that fails step four is a number this report does not use.
+Appendix~\ref{app:audit} states the audit that recomputes the loss from the files and compares it with
+the record.
+
+\subsection{The four traps}
+\begin{itemize}
+\item \textbf{Windows path length.} A shared environment path of 149 characters broke a POSIX activation
+script in one pass, and another pass records 183 and 208 characters against a comfort limit of 120.
+A pass that fails on activation usually fails here.
+\item \textbf{The CPU wheel index.} \lstinline|torch| from the default index pulls a CUDA build that no pass
+can use, so the manifest pins the CPU index and records the pin reason.
+\item \textbf{An undeclared import.} \lstinline|sbibm| imports the standard module \lstinline|future|, which
+its own metadata does not declare, so a clean environment fails until the module is pinned.
+\item \textbf{The interpreter version.} The CPU index held no wheel for Python 3.14 on the pass day, so
+the interpreter version is part of the runtime record and not a detail.
+\end{itemize}
+
+Each trap has the same shape: it is a property of the environment and not of the paper, and a pass that
+records the property can be repeated while a pass that records only the error cannot.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-handbook.pdf}
+\caption{The four commands that rebuild one pass. The handbook assumes the dataset repository and one workspace,
+and it names the command that produces each artifact rather than describing the result in prose.}
+\label{fig:handbook}
+\end{figure}

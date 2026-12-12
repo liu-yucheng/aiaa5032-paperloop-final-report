@@ -6,15 +6,35 @@ closes a loop between a measured loss and a configuration change.
 The system runs one paper in eight stages with five subagents, writes a three-level loss over twenty
 aspects, and turns the loss into a versioned configuration tree with an append-only record of every
 statement.
-On four papers and six passes the test loss falls by 54.6\,\% and 53.7\,\%, and the artifacts that the
-fall produces are inspection-grade: a library, a documentation site, a run manifest, a metric file,
-and a report that is allowed to say that an innovation arm lost.
+On four papers and six passes the test loss falls by 54.6\,\% and 53.7\,\%, and the artifacts it
+produces are inspection-grade, including a report that is allowed to say that an innovation arm lost.
 
 The same measurement takes the result apart.
 The whole fall comes from the term that measures what the system carries, the artifact term becomes
 slightly worse, and the mechanism is an exploration stage that the second pass skipped while the loss
 still counted its task as a zero.
-We report the negative result because the loop made it visible, and we report the five failure modes
-because each is a place where a future version can be stricter without being larger.
+Table~\ref{tab:answers} states the answer to each research question as the report can support it, and
+names the part that the next version must repair.
 A loop that can measure its own improvement is worth building even when the first measurement is bad
-news; without it, the same run would have looked like a success.
+news.
+
+\begin{table}[t]
+\caption{The answer that this report supports for each research question, and the part that stays open.
+The third column is the work that the next minor version of the plugin carries.}
+\label{tab:answers}
+\centering
+\figfont
+\begin{tabular}{@{}L{1.15cm} L{3.35cm} L{3.25cm}@{}}
+\toprule
+Question & The answer this report supports & What stays open \\
+\midrule
+\textsc{rq1} & staged files plus a grader that reads them reproduce four papers and grade every stage
+without a transcript &
+the artifact term is a mean, so a skipped task costs a quarter; a declared task set would fix it \\
+\textsc{rq2} & a scored configuration, one statement per change, and a ledger of declared effects move
+the composite loss by half &
+the artifact term fell while the composite rose, and one effect was never re-measured; pair each
+statement with a replay \\
+\bottomrule
+\end{tabular}
+\end{table}

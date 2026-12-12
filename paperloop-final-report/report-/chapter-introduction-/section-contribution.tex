@@ -5,30 +5,27 @@ This report makes five contributions.
 
 \begin{enumerate}
 \item \textbf{A complete reproduction system as a harness plugin.}
-PaperLoop is a DeepSeek Harness (DSH) plugin of 46 TypeScript source files and 26{,}875 lines.
-It adds eight slash commands, eleven model-callable tools, and six subagent configurations to a
-general agent harness, with no change to the harness itself.
+PaperLoop is a DeepSeek Harness (DSH) plugin of 46 TypeScript files and 26{,}875 lines: eight slash
+commands, eleven tools, and six subagent configurations, with no change to the harness.
 
 \item \textbf{A three-level, twenty-aspect continuous loss.}
 The loss is a weighted mean over five subagents, four aspects per subagent, and a measured quality in
-$[0,1]$ per aspect, and every reading names the file it came from
-(Sections~\ref{sec:loss} and~\ref{app:measurement}).
+$[0,1]$, and every reading names the file it came from (Sections~\ref{sec:loss}
+and~\ref{app:measurement}).
 
 \item \textbf{A mixture of a short-run and a long-run term.}
-The loss separates what the system \emph{carries}, prompt and configuration maturity, from what it
-\emph{produces}, artifacts, comparisons, and reports, and it reweights the two as the run proceeds.
-This separation is what makes the result of Section~\ref{sec:analysis} visible instead of hidden.
+The loss separates what the system \emph{carries} from what it \emph{produces}, and it reweights the
+two as the run proceeds, which is what makes the result of Section~\ref{sec:analysis} visible.
 
 \item \textbf{An end-to-end measurement over four papers and six passes.}
 We run four papers from three domains, two of them twice, and report every stage status, the wall
 clock, the loss, and the artifact inventory (Section~\ref{sec:results}).
 
 \item \textbf{An honest decomposition and a failure-mode catalogue.}
-We show that the headline fall of the loss comes entirely from the short-run term, that the artifact
-term becomes slightly worse, and that the exploration stage never ran in five of six passes
-(Section~\ref{sec:analysis}).
+The headline fall comes entirely from the short-run term, the artifact term becomes slightly worse, and
+the exploration stage never ran in five of six passes (Section~\ref{sec:analysis}).
 \end{enumerate}
 
 We do not claim a reproduction of any paper result.
-We claim a working loop, a measurement that a reader can audit, and a negative result about our own
-method that the measurement forced us to report.
+We claim a working loop, a measurement that a reader can audit, and a negative result that the
+measurement forced us to report.
