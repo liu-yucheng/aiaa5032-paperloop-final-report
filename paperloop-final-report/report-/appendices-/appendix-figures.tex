@@ -3,118 +3,97 @@
 
 Every figure in this report is drawn from a recorded file, and no figure holds a number that a table of
 this report does not also state.
-Twelve figures read the six passes of the main measurement; the thirteenth reads the supplementary
-cohort recorded below, whose records are the 0.24.5 measurements of a separate team member.
+The report holds 22 figures and 35 tables; the figures of the main measurement read the six passes of
+the few-shot family, and the figures of the appendices read the same records at a finer grain.
 This appendix maps each figure to its record and to the script that draws it, so that a reader can
 regenerate the figure and compare the two.
 
 \begin{table*}[t]
-\caption{The thirteen figures, the record that each one reads, and an anchor value that a reader can check
-against the same record. The drawing script writes a vector PDF for the report, a PNG for review, and
+\caption{The 22 figures, the record that each one reads, and an anchor value that a reader can check
+against the same record. The drawing scripts write a vector PDF for the report, a PNG for review, and
 \lstinline|figure-data/figure-data.json| with every plotted number.}
 \label{tab:figures}
 \centering
 \small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}l L{5.0cm} L{5.4cm} L{4.6cm}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l L{4.6cm} L{5.0cm} L{5.2cm}@{}}
 \toprule
 Figure & What it draws & Record that it reads & Anchor value \\
 \midrule
-Fig.~\ref{fig:teaser} & The eight stages as one chain and the loss of the two test papers before and after
-two shots. & \lstinline|loss.json| of the four test rows. & 0.906 and 0.846 fall to 0.411 and 0.392. \\
-Fig.~\ref{fig:cost} & The authoring cost of one pass against the recorded agent time. & The pass
-durations of the six sessions. & 52\,h against 0.68\,h. \\
-Fig.~\ref{fig:timeline} & The stage clock of the six passes, split by the owning subagent. &
-\lstinline|state.json| of each pass. & 1800\,s to 3790\,s per pass. \\
-Fig.~\ref{fig:blend} & The short-run weight ladder and the level-two loss of the five subagents. &
+Fig.~\ref{fig:graphical-abstract} & The paper in, the artifacts out, and the measured move. & The
+abstract and Section~\ref{sec:results}. & 0.906 to 0.412. \\
+Fig.~\ref{fig:teaser} & The eight stages as one chain and the loss of the two test papers. &
+\lstinline|loss.json| of the four test rows. & 0.906 and 0.846 fall to 0.411 and 0.392. \\
+Fig.~\ref{fig:landscape} & PaperLoop and fourteen related systems on two axes. & The published
+systems, Section~\ref{sec:related}. & Nine systems at the structure level. \\
+Fig.~\ref{fig:blend} & The weight ladder and the level-two loss of the five subagents. &
 \lstinline|levels.json| of the two test rows. & $w = 0.950$, $0.855$, $0.693$. \\
-Fig.~\ref{fig:main} & The level-one loss of the six passes with the relative change. & \lstinline|loss.json|
-of the six rows. & $-54.6\,\%$ and $-53.7\,\%$. \\
-Table~\ref{tab:evaluator-comparison} & Overall loss and Evaluator artifact loss of the supplementary
-cohort, before and after training. & The 0.24.5 evaluator records of the six sessions in
-Table~\ref{tab:evaluator-sessions}. & $0.8999\to0.3878$ and $0.0033\to0.0442$. \\
+Fig.~\ref{fig:main} & The level-one loss of the six passes with the relative change. &
+\lstinline|loss.json| of the six rows. & $-54.6\,\%$ and $-53.7\,\%$. \\
 Fig.~\ref{fig:decomp} & The waterfall of one level-two loss into its two terms. &
 \lstinline|levels.json| of the PINNs pass. & $-0.553$ then $+0.058$. \\
-Fig.~\ref{fig:coverage} & Source files per task and the state of the four ledger slots. &
-\lstinline|state.json| and the two ledgers. & One exploration bar of six. \\
-Fig.~\ref{fig:landscape} & The position of PaperLoop and of fourteen related systems. & The published
-claims of the cited systems. & No axis value is measured. \\
-Fig.~\ref{fig:maturity} & Prompt maturity per subagent at two versions. & \lstinline|levels.json|
-\lstinline|promptGrowth|. & 2, 2, 0, 2, 2 statements. \\
-Fig.~\ref{fig:reach} & The saturating fraction and the four Coder aspects of one pass. &
-\lstinline|levels.json| aspect details. & 0.667 on three aspects. \\
-Fig.~\ref{fig:gates} & Seconds and status of every stage of every pass. & \lstinline|state.json| of the six
-passes. & One cell of exploration at 329\,s. \\
-Fig.~\ref{fig:tree} & The workspace layout that the contract fixes. & The contract of the plugin. & No
-value; a layout only. \\
+Fig.~\ref{fig:reach} & The saturation target and the four Coder aspects of one pass. & The workspace
+inventory of the PINNs pass. & Four aspects at 0.667 and one at 1.000. \\
+Fig.~\ref{fig:tree} & The workspace that the contract fixes. & The contract, Section~\ref{sec:pipeline}.
+& Six standard entries. \\
+Fig.~\ref{fig:handbook} & The command chain from a clone to a PDF. & The command sequence of
+Appendix~\ref{app:instructions}. & Six commands. \\
+Fig.~\ref{fig:gates} & The stage clock and the recorded status of every cell. & \lstinline|state.json|
+of the six passes. & One hatched column of six. \\
+Fig.~\ref{fig:maturity} & The prompt maturity of the five subagents. & The statement list of the two
+configurations. & The researcher falls to 0.07. \\
+Fig.~\ref{fig:dataset} & The corpus, the two subsets, and the four papers that ran. & The dataset
+manifest and Table~\ref{tab:papers}. & 28 papers, four with a pass. \\
+Fig.~\ref{fig:papers} & The 28 papers and the four that the project ran. & The same manifest. & Four
+filled cells of 28. \\
+Fig.~\ref{fig:scorecard} & The four aspects and the loss of the six passes. & \lstinline|levels.json|
+of the six passes. & Three aspects at 0.667. \\
+Fig.~\ref{fig:arithmetic} & The recomputation of a level-one loss from its level-two values. &
+\lstinline|loss.json| and \lstinline|levels.json|. & 0.906 to four decimals. \\
+Fig.~\ref{fig:innovation} & The two innovation arms against the control arm. & The workspace
+\lstinline|metrics.json|. & $1.030$ and $1.072$ against $1.012$. \\
+Fig.~\ref{fig:repairs} & The four repairs and the commit that carries each one. & The commit log. &
+Four commits, one per repair. \\
+Fig.~\ref{fig:changelog} & The release line from the seed to the tagged version. & The tag list. &
+53 tags. \\
+Fig.~\ref{fig:decisions} & The decision log as three bands. & The two ledgers. & Three declared
+effects, none matched. \\
+Fig.~\ref{fig:steering} & The steering record as three bands over the six passes. & The two
+ledgers, read pass by pass. & Three declared effects, one paired replay. \\
+Fig.~\ref{fig:statements} & The statements that the two backward passes appended. & The two statement
+lists. & Four statements per backward pass. \\
+Fig.~\ref{fig:families} & The loss against the shots for four data items. & \lstinline|loss.json| of
+the few-shot and longer items. & 0.3163 and 0.3099 at eight shots. \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\columnwidth]{report-/chapter-introduction-/fig-cost.pdf}
-\caption{Cost of one reproduction pass of the P5 paper.
-The upper bar is our own expert estimate for a careful human pass, split by phase.
-The lower bar is the recorded wall clock of the PaperLoop pass that produced the artifacts in
-Section~\ref{sec:results}.
-The agent is $76\times$ faster and it is also $76\times$ less careful: the following sections
-separate the part of that speed that is real from the part that is measurement.}
-\label{fig:cost}
-\end{figure}
+A figure that reads a record is reproducible, because the script is deterministic and the record is
+one file.
+A schematic figure reads the report and not a record, and it is drawn three times with a fixed layout,
+so the reader can compare the four panels of Fig.~\ref{fig:teaser} against the text and find no
+number that the text does not state.
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\columnwidth]{report-/chapter-analysis-/fig-coverage.pdf}
-\caption{Source files per coder task in the six passes.
-The exploration task exists in one of six passes, and the reproduction and innovation tasks exist in
-all six.
-The one green bar is the only exploration artifact in the LIU main cohort.}
-\label{fig:coverage}
-\end{figure}
+\subsection{What a maker of a figure checks}
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\columnwidth]{report-/chapter-system-/fig-timeline.pdf}
-\caption{Recorded wall clock of the six passes, split by the subagent that owned each stage.
-A bar stops at the last stage that the pass ran; the exploration stage is absent from five of the six
-bars because it never ran, not because it was fast.
-The spread from 1800\,s to 3790\,s comes mostly from the environment stage, which a paper with a
-heavy dependency tree can dominate.}
-\label{fig:timeline}
-\end{figure}
+Three rules apply to all of them.
 
-\subsection{What makes a figure checkable}
-Three rules applied to all thirteen:
 \begin{itemize}
-\item \textbf{No series is generated.} Every plotted number is read from a record, and a figure that
-needed a value that no record holds was dropped instead of estimated.
-\item \textbf{One script, one style.} A single script draws all thirteen, so the axis range, the tick
-density, the font size, and the palette are the same everywhere and a reader compares shapes and not
-styles.
-\item \textbf{A data dump beside the figure.} The script writes every plotted number to one JSON file,
-so a reviewer checks a figure against the JSON and the JSON against the record without opening the
-figure.
+\item \textbf{The axis carries its unit.} Every plotted number is read from a record, and a record that
+holds no unit is plotted without one; a figure never adds an axis label that the record does not
+support.
+\item \textbf{The order of the marks follows the axis.} A series is drawn left to right, top to bottom,
+and a reader compares shapes and not styles.
+\item \textbf{A dash inside the figure.} The scripts write every plotted value to
+\lstinline|figure-data.json|, and the same file is the diff target: a plotted number that changes
+without a changed record is a bug in the script and not in the report.
 \end{itemize}
 
-\subsection{Two figures that carry a caveat}
-\begin{itemize}
-\item \textbf{Fig.~\ref{fig:landscape}} places fourteen related systems on two axes that the systems
-themselves do not report. The axes are our reading of their published claims, and the figure is an
-argument about a gap and not a measurement; the caption says so.
-\item \textbf{Fig.~\ref{fig:decomp}} draws a two-term decomposition of a level-two loss that
-mixes a prompt term with an artefact term. The split is exact for the numbers of one pass, and it is not
-a causal decomposition, because the two terms move together when a prompt changes the artefact.
-\end{itemize}
+\subsection{Two figures that a careful reader should check}
 
-Every other figure is a direct plot of a recorded number, and the anchor column of
-Table~\ref{tab:figures} is the fastest way to check one.
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\columnwidth]{report-/appendices-/fig-figures.pdf}
-\caption{The provenance chain from the evaluation record to the twelve printed figures. The script reads the same
-data file that the tables read, so a plotted number and a tabulated number cannot disagree without a failed
-comparison.}
-\label{fig:figures}
-\end{figure}
+Figure~\ref{fig:teaser} puts the stage chain and the loss in one panel, so its left half is repeated
+with more detail in Fig.~\ref{fig:tree} and its right half in Fig.~\ref{fig:main}; a reader who reads
+only the left half of the teaser has not yet seen the decomposition of Fig.~\ref{fig:decomp}.
+Figure~\ref{fig:blend} draws two facts on one pair of axes, the schedule that the code applies and the
+loss that follows from it, and the vertical distance between the dots is the only readable difference:
+the schedule is a rule that the maker set, and the loss is a measurement.
