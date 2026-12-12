@@ -1,16 +1,10 @@
 \subsection{Reproducing this result}
 \label{sec:reproducing}
 
-\textbf{The passes.}
 Clone the dataset, open a DeepSeek Harness session in the repository root with the plugin enabled, and
-run \lstinline|/paperloop_forward| once per paper with its PDF and its rubric; each pass writes one
-workspace with its artifact inventory, evaluation record, and plan.
-The two test papers run twice, at the seed configuration and again after
-\lstinline|/paperloop_backward 1|.
-
-\textbf{The numbers.}
-Read \lstinline|loss.json| for the level-one loss, \lstinline|levels.json| for the twenty-one aspects,
-and \lstinline|state.json| for the stage clocks.
-Table~\ref{tab:main} lists the six values that the analysis rests on, and
-Appendix~\ref{app:arithmetic} recomputes each of them by hand.
-Run \lstinline|python make-figures.py| to regenerate the figures from the same records.
+run \lstinline|/paperloop_forward| once per paper with its PDF and its rubric.
+Each pass writes one workspace with its artifact inventory, evaluation record, and plan; the two test
+papers run twice, at the seed configuration and again after \lstinline|/paperloop_backward 1|.
+The numbers sit in \lstinline|loss.json| and \lstinline|levels.json|, and Table~\ref{tab:main} lists the
+six values that the analysis rests on, each of which Appendix~\ref{app:arithmetic} recomputes by hand.
+Appendix~\ref{app:instructions} holds the full command sequence.

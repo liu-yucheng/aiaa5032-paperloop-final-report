@@ -4,33 +4,29 @@
 The measurement has five limits, and each of them bounds a claim we would like to make.
 
 \textbf{One seed, one run.}
-Each paper ran once per configuration, and the agent is not deterministic, so no difference in this
-report carries a variance estimate, and a six-pass study cannot separate a configuration effect from a
-run effect.
+Each paper ran once per configuration and the agent is not deterministic, so no difference here
+carries a variance estimate.
 
-\textbf{Two train papers and two test papers.}
-The split is small, and one train paper produced the version that the other train paper ran on.
-The test split is the honest part, because its two papers were seen only at the seed configuration and
-at the final one.
+\textbf{Two train papers, two test papers.}
+The split is small, and one train paper produced the version that the other train paper ran on; the
+test split is the honest part, because its two papers were seen only at the seed and final
+configurations.
 
 \textbf{Untested protection paths.}
-No stage passed a time limit, no stage returned \textsc{retry}, and no pass was interrupted, so the
-limit, the retry, and the resume paths are designed and unmeasured.
+No stage passed a time limit, returned \textsc{retry}, or was interrupted, so the limit, the retry,
+and the resume paths are designed and unmeasured.
 
 \textbf{Counts reward bulk.}
 The artifact term counts files, bytes, and pages with a saturating target, so a large careless library
-can outscore a small careful one, and the aspect record does not ask whether a line of code is
-correct.
+can outscore a small careful one, and no aspect asks whether a line of code is correct.
 
 \textbf{No measured human baseline.}
 The 52 expert hours of Fig.~\ref{fig:cost} are our own estimate, not a timed study.
 
 The next study has four parts.
-First, freeze the prompt term at the seed configuration and run the artifact term alone.
-Second, make the exploration stage mandatory and score the skip as a loss, so breadth cannot be traded
-for polish.
+First, freeze the prompt term and run the artifact term alone.
+Second, make the exploration stage mandatory and score the skip as a loss.
 Third, declare one effect per pass and replay the same paper at the next version.
-Fourth, mask the aspects of a stage that a split does not run, so that the Evolver loss is comparable
-across splits.
+Fourth, mask the aspects of a stage that a split does not run.
 None of the four needs a new model; all four need a stricter experiment.
 
