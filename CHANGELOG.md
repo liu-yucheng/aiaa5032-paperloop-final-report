@@ -3,6 +3,26 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.4.5
+
+- 🧰 Build hygiene: the report now compiles with zero overfull boxes.
+  - 📐 The level-one equation keeps its weight tuple on the same line with `\quad` instead of `\qquad`.
+  - 📊 The innovation table narrows four columns by 0.1 to 0.3 cm, and the decision table by 0.9, 0.2,
+    and 0.6 cm, so both full-width tables end inside the text block.
+  - ➗ The arithmetic chain splits its final sum into two lines, because the one-line form ran 10.5 pt
+    past the column.
+  - 🪶 `\emergencystretch` is 2 em, which removes the last paragraph-level overflows without changing a
+    word.
+  - 📏 No text, number, or page changed: 30 pages, 8 of main content, 1 of references, 21 of appendices.
+
+## 🟢 v0.4.4
+
+- ✂️ The tracked copies of the local notes are removed from the index.
+  - 🗂️ `AGENTS.md`, `CLAUDE.md`, and `__styles__/` left version control in `75a31a0`
+    and are listed in `.gitignore`, so no later commit can re-add them.
+  - 📁 The ignored files stay on disk in the author's checkout, because the harness and
+    the style guides read them there; deleting them is a local choice, not a repository change.
+
 ## 🟢 v0.4.2
 
 - 🙈 Local agent notes and style packs left the release tree.
