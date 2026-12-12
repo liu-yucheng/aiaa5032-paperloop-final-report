@@ -3,6 +3,14 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.4.4
+
+- ✂️ The tracked copies of the local notes are removed from the index.
+  - 🗂️ `AGENTS.md`, `CLAUDE.md`, and `__styles__/` left version control in `75a31a0`
+    and are listed in `.gitignore`, so no later commit can re-add them.
+  - 📁 The ignored files stay on disk in the author's checkout, because the harness and
+    the style guides read them there; deleting them is a local choice, not a repository change.
+
 ## 🟢 v0.4.2
 
 - 🙈 Local agent notes and style packs left the release tree.

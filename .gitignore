@@ -324,7 +324,9 @@
 **/__pycache__/
 **/*.pyc
 
-# Local agent notes and style packs, kept out of the release tree.
+# Local agent notes and style packs. These three paths are removed from the index, so a
+# clone carries the report and not the working notes, and each ignored file stays on disk
+# in the author's checkout.
 AGENTS.md
 CLAUDE.md
 __styles__/
