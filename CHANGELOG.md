@@ -3,6 +3,13 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.4.2
+
+- 🙈 Local agent notes and style packs left the release tree.
+  - ➕ `AGENTS.md`, `CLAUDE.md`, and `__styles__/` are listed in `.gitignore`.
+  - ✂️ The three are untracked, so a clone carries the report and not the working notes;
+    each file stays on disk in the author's checkout.
+
 ## 🟢 v0.4.1
 
 - 🧷 The data-item table now sits with the appendix that indexes it, instead of rising above the Appendix U
