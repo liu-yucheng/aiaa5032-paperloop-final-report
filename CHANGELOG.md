@@ -3,6 +3,21 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.6.0
+
+- 🧪 Three experiment families now share one appendix, and the main text compares them.
+  - 📚 The old Evaluator case study merged into the few-shot family as its second run, and the appendix
+    now covers the few-shot runs, the eight-shot longer run, and the two baseline runs.
+  - 📊 Eleven new data-item references carry the release URL, so a reader can open each workspace.
+  - 🧾 The appendix adds six tables and one two-panel figure, and it names every runner, so the space is
+    shared and not tilted toward one subagent.
+- 🧹 The toolchain sentence left the main text: the build recipe now lives only in Appendix A.
+  - ✂️ Section VII-B and VII-C merged into one subsection, and four sentences went with it, so the body
+    stays at 8 pages.
+- 📐 Length: 27 pages, 8 of main content, 1 of references, 17 of appendices.
+  - 🖼️ Every chapter and every appendix keeps at least one figure or table; Fig. 1 remains the graphical
+    abstract.
+
 ## 🟢 v0.5.1
 
 - 🖼️ A graphical abstract now opens the report.
