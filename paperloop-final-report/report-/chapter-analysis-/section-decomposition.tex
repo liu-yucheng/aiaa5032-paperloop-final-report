@@ -36,19 +36,12 @@ The headline of Section~\ref{sec:results} is therefore a statement about the con
 not a statement about the reproduced artifact.
 
 The artifact term did not merely fail to improve; a part of it fell, and the record says which part.
-At v0 the PINNs pass shipped an exploration task: the Coder recorded one exploration run, four
-exploration output files of 105\,KB, 79 library files, and 36 documentation pages, so all four Coder
-aspects scored one and the artifact term was zero.
-At v2 the same pass shipped no exploration artifact at all, so three aspects fell from one to two
-thirds and the Researcher lost its probe aspect for the same reason.
-The mechanism is a skipped stage.
-The Coder owns three tasks with a fixed expectation, two recorded runs for reproduction, one for
-exploration, and two for innovation, and \lstinline|code_runs| averages the reach of each task over
-the same three tasks, so an exploration task that writes nothing contributes zero instead of leaving
-the mean.
-That zero pulled three aspects from one to two thirds and raised the Coder artifact term from zero to
-0.25, and the composite loss fell anyway, because one skipped stage of eight costs less than the
-prompt term pays.
+At v0 the PINNs pass shipped an exploration task, with one run, four output files of 105\,KB, 79 library
+files, and 36 documentation pages, so all four Coder aspects scored one.
+At v2 the same pass shipped no exploration artifact, so three aspects fell from one to two thirds, and
+\lstinline|code_runs| averages the reach of each task over the same three tasks, so the empty task
+contributes zero instead of leaving the mean.
+One skipped stage of eight costs less than the prompt term pays.
 
 The short-run term, by contrast, grows for a mechanical reason that we designed and that we now
 distrust.

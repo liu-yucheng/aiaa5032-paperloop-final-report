@@ -25,23 +25,12 @@ correct.
 \textbf{No measured human baseline.}
 The 52 expert hours of Fig.~\ref{fig:cost} are our own estimate, not a timed study.
 
-The next study follows from Section~\ref{sec:decomp} and has four parts.
-First, freeze the prompt term at the seed configuration and run the artifact term alone, so a fall can
-only come from an artifact.
-Second, make the exploration stage mandatory and score the skip as a loss, so that breadth cannot be
-traded for polish.
-Third, declare one effect per pass and replay the same paper at the next version, so that the ledger
-can match a statement to a change.
+The next study has four parts.
+First, freeze the prompt term at the seed configuration and run the artifact term alone.
+Second, make the exploration stage mandatory and score the skip as a loss, so breadth cannot be traded
+for polish.
+Third, declare one effect per pass and replay the same paper at the next version.
 Fourth, mask the aspects of a stage that a split does not run, so that the Evolver loss is comparable
 across splits.
 None of the four needs a new model; all four need a stricter experiment.
 
-\subsubsection{Longer supplementary training}
-The team's \texttt{paperloop-longer-training-1} experiment follows a separate
-protocol~\cite{liu2026itemlonger1}.
-Eight paper--rubric pairs are assigned to training (pr01--pr04 and pr09--pr12), two to validation
-(pr07 and pr08), and two to testing (pr05 and pr06).
-Validation and testing precede training and are repeated after four batches of two training papers,
-with a backward update after each batch.
-The protocol will give a longer configuration trajectory for prompt growth and Evaluator behavior; its
-outcomes are outside the experiments reported here.

@@ -14,7 +14,7 @@ The Runtime subagent needed 108\,s of uncharged setup time for the \lstinline|to
 shared environment path is 149 characters, above the 120-character guidance that the Runtime prompt
 carries.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{Stage clock of the PINNs pass at the seed configuration. A stage that records a resume or a
 repair keeps the summed wall clock of every attempt.}
 \label{tab:seedclock}
@@ -130,10 +130,3 @@ comparison rate.
 This is the first place where the composite loss and the audit disagree in direction: the SNPSE pass
 has the lower loss of the two (0.846 against 0.906) and the failing audit, because the loss is an
 average over twenty aspects and the audit is a set of gates.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{report-/appendices-/fig-pass-a.pdf}
-\caption{The two seed passes. Both return OK on every stage, and the PINNs pass is the only one whose exploration stage ran. The two losses of these passes are the seed values that every later change is measured against.}
-\label{fig:pass-a}
-\end{figure}

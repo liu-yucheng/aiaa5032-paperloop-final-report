@@ -6,7 +6,7 @@ This appendix works the whole computation for one pass, the PINNs pass at versio
 can check the loss with a pencil.
 
 \subsection{The twenty aspect readings}
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{The twenty aspect readings of the PINNs pass at version two, with the weight of each aspect
 inside its subagent. The measured column of the record is true for all twenty, which is the normal case:
 an aspect scores zero when it is missing, and it counts as measured.}
@@ -46,7 +46,7 @@ evolution\_depth & 0.25 & 0.000 & 1.000 \\
 The schedule places this pass at two recorded shots, so the short-run weight is
 $w = 0.95 \cdot 0.90^{2} = 0.7695$ and the long-run weight is $0.2305$.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \caption{The level-two arithmetic. $S$ is the mean quality of the two short-run aspects 1 minus the
 prompt and configuration share, and $A$ is the weighted mean of the four artifact aspects.}
 \label{tab:leveltwo-worked}
@@ -110,9 +110,10 @@ other aspect of the same subagent still scores.
 A loss that could not afford a missing stage would need a floor on the count of tasks and not a mean
 over the aspects, which is the change that Section~\ref{sec:analysis} proposes.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\columnwidth]{report-/appendices-/fig-arithmetic.pdf}
-\caption{The six recomputations of Appendix~\ref{app:arithmetic} as a chain. Each step reads one file and writes one number, so a reader who reaches the last value has checked every intermediate value that the report quotes.}
+\caption{The six recomputations of Appendix~\ref{app:arithmetic} as a chain. Each step reads one file and writes
+one number, so a reader who reaches the last value has checked every intermediate value that the report quotes.}
 \label{fig:arithmetic}
 \end{figure}
