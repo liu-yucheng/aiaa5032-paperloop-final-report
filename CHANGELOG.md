@@ -3,6 +3,15 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.7.5
+
+- 🌐 Appendix M states that a webpage version of the report is available at
+  `https://liu-yucheng.github.io/aiaa5032-paperloop-final-report/index.html`, and says what the site
+  carries and why the PDF stays the authority.
+- 🩹 The appendix that states the AI usage regained its table: a control byte in the table start and a
+  broken row terminator had turned it into a build error, and both are repaired.
+- 📄 Length unchanged: 28 pages, 8 of main content, 20 of references and appendices.
+
 ## 🟢 v0.7.0
 
 - 🧾 The appendices open with a note on the length: the main content is eight pages, and the references
