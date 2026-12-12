@@ -583,6 +583,28 @@ def fig_tree() -> None:
     save(fig, "report-/appendices-/appendix-instructions-", "fig-tree")
 
 
+def fig_claims() -> None:
+    """Draw the three claims of the report and the file that carries each one."""
+    fig, ax = plt.subplots(figsize=(3.45, 0.78))
+    ax.set_xlim(0, 11.1)
+    ax.set_ylim(0, 3.0)
+    ax.axis("off")
+    rows = [
+        ("the prompt writes the gain", "gradient.json", COLORS["evolver"]),
+        ("the artifacts do not", "levels.json", COLORS["evaluator"]),
+        ("the ledger says so", "evals and ledgers", COLORS["researcher"]),
+    ]
+    for index, (claim, record, color) in enumerate(rows):
+        y = 2.15 - index * 0.95
+        box(ax, 0.0, y, 3.9, 0.68, claim, color, size=5.6)
+        arrow(ax, (3.95, y + 0.34), (4.35, y + 0.34), width=0.6)
+        box(ax, 4.40, y, 4.1, 0.68, record, "#EFEFEF", COLORS["accent"], size=5.6)
+    ax.text(8.65, 2.49, "supported", fontsize=5.2, color=COLORS["accent"])
+    ax.text(8.65, 1.54, "supported", fontsize=5.2, color=COLORS["accent"])
+    ax.text(8.65, 0.59, "provisional", fontsize=5.2, color=COLORS["accent"])
+    save(fig, "report-/chapter-conclusion-", "fig-claims")
+
+
 def write_data() -> None:
     """Write the tables that feed the figures, so a reader can rebuild them."""
     DATA.mkdir(parents=True, exist_ok=True)
@@ -625,6 +647,7 @@ def main() -> None:
     fig_reach()
     fig_gates()
     fig_tree()
+    fig_claims()
     write_data()
 
 

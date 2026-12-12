@@ -3,6 +3,24 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.7.0
+
+- 🧾 The appendices open with a note on the length: the main content is eight pages, and the references
+  and appendices do not count towards that limit. The build now holds 27 pages: 8 of main content and 19
+  of references and appendices.
+- 🔗 The eleven data-item references carry one unified URL,
+  `https://github.com/liu-yucheng/aiaa5032-paperloop-dataset/releases/tag/v0.5.0`, in place of the per-item
+  release links.
+- 🔢 Every page carries a centred page number, which the conference style does not print by default.
+- 📐 Three appendix tables were re-set in `\scriptsize` and narrowed, which removes the three overfull
+  boxes that pushed cells across the column rule on pages 26 and 27. The build reports zero overfull boxes.
+- 📊 Two large main-content tables left the body: the stage table is now in Appendix A and the six-pass
+  loss table in Appendix I, and Section III and Section V refer to them.
+- 🖼️ Two chapters gained a figure, so each chapter now carries at least one: the workspace tree moved into
+  Section III, and a new claims figure opens the Conclusion.
+- 🤖 New Appendix R records the AI usage: the stages where the agent drafted, the checks each member ran,
+  what the agent did not decide, and what a reader should discount.
+
 ## 🟢 v0.6.0
 
 - 🧪 Three experiment families now share one appendix, and the main text compares them.
