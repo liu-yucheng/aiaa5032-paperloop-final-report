@@ -116,15 +116,6 @@ The observed update demonstrates instruction retention and execution; judgment a
 efficiency require repeated trials and independent reference judgments.
 All recorded learning verdicts remain provisional~\cite{huang2026itemfewshot2}.
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\columnwidth]{report-/chapter-experiments-/fig-evaluator-final-run.pdf}
-\caption{Supplementary HUANG cohort: overall loss and Evaluator artifact loss before and after training.
-Overall loss uses the recomputed 0.24.5 readings.
-The panels use different vertical scales.}
-\label{fig:evaluator-case}
-\end{figure}
-
 \begin{table}[!htbp]
 \caption{Experimental session identifiers and evidence-reference counts.}
 \label{tab:evaluator-sessions}
@@ -183,3 +174,9 @@ and mark a stale audit in \texttt{evals.md}.
 The post-test growth record reports Runtime +2, Coder +2, Researcher +0, Evaluator +1, and Evolver +1.
 The configuration update therefore adds six statements across the system, and the four entries of the
 Evaluator keep the same order from v1 to v2.
+
+\subsection{Longer supplementary training}
+A separate protocol~\cite{liu2026itemlonger1} assigns eight paper--rubric pairs to training, two to
+validation, and two to testing, and it repeats the evaluation after every two batches.
+It will give a longer configuration trajectory than the six passes here, and its outcomes stay outside
+this report.
