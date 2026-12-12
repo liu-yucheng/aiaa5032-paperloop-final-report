@@ -5,32 +5,24 @@ A reader who wants to reject our conclusion has three ways to attack it, and eac
 particular claim rather than on the mechanism.
 
 \textbf{Construct validity.}
-The loss reads artifacts, so it cannot tell a correct library from a plausible one: a pass that ships
-a library with a wrong constant and a run that returns exit code zero scores the same as a correct
-pass.
-Two guards limit the damage and neither removes it: the reproduction report compares one number
-against the paper's number, and the parity check confirms that the reported key exists in
-\lstinline|metrics.json|.
-The claim that the loss measures is therefore ``the artifact exists and is well formed,'' and the
-claim that the code is right belongs to the report, not to the number.
+The loss reads artifacts, so it cannot tell a correct library from a plausible one: a library with a
+wrong constant and a run that returns exit code zero score as a correct pass.
+Two guards limit the damage and neither removes it, because the reproduction report compares one number
+against the paper's number and the parity check confirms only that the reported key exists.
+The loss therefore measures that the artifact exists and is well formed, and the claim that the code is
+right belongs to the report.
 
 \textbf{Internal validity.}
 Version two differs from version one in five prompt files, two appended statements per subagent, and a
 moved weight, so an observed change is a change of the whole configuration and not of one statement.
-The ledger records each statement with the aspect it targets, which is why Section~\ref{sec:failures}
-can name a candidate cause; it still cannot prove that the statement and not the weight produced the
-change.
-A paired replay would settle it, and our one paired replay is provisional because the two records
-landed between versions.
+The ledger names a candidate cause because it records each statement with the aspect it targets; it
+cannot prove that the statement and not the weight produced the change, and our one paired replay is
+provisional because the two records landed between versions.
 
 \textbf{External validity.}
-Four papers from one dataset, three domains, and one model configuration carry the result.
+Twelve papers from one dataset, three domains, and one model configuration carry the result.
 The exploration failure that supplies most of our analysis is a property of a task contract that we
-wrote, so it transfers to another task set only if that set has the same fixed denominator; we make no
-claim about a paper outside the four, and none about a model with a different capability.
-
-The agent also ran with a temperature of 0.2, a high reasoning effort, and a CPU-only device.
-A larger budget or a different sampling temperature changes the artifacts, and the measurement would
-report that change without telling a reader which way the artifacts moved, so the report states the
-settings with every result, and Appendix~\ref{app:audit} records the exact version that produced each
-pass.
+wrote, so it transfers to another task set only if that set has the same fixed denominator.
+The agent also ran at a temperature of 0.2, a high reasoning effort, and on a CPU-only device, so a
+larger budget or a different temperature would change the artifacts, and Appendix~\ref{app:audit}
+records the exact version that produced each pass.

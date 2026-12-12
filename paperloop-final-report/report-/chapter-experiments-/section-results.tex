@@ -33,13 +33,11 @@ P6 SNSE & test & v2 & \textbf{0.392} & $-0.454$ & 2222\,s \\
 \end{table}
 
 The artifacts of the second PINNs pass show what the fall bought.
-The reproduction task ships a library of twelve modules and 1{,}641 lines under
-\lstinline|source/pinnrepro|, plus seven optimizer modules of 829 lines and five test files of 354
-lines; a three-flag entry script; a generated documentation site of thirteen pages and 1.5\,MB that
-pairs each module description with a figure, on the principle that words and pictures together carry
-more than words alone~\cite{mayer2009multimedia}; and a run manifest that records the
-interpreter, the seed, the device selection, and both runs with their exit codes.
-The Coder also writes \lstinline|outputs/minimal/metrics.json|, which holds the primary metric, the
+The reproduction task ships a library of twelve modules and 1{,}641 lines, seven optimizer modules
+of 829 lines, five test files, a three-flag entry script, a thirteen-page site that pairs each module
+with a figure~\cite{mayer2009multimedia}, and a run manifest with the interpreter, the seed,
+the device, and both exit codes.
+The Coder also writes \lstinline|outputs/minimal/metrics.json| with the primary metric, its
 value, the direction, the seed, the step count, and the scale.
 
 The innovation task of the same pass reports a negative result, and it reports it clearly: the two
@@ -67,3 +65,29 @@ not establish better artifact-level judgment.
 The v0 Evaluator holds three seed statements; the update appends one, which compares an audit's
 generation time with the latest product's completion time and marks an older audit stale.
 In P5 the audit is 12.015\,s newer than the latest product, and in P6 it is 3{,}923.364\,s older.
+
+\subsection{Three families, one direction}
+\label{sec:families}
+
+The two passes above are one item of eight. Two further families test what the loop does when it runs longer and what the work looks like
+without it at all (Appendix~\ref{app:data-items}).
+
+The few-shot family holds three independent six-pass runs on the same protocol, by three runners,
+and they land in one band: the test loss falls by 50.7 to 56.3\,\% on P5 and by 49.4 to
+55.5\,\% on P6, with the direction the same in all six paper-run pairs.
+The band is wide enough that the agreement replicates a direction and not a number, and only one
+of the three runs keeps all four Coder aspects at one, because the other two skip exploration.
+
+The longer family runs sixteen passes over twelve papers to version eight.
+It reaches 65.1\,\% and 62.6\,\% on the same two test papers, which is 10.5 and 8.9 points more
+than the mean of the three six-pass runs, and its validation papers land in the same range, so the
+extra shots did not buy a gain that holds only where the loop looked.
+The Coder falls to 0.2010 against 0.4047 after two shots, and the Researcher stays at
+0.4375 because it receives no statement in eight shots.
+
+The baseline family is the control: two workspaces run the same papers with the plugin off and
+leave code and one page per task, but no run manifest, no aspect record, and no loss.
+A reader cannot tell a correct file from a plausible one in them, and the loop cannot learn from
+either, which is what the comparison is for: the plugin is what makes the work scorable, and the
+three scored families say nothing about a hand-written run.
+
