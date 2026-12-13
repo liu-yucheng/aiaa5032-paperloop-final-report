@@ -139,25 +139,8 @@ Score-parity quality & $1.0\to1.0$ & $1.0\to1.0$ \\
 \end{tabular}
 \end{table}
 
-\begin{table}[!htbp]
-\caption{The six sessions of the few-shot-2 run and the evidence references that each one resolved.}
-\label{tab:evaluator-sessions}
-\centering
-\figfont
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}l l r c@{}}
-\toprule
-Session & Phase & Refs. & Check \\
-\midrule
-\texttt{20261204T012802\_p5\_0} & P5 pre-test & 15 & Pass \\
-\texttt{20261204T013202\_p6\_0} & P6 pre-test & 16 & Pass \\
-\texttt{20261204T013605\_p3\_0} & P3 train & 23 & Pass \\
-\texttt{20261204T014005\_p4\_0} & P4 train & 20 & Pass \\
-\texttt{20261204T171218\_p5\_1} & P5 post-test & 14 & Pass \\
-\texttt{20261204T185656\_p6\_1} & P6 post-test & 17 & Pass \\
-\bottomrule
-\end{tabular}
-\end{table}
+The six sessions resolve 14 to 23 evidence references each, and every one passes the check on
+its first return.
 
 The level-two loss of the stage falls on both papers while its artifact loss rises
 (Table~\ref{tab:evaluator-comparison}), and its maturity-related loss falls from 0.9471 to 0.4907 as

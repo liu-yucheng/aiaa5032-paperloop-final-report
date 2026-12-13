@@ -47,7 +47,7 @@ step leaves an artifact that the next step needs.
   \item Create a new workspace at the package root.
   \item Create a new session in the new workspace.
   \item Copy, paste, and enter the prompts of the prompt file that the package holds.
-  \item Read the plugins dashboard: the row \texttt{dsh-aiaa5032-paperloop} is installed and its toggle
+  \item Read the plugins dashboard: the row of this plugin is installed and its toggle
     is on.
 \end{enumerate}
 
@@ -58,21 +58,16 @@ The pass therefore reproduces a recorded loss rather than inventing a new one, a
 the printed number and the recorded number is visible in one screen.
 
 
-\begin{figure*}[!htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.98\textwidth]{report-/appendices-/fig-startup-installed.png}\\[2pt]
-{\figfont\footnotesize (a) The plugins dashboard after step eight. The row \texttt{dsh-aiaa5032-paperloop}
-carries the description of the plugin and its toggle is on. The rows below it show the state of the
-harness that carried the installation, and neither row belongs to this project.}\\[6pt]
-\includegraphics[width=0.98\textwidth]{report-/appendices-/fig-startup-prompts.png}\\[2pt]
-{\figfont\footnotesize (b) The startup prompt of step seven in a fresh workspace. The turn installs the
-plugin, runs \texttt{/paperloop\_clear\_appdata}, imports a recorded app data file, runs
-\texttt{/paperloop\_test} on paper p05, and asks for a summary of the result.}
-\caption{The two screens of the startup package. A reader who reaches screen (b) has an installed
-plugin, an imported app data directory, and one test pass on a known paper; the numbers of that pass
-are the numbers of Appendix~\ref{app:test} for the same paper.}
+\includegraphics[width=\columnwidth]{report-/appendices-/fig-startup-prompts.png}
+\caption{The prompt of step seven in a fresh workspace. The turn installs the plugin, runs
+\texttt{/paperloop\_clear\_appdata}, imports the recorded app data of the longer training
+run, runs \texttt{/paperloop\_test} on paper p05, and asks for a summary of the result. The
+dashboard of step eight shows the same plugin as one row with its toggle on, and the step table above
+states the check that a reader runs on that row.}
 \label{fig:startup}
-\end{figure*}
+\end{figure}
 
 \subsection{What the walkthrough proves and what it does not}
 
