@@ -3,6 +3,18 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.8.0
+
+- 🚀 Appendix S walks a reader through the startup package in eight steps, with the plugins dashboard
+  and the prompt of a test pass as the two screens that the package produces. It states what the
+  walkthrough proves and what it does not: a reproduction of the system is cheap, and a reproduction
+  of the experiment needs the five data items and the recorded agent hours.
+- 🔍 The aspect count is twenty in every place that states it: the graphical abstract, its caption,
+  and the AI usage appendix all said twenty-one, and they now agree with the table.
+- 🎨 The graphical abstract lost the arrow that pointed into the result box, and the caption of the
+  first figure no longer states a count that the table contradicts.
+- 📄 Length: 29 pages, 8 of main content, 21 of references and appendices.
+
 ## 🟢 v0.7.6
 
 - 🌐 Appendix M states that a webpage version of the report is available at
