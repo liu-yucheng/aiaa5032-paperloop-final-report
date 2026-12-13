@@ -199,61 +199,45 @@ Evolver & 0.9329 & 0.4154 & 0.3900 & 2 \\
 \end{tabular}
 \end{table}
 
-The Coder gains the most and the Researcher gains nothing: it is the only subagent that receives no
-statement in eight shots, and its loss stays at 0.4375 while the Coder reaches 0.2010.
-The artifact term of the Coder moves from zero to 0.2500, so the longer run does buy artifacts, and the
+The Coder gains the most and the Researcher gains nothing: it receives no statement in eight shots,
+and its loss stays at 0.4375 while the Coder reaches 0.2010.
+The Coder artifact term moves from zero to 0.2500, so the longer run does buy artifacts, and the
 aspect spread widens from 0.128 to 0.268 because four subagents move and one does not.
-The failure mode is therefore not a shortage of shots but a missing statement: the evolver writes one
-proposal per pass, and it wrote none for the subagent whose aspect record it could not resolve.
-
-\subsection{The baseline family: the work without the plugin}
-
-The two baseline items run the same papers with the plugin switched off, and Table~\ref{tab:baseline}
-compares what they leave on disk with what a scored pass leaves.
-
-\begin{table}[!htbp]
-\caption{The two baseline workspaces beside a scored pass. The baseline rows carry no aspect record
-and no loss, because the module cannot score a run that records nothing.}
-\label{tab:baseline}
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}L{2.0cm} c c c c c@{}}
-\toprule
-Workspace & Papers & Python files & Doc pages & Run manifest & Loss \\
-\midrule
-baseline-4 & P1, P6 & 45, 33 & 1, 1 & no & none \\
-baseline-1 & P5, P6 & 34, 74 & 1, 1 & no & none \\
-few-shot-1 & P5, P6 & 79, 61 & 36, 30 & yes & 0.4115, 0.3916 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The baselines produce more Python files than the scored pass on one paper and far fewer pages on both,
-and the difference that the module makes is not the volume: the baselines leave no run manifest, no
-aspect record, and no loss, so a reader cannot tell a correct file from a plausible one, and the loop
-cannot learn from either.
-That is the honest reading of the comparison: the plugin is what makes the work scorable, and the
-baseline is the control that shows what a fixed prompt buys without that record.
-
-\subsection{What the four families establish}
-
-Figure~\ref{fig:families} puts the family results on one pair of axes, and three claims follow from
-it.
+The failure mode is not a shortage of shots but a missing statement: the evolver writes one proposal
+per pass and wrote none for the subagent whose aspect record it could not resolve.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{report-/appendices-/appendix-data-items-/fig-families.pdf}
-\caption{The level-one loss against the number of evolution shots, for the three six-pass runs and the
-sixteen-pass run. Each series starts at the seed configuration of the same split, so the slopes are
-comparable, and the longer run reaches a lower value on both test papers. The two baseline items do not
-appear, because a run without the plugin writes no loss at all.}
+\includegraphics[width=0.86\columnwidth]{report-/appendices-/appendix-data-items-/fig-families.pdf}
+\caption{The level-one loss against the number of evolution shots, for the three six-pass runs and
+the sixteen-pass run. Each series starts at the seed configuration of the same split, so the slopes
+are comparable, and the longer run reaches a lower value on both test papers. The two baseline items
+do not appear, because a run without the plugin writes no loss at all.}
 \label{fig:families}
 \end{figure}
 
+\subsection{The baseline family: the work without the plugin}
+
+The two baseline items run the same papers with the plugin switched off, and their workspaces show
+what a scored pass would have left.
+
+The two baseline workspaces carry 45 and 33 Python files on P1 and P6, and 34 and 74 on P5 and P6, with
+one documentation page each, no run manifest, and no loss, while the scored few-shot-1 workspace of the
+same pair carries 79 and 61 files, 36 and 30 pages, a manifest, and the losses 0.4115 and 0.3916.
+
+The baselines leave no run manifest, no aspect record, and no loss, so the module cannot tell a
+correct file from a plausible one and the loop cannot learn from either; the plugin is what makes
+the work scorable, and the baseline is the control that shows what a fixed prompt buys without it.
+
+\subsection{What the four families establish}
+
+Three claims follow from Figure~\ref{fig:families}.
+
+
+
 \begin{itemize}
-\item The direction replicates. Three runners with one protocol and one measurement bring the test
-loss down by 50.7 to 56.3\%, and no run moves the wrong way on any paper.
+\item The direction replicates: three runners with one protocol bring the test loss down by 50.7 to
+56.3\%, and no run moves the wrong way on any paper.
 \item More shots buy more. The sixteen-pass run reaches 65.1 and 62.6\%, and its Coder falls to 0.2010
 while the same subagent stops at 0.4047 in six passes.
 \item The weak subagent does not heal by itself. The Researcher is the worst subagent in every family,
@@ -261,6 +245,3 @@ at 0.4375 after eight shots and 0.507 to 0.540 after two, and it is the subagent
 addresses with a statement.
 \end{itemize}
 
-The baseline family bounds all three claims: without the plugin there is work but no measurement, so
-the numbers above describe what the loop does when it can read its own artifacts, and they say nothing
-about a hand-written run of the same paper.
