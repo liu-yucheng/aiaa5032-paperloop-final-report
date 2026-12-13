@@ -1,0 +1,90 @@
+\section{The Startup Package: A Reproduction Walkthrough}
+\label{app:startup}
+
+The claim that a reader can run this system needs a second reader to test it.
+This appendix is the test: eight steps from a machine with no plugin to a finished pass on paper p05 of
+the dataset, and the two screens that a reader sees on the way.
+Table~\ref{tab:startup} maps each step to the artifact that it leaves and the check that a reader can
+run, and Fig.~\ref{fig:startup} shows the plugins dashboard after installation and the prompt that
+starts the run.
+
+
+\begin{table}[!htbp]
+\caption{The eight steps of the startup package. The middle column is the action and the artifact that
+the step leaves, and the right column is the check that a reader runs before the next step. Every check
+reads a file or a screen state, not a claim of this report.}
+\label{tab:startup}
+\centering
+\figfont
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rL{4.7cm}L{2.0cm}@{}}
+\toprule
+Step & Action and the artifact that it leaves & Check \\
+\midrule
+1 & Install the harness: an application & the version string \\
+2 & Download the package: one zip file & the file size \\
+3 & Unzip at the root: the prompt file & the file opens \\
+4 & Open the harness: a window & the workspace list \\
+5 & Create a workspace: a directory & the path \\
+6 & Create a session: a session id & the session list \\
+7 & Enter the prompt: a queued turn & the prompt text \\
+8 & Read the dashboard: a plugin row & the toggle is on \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The eight steps}
+
+The steps are short on purpose.
+A reader who follows them spends more time waiting for the harness than reading instructions, and each
+step leaves an artifact that the next step needs.
+
+\begin{enumerate}
+  \item Install DeepSeek Harness v0.2.2-rc.5 from the desktop mirror release page.
+  \item Download the startup package from the latest plugin release.
+  \item Unzip the package at its root directory.
+  \item Open DeepSeek Harness.
+  \item Create a new workspace at the package root.
+  \item Create a new session in the new workspace.
+  \item Copy, paste, and enter the prompts of the prompt file that the package holds.
+  \item Read the plugins dashboard: the row \texttt{dsh-aiaa5032-paperloop} is installed and its toggle
+    is on.
+\end{enumerate}
+
+Step seven is the only step that carries a decision, and the package fixes it.
+The prompt installs the plugin from the repository, clears the app data, imports the recorded app data
+of the longer training run, runs the test split on paper p05, and asks for a summary.
+The pass therefore reproduces a recorded loss rather than inventing a new one, and a difference between
+the printed number and the recorded number is visible in one screen.
+
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{report-/appendices-/fig-startup-installed.png}\\[2pt]
+{\figfont\footnotesize (a) The plugins dashboard after step eight. The row \texttt{dsh-aiaa5032-paperloop}
+carries the description of the plugin and its toggle is on. The rows below it show the state of the
+harness that carried the installation, and neither row belongs to this project.}\\[6pt]
+\includegraphics[width=0.98\textwidth]{report-/appendices-/fig-startup-prompts.png}\\[2pt]
+{\figfont\footnotesize (b) The startup prompt of step seven in a fresh workspace. The turn installs the
+plugin, runs \texttt{/paperloop\_clear\_appdata}, imports a recorded app data file, runs
+\texttt{/paperloop\_test} on paper p05, and asks for a summary of the result.}
+\caption{The two screens of the startup package. A reader who reaches screen (b) has an installed
+plugin, an imported app data directory, and one test pass on a known paper; the numbers of that pass
+are the numbers of Appendix~\ref{app:test} for the same paper.}
+\label{fig:startup}
+\end{figure*}
+
+\subsection{What the walkthrough proves and what it does not}
+
+The walkthrough proves three things that a report alone cannot prove.
+The plugin installs from a release with no build step, the app data travels as a file, and a test pass
+runs on a paper that this report also reports.
+It does not prove that a reader reproduces the six passes of Section~VI: those passes need the papers,
+the time limits, and the seeds of Table~\ref{tab:releases}, and the walkthrough fixes only the paper
+and the app data.
+
+The difference matters for the claim of Section~VII.
+A reproduction of the system is cheap and this appendix makes it checkable.
+A reproduction of the experiment is expensive and Section~VI states what it cost.
+A reader who wants the first can finish in an afternoon, and a reader who wants the second needs the
+five data items and the 0.68 hours of agent time that Table~\ref{tab:stages} records.

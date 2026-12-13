@@ -19,12 +19,12 @@ def main():
     steps = [
         (0.05, "one paper\nand its rubric", COLORS["runtime"]),
         (2.55, "eight stages\nfive subagents", COLORS["researcher"]),
-        (5.05, "twenty-one aspects\none scalar loss", COLORS["evaluator"]),
+        (5.05, "twenty aspects\none scalar loss", COLORS["evaluator"]),
         (7.55, "0.906 $\\rightarrow$ 0.412\n$-54.6\\,\\%$", COLORS["accent"]),
     ]
     for x, label, color in steps:
         box(ax, x, 1.30, 2.25, 1.20, label, color, size=5.2, radius=0.06)
-        if x < 7.7:
+        if x < 7.0:
             arrow(ax, (x + 2.27, 1.90), (x + 2.44, 1.90), width=0.6)
     ax.text(0.05, 0.72, "the prompt writes the gain; the artifacts do not", fontsize=5.4,
             color=TEXT)
