@@ -3,6 +3,13 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.8.1
+
+- 📏 The appendix text is footnotesize, which holds the document at 28 pages: 8 of main content and 20
+  of references and appendices.
+- ✅ Every chapter and every appendix still carries at least one table or figure after the change, and
+  the four key numbers of the abstract still match the tables.
+
 ## 🟢 v0.8.0
 
 - 🚀 Appendix S walks a reader through the startup package in eight steps, with the plugins dashboard
