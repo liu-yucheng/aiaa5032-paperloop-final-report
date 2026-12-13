@@ -138,23 +138,13 @@ Date & What the week produced \\
 
 \subsection{The evaluation day, hour by hour}
 The six passes are one day of work, and their order is part of the evidence.
-\begin{itemize}
-\item \textbf{12:37--13:27, PINNs at the seed configuration.} The first pass; it records the only
-exploration artefact of the six.
-\item \textbf{12:57--14:36, SNPSE at the seed configuration.} It overlaps the first pass by half an
-hour, and its Runtime stage needs two human resumes.
-\item \textbf{14:36--16:33, TimeVAE.} The slowest pass; three of its stages need a repair.
-\item \textbf{15:39--16:31, TreeGNN.} It overlaps the TimeVAE pass for 52 minutes and publishes
-version one at 16:31.
-\item \textbf{16:33--17:14, PINNs at version two.} The first pass that reads a changed tree.
-\item \textbf{17:14--17:51, SNPSE at version two.} The last pass, and the cheapest at 2222\,s.
-\end{itemize}
-
-Two facts about that order deserve a sentence each.
-The two train passes ran at the same time, so their evidence is contemporaneous and their backward
-passes then ran in sequence, which is why version two holds both gradients.
-The two test passes ran after both backward passes, so they read the same tree, and that is what makes
-the pair comparable.
+The PINNs pass at the seed configuration runs from 12:37 and records the only exploration artifact of
+the six, and the SNPSE pass at the seed configuration starts at 12:57 and needs two human resumes at
+its Runtime stage.
+TimeVAE runs from 14:36 and is the slowest pass, with a repair in three of its stages, and it overlaps
+the TreeGNN pass for 52 minutes.
+The two version-two passes run from 16:33 and 17:14, after both backward passes, so they read the same
+tree; the SNPSE pass is the cheapest at 2222\,s.
 
 \subsection{What each steering step cost}
 \begin{itemize}
