@@ -3,6 +3,11 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.8.3
+
+- 📄 The delivered file `AIAA5032-PaperLoop-Group-Final-Report.pdf` is the build of `paperloop-final-report/report.pdf`
+  at v0.8.2: 28 pages, 8 of main content, 1 of references, and 19 of appendices, with `\small` appendices.
+
 ## 🟢 v0.8.2
 
 - 📏 The appendices keep `\small` and the float spacing is tighter, so the document holds 28 pages
