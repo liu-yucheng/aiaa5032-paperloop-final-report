@@ -3,6 +3,15 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.8.2
+
+- 📏 The appendices keep `\small` and the float spacing is tighter, so the document holds 28 pages
+  with 20 of references and appendices.
+- 🖼️ Appendix S shows one screen at column width instead of two at half width: the prompt of the test
+  pass is legible, and the step table states the check that a reader runs on the dashboard row.
+- ✂️ Two long blocks became shorter without losing a number: the hour-by-hour list of the evaluation
+  day became three sentences, and the six-row table of evaluator sessions became one sentence.
+
 ## 🟢 v0.8.1
 
 - 📏 The appendix text is footnotesize, which holds the document at 28 pages: 8 of main content and 20
