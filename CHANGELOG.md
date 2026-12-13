@@ -3,6 +3,15 @@
 - 📦 **Versioning**: semantic versioning on the `main` branch; each tag is a released report build.
   - 🧾 **Scope**: this file records what changed in the report source, not in the PaperLoop plugin.
 
+## 🟢 v0.8.4
+
+- 🖼️ **Figure 23 no longer holds a page of its own**: the families figure sits in the second column of the
+  families appendix at 0.86 of the column width, the claims follow it, and the appendix closes on one page.
+- 🧾 **The baseline table became a sentence**: the two workspaces, their file and page counts, and the
+  losses of few-shot-1 are in the prose, and the appendix keeps one table and one figure.
+- 📄 **Length: 27 pages**, 8 of main content, 1 of references, and 18 of appendices; the delivered
+  `AIAA5032-PaperLoop-Group-Final-Report.pdf` is the build of this version.
+
 ## 🟢 v0.8.3
 
 - 📄 The delivered file `AIAA5032-PaperLoop-Group-Final-Report.pdf` is the build of `paperloop-final-report/report.pdf`
